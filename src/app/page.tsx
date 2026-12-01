@@ -41,20 +41,20 @@ export default function Home() {
     <>
       {/* HERO */}
       <Endless images={CORRIDOR}>
-        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-sand sm:text-sm">Shopify stores. Custom websites. Growth.</p>
-        <h1 className="font-display mt-5 max-w-4xl text-[13vw] uppercase leading-[0.88] text-bone sm:text-7xl lg:text-[104px]">
+        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-clay sm:text-sm">Shopify stores. Custom websites. Growth.</p>
+        <h1 className="font-display mt-5 max-w-4xl text-[13vw] uppercase leading-[0.88] text-espresso sm:text-7xl lg:text-[104px]">
           Build the store.
           <br />
           <span className="text-clay">Scale</span> the brand.
         </h1>
-        <p className="mt-6 max-w-xl text-base leading-relaxed text-sand sm:text-lg">
+        <p className="mt-6 max-w-xl text-base leading-relaxed text-[#5c5249] sm:text-lg">
           We design and build Shopify stores and custom websites for Australian businesses, then create the content and ad creative that brings buyers back.
         </p>
         <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row">
-          <MagneticButton asChild variant="bone">
+          <MagneticButton asChild variant="espresso">
             <Link href="/quote">Get my quote</Link>
           </MagneticButton>
-          <MagneticButton asChild variant="outline-bone">
+          <MagneticButton asChild variant="outline-ink">
             <Link href="#work">See our work</Link>
           </MagneticButton>
         </div>
