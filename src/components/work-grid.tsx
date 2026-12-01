@@ -1,0 +1,66 @@
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
+import PillMorphTabs from "@/components/ui/pill-morph-tabs";
+
+type Project = { slug: string; name: string; type: "Shopify store" | "Custom website"; line: string; url: string };
+
+const PROJECTS: Project[] = [
+  { slug: "halo", name: "HALO", type: "Shopify store", line: "Electric ride-on carry-on luggage", url: "https://haloluggage.com" },
+  { slug: "bynd", name: "BYND MOTION", type: "Custom website", line: "CGI and content studio", url: "https://byndmotion.com" },
+  { slug: "globalconnect", name: "The Global Connect", type: "Custom website", line: "China sourcing for Australian businesses", url: "https://theglobalconnect.com.au" },
+  { slug: "eay", name: "EAY Electrical", type: "Custom website", line: "Licensed electricians, Melbourne", url: "https://eayelectrical.com.au" },
+  { slug: "earthborne", name: "Earthborne By Design", type: "Custom website", line: "Interior design studio, Gold Coast", url: "https://www.earthbornebydesign.com.au" },
+  { slug: "estetica", name: "Estética Socials", type: "Custom website", line: "Social media studio, Sydney", url: "https://esteticasydney.com" },
+  { slug: "onyx", name: "Onyx Global", type: "Custom website", line: "Travel card and digital wallet", url: "https://onyxglobal.com.au" },
+];
+
+function Grid({ items }: { items: Project[] }) {
+  return (
+    <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" role="list">
+      {items.map((p) => (
+        <li key={p.slug}>
+          <a
+            href={p.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group block overflow-hidden rounded-[24px] border border-[#e2d9cc] bg-white outline-none focus-visible:ring-2 focus-visible:ring-clay"
+          >
+            <div className="relative aspect-[16/10] overflow-hidden bg-sand">
+              <Image
+                src={`/work/d-${p.slug}.webp`}
+                alt={`${p.name} website homepage`}
+                fill
+                sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
+                className="object-cover object-top"
+              />
+            </div>
+            <div className="flex items-start justify-between gap-4 p-5">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-clay">{p.type}</p>
+                <h3 className="mt-1.5 text-lg font-bold text-ink">{p.name}</h3>
+                <p className="mt-0.5 text-[15px] text-[#5c5249]">{p.line}</p>
+              </div>
+              <span className="mt-1 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-bone text-espresso group-hover:bg-espresso group-hover:text-bone" aria-hidden="true">
+                <ArrowUpRight className="h-5 w-5" />
+              </span>
+              <span className="sr-only">Visit {p.name} (opens in a new tab)</span>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export default function WorkGrid() {
+  return (
+    <PillMorphTabs
+      ariaLabel="Filter projects"
+      items={[
+        { value: "all", label: "All work", panel: <Grid items={PROJECTS} /> },
+        { value: "shopify", label: "Shopify", panel: <Grid items={PROJECTS.filter((p) => p.type === "Shopify store")} /> },
+        { value: "custom", label: "Custom sites", panel: <Grid items={PROJECTS.filter((p) => p.type === "Custom website")} /> },
+      ]}
+    />
+  );
+}

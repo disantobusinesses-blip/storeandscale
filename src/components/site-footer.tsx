@@ -1,0 +1,41 @@
+import Link from "next/link";
+
+export default function SiteFooter() {
+  return (
+    <footer className="bg-ink pb-32 pt-20 text-bone">
+      <div className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div>
+          <p className="font-display text-4xl uppercase leading-none">
+            Store <span className="text-clay">&amp;</span> Scale
+          </p>
+          <p className="mt-4 text-lg text-sand">Build the store. Scale the brand.</p>
+          <a href="mailto:hello@storeandscale.com" className="mt-8 inline-block text-lg font-semibold underline decoration-clay underline-offset-4 hover:text-sand">
+            hello@storeandscale.com
+          </a>
+          <p className="mt-2 text-sand/70">Essendon, Melbourne VIC 3041. Working with businesses Australia-wide.</p>
+        </div>
+        <nav aria-label="Footer services">
+          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-sand/60">Services</p>
+          <ul className="mt-4 space-y-3">
+            <li><Link href="/#services" className="hover:text-sand">Shopify stores</Link></li>
+            <li><Link href="/#services" className="hover:text-sand">Custom websites</Link></li>
+            <li><Link href="/#services" className="hover:text-sand">Content and ad creative</Link></li>
+            <li><Link href="/quote" className="hover:text-sand">Get a quote</Link></li>
+          </ul>
+        </nav>
+        <nav aria-label="Footer company">
+          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-sand/60">Company</p>
+          <ul className="mt-4 space-y-3">
+            <li><Link href="/#work" className="hover:text-sand">Our work</Link></li>
+            <li><Link href="/#faq" className="hover:text-sand">FAQ</Link></li>
+            <li><Link href="/privacy" className="hover:text-sand">Privacy policy</Link></li>
+          </ul>
+        </nav>
+      </div>
+      <div className="mx-auto mt-16 max-w-6xl border-t border-bone/10 px-5 pt-6 text-sm text-sand/60">
+        <p>Store &amp; Scale is a business name of AI Capital Holdings Pty Ltd, ABN 38 693 023 371.</p>
+        <p className="mt-1">All prices exclude GST.</p>
+      </div>
+    </footer>
+  );
+}
