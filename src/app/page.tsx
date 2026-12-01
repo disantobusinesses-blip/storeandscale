@@ -87,7 +87,7 @@ export default function Home() {
         items={ORBIT}
         stats={[
           { value: "20+", label: "brands launched online" },
-          { value: "$10K+", label: "job won from a single blog post" },
+          { value: "5M+", label: "views on content we have created" },
           { value: "$20.61", label: "per lead from our own Meta ads" },
         ]}
         headline={
