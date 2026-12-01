@@ -54,7 +54,7 @@ const schema = {
   email: "hello@storeandscale.com",
   image: `${SITE}/opengraph-image.png`,
   description:
-    "Shopify store design and custom website development for Australian businesses, plus SEO content and ad creative.",
+    "Shopify store design and custom website development for Australian businesses, plus content and ad creative.",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Essendon",

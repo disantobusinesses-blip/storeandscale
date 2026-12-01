@@ -26,62 +26,96 @@ type Opt = { value: string; label: string; note?: string };
 const NEEDS: Opt[] = [
   { value: "website", label: "A website", note: "Custom site for a trade or service business" },
   { value: "shopify", label: "A Shopify store", note: "Design, setup and products loaded" },
-  { value: "scale", label: "Help to scale", note: "Blog content or ad creatives" },
+  { value: "scale", label: "Help to scale", note: "Content or ad creatives for your brand" },
 ];
 
-const PACKAGES: Record<Need, Opt[]> = {
-  website: [
-    { value: "single-page", label: "Single page", note: "From $859 + GST" },
-    { value: "starter", label: "Starter", note: "From $1,999 + GST" },
-    { value: "growth", label: "Growth", note: "From $2,999 + GST" },
-    { value: "premium", label: "Premium", note: "From $6,999 + GST" },
-  ],
-  shopify: [
-    { value: "single-product", label: "Single product store", note: "From $859 + GST" },
-    { value: "starter", label: "Starter, up to 10 products", note: "From $1,999 + GST" },
-    { value: "growth", label: "Growth, up to 20 products", note: "From $3,499 + GST. Includes 1 free blog a month" },
-    { value: "premium", label: "Premium, up to 50 products", note: "From $5,999 + GST. Includes 1 free blog a month" },
-  ],
-  scale: [
-    { value: "blogs", label: "Blog content" },
-    { value: "ad-creatives", label: "Ad creatives" },
-    { value: "both", label: "Both" },
-  ],
-};
-
-const AMOUNTS: Record<Need, { title: string; options: Opt[] }> = {
+// Question 2 depends on question 1
+const STEP2: Record<Need, { title: string; description: string; options: Opt[] }> = {
   website: {
-    title: "How many pages?",
+    title: "Which package?",
+    description: "Pick the closest fit. Your quote confirms the final price.",
     options: [
-      { value: "1", label: "1 page" },
-      { value: "2-5", label: "2 to 5 pages" },
-      { value: "6-10", label: "6 to 10 pages" },
-      { value: "10+", label: "More than 10 pages" },
+      { value: "single-page", label: "Single page", note: "From $859 + GST" },
+      { value: "starter", label: "Starter", note: "From $1,999 + GST" },
+      { value: "growth", label: "Growth", note: "From $2,999 + GST" },
+      { value: "premium", label: "Premium", note: "From $6,999 + GST" },
     ],
   },
   shopify: {
-    title: "How many products?",
+    title: "Which package?",
+    description: "Each package includes the number of products shown.",
     options: [
-      { value: "1", label: "1 product" },
-      { value: "up-to-10", label: "Up to 10 products" },
-      { value: "up-to-20", label: "Up to 20 products" },
-      { value: "up-to-50", label: "Up to 50 products" },
+      { value: "single-product", label: "Single product store", note: "1 product. From $859 + GST" },
+      { value: "starter", label: "Starter", note: "Up to 10 products. From $1,999 + GST" },
+      { value: "growth", label: "Growth", note: "Up to 20 products. From $3,499 + GST. 1 free blog a month" },
+      { value: "premium", label: "Premium", note: "Up to 50 products. From $5,999 + GST. 1 free blog a month" },
     ],
   },
   scale: {
-    title: "How much each month?",
+    title: "What kind of help?",
+    description: "Pick one, or both.",
     options: [
-      { value: "light", label: "1 to 2 blogs or up to 4 ad creatives" },
-      { value: "medium", label: "4 blogs or up to 8 ad creatives" },
-      { value: "heavy", label: "8+ blogs or 12+ ad creatives" },
+      { value: "content", label: "Content", note: "Posts and videos for your socials" },
+      { value: "ad-creatives", label: "Ad creatives", note: "Ready-to-run Meta ads for your brand" },
+      { value: "both", label: "Both" },
     ],
   },
 };
 
-const NEED_LABEL: Record<Need, string> = { website: "website", shopify: "Shopify store", scale: "scaling" };
+const PAGES: Opt[] = [
+  { value: "2-5", label: "2 to 5 pages" },
+  { value: "6-10", label: "6 to 10 pages" },
+  { value: "10+", label: "More than 10 pages" },
+];
+
+const STORE_TYPE: Opt[] = [
+  { value: "new", label: "A brand new store" },
+  { value: "redesign", label: "A redesign of my current store" },
+];
+
+const monthly = (thing: string): Opt[] => [
+  { value: "up-to-4", label: `Up to 4 ${thing} a month` },
+  { value: "up-to-8", label: `Up to 8 ${thing} a month` },
+  { value: "12+", label: `12 or more ${thing} a month` },
+];
+
+function ChoiceStep({
+  name,
+  title,
+  description,
+  options,
+  onPick,
+}: {
+  name: string;
+  title: string;
+  description?: string;
+  options: Opt[];
+  onPick?: (value: string) => void;
+}) {
+  return (
+    <QuestionnaireItem name={name} required>
+      <QuestionnaireTitle>{title}</QuestionnaireTitle>
+      {description && <QuestionnaireDescription>{description}</QuestionnaireDescription>}
+      <QuestionnaireChoices>
+        {options.map((o) => (
+          <QuestionnaireChoice key={o.value} value={o.value} onChange={() => onPick?.(o.value)}>
+            {o.label}
+            {o.note && <QuestionnaireChoiceDescription>{o.note}</QuestionnaireChoiceDescription>}
+          </QuestionnaireChoice>
+        ))}
+      </QuestionnaireChoices>
+      <QuestionnaireError>Pick one to continue.</QuestionnaireError>
+      <QuestionnaireActions>
+        <QuestionnairePrevious />
+        <QuestionnaireNext />
+      </QuestionnaireActions>
+    </QuestionnaireItem>
+  );
+}
 
 export default function QuoteForm() {
   const [need, setNeed] = useState<Need | null>(null);
+  const [pick, setPick] = useState<string | null>(null);
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -113,6 +147,8 @@ export default function QuoteForm() {
     );
   }
 
+  const branch = need ? `${need}-${pick ?? "none"}` : "none";
+
   return (
     <div className="rounded-[32px] border border-[#e2d9cc] bg-white p-6 shadow-[0_30px_60px_-40px_rgba(71,49,38,0.5)] sm:p-10">
       <Questionnaire onSubmit={handleSubmit}>
@@ -122,7 +158,14 @@ export default function QuoteForm() {
           <QuestionnaireTitle>What do you need?</QuestionnaireTitle>
           <QuestionnaireChoices>
             {NEEDS.map((o) => (
-              <QuestionnaireChoice key={o.value} value={o.value} onChange={() => setNeed(o.value as Need)}>
+              <QuestionnaireChoice
+                key={o.value}
+                value={o.value}
+                onChange={() => {
+                  setNeed(o.value as Need);
+                  setPick(null);
+                }}
+              >
                 {o.label}
                 {o.note && <QuestionnaireChoiceDescription>{o.note}</QuestionnaireChoiceDescription>}
               </QuestionnaireChoice>
@@ -135,41 +178,32 @@ export default function QuoteForm() {
         </QuestionnaireItem>
 
         {need && (
-          <QuestionnaireItem key={`package-${need}`} name="package" required>
-            <QuestionnaireTitle>Which package?</QuestionnaireTitle>
-            <QuestionnaireDescription>Pick the closest fit for your {NEED_LABEL[need]}. Your quote confirms the final price.</QuestionnaireDescription>
-            <QuestionnaireChoices>
-              {PACKAGES[need].map((o) => (
-                <QuestionnaireChoice key={o.value} value={o.value}>
-                  {o.label}
-                  {o.note && <QuestionnaireChoiceDescription>{o.note}</QuestionnaireChoiceDescription>}
-                </QuestionnaireChoice>
-              ))}
-            </QuestionnaireChoices>
-            <QuestionnaireError>Pick one to continue.</QuestionnaireError>
-            <QuestionnaireActions>
-              <QuestionnairePrevious />
-              <QuestionnaireNext />
-            </QuestionnaireActions>
-          </QuestionnaireItem>
+          <ChoiceStep
+            key={`step2-${need}`}
+            name="package"
+            title={STEP2[need].title}
+            description={STEP2[need].description}
+            options={STEP2[need].options}
+            onPick={setPick}
+          />
         )}
 
-        {need && (
-          <QuestionnaireItem key={`amount-${need}`} name="amount" required>
-            <QuestionnaireTitle>{AMOUNTS[need].title}</QuestionnaireTitle>
-            <QuestionnaireChoices>
-              {AMOUNTS[need].options.map((o) => (
-                <QuestionnaireChoice key={o.value} value={o.value}>
-                  {o.label}
-                </QuestionnaireChoice>
-              ))}
-            </QuestionnaireChoices>
-            <QuestionnaireError>Pick one to continue.</QuestionnaireError>
-            <QuestionnaireActions>
-              <QuestionnairePrevious />
-              <QuestionnaireNext />
-            </QuestionnaireActions>
-          </QuestionnaireItem>
+        {/* Website: only multi-page packages ask how many pages */}
+        {need === "website" && pick && pick !== "single-page" && (
+          <ChoiceStep key={`pages-${branch}`} name="pages" title="How many pages?" options={PAGES} />
+        )}
+
+        {/* Shopify: the package already sets the product count, so ask new store or redesign */}
+        {need === "shopify" && pick && (
+          <ChoiceStep key={`store-${branch}`} name="store_type" title="New store or redesign?" options={STORE_TYPE} />
+        )}
+
+        {/* Scale: content and/or ad creatives, each with its own amount */}
+        {need === "scale" && (pick === "content" || pick === "both") && (
+          <ChoiceStep key={`content-${branch}`} name="content_amount" title="How much content?" options={monthly("pieces")} />
+        )}
+        {need === "scale" && (pick === "ad-creatives" || pick === "both") && (
+          <ChoiceStep key={`ads-${branch}`} name="creative_amount" title="How many ad creatives?" options={monthly("creatives")} />
         )}
 
         <QuestionnaireItem name="name" required>

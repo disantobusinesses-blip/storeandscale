@@ -5,7 +5,7 @@ import { NextResponse } from "next/server";
 // Until that is set, requests return 503 and the form tells the visitor to email directly.
 
 const TO = "hello@storeandscale.com";
-const FIELDS = ["need", "package", "amount", "name", "email", "business", "notes"] as const;
+const FIELDS = ["need", "package", "pages", "store_type", "content_amount", "creative_amount", "name", "email", "business", "notes"] as const;
 
 function clean(v: unknown) {
   return String(v ?? "").slice(0, 2000).replace(/[<>]/g, "");
