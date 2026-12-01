@@ -16,14 +16,14 @@ const FADE_OUT = 0.04;
 
 const css = `
 .endless-root, .endless-root *, .endless-root *::before, .endless-root *::after { box-sizing: border-box; }
-.endless-root { position: relative; width: 100%; height: 100svh; min-height: 640px; overflow: hidden; background-color: #473126; color: #f8f7f4; user-select: none; }
+.endless-root { position: relative; width: 100%; height: 100svh; min-height: 640px; overflow: hidden; background-color: #000000; color: #f8f7f4; user-select: none; }
 .endless-root .endless-scene { position: absolute; inset: 0; perspective: 1100px; perspective-origin: 50% 50%; transform-style: preserve-3d; pointer-events: none; }
 .endless-root .endless-world { position: absolute; inset: 0; transform: translate3d(0,0,0); transform-style: preserve-3d; }
-.endless-root .endless-plane { position: absolute; top: 50%; left: 50%; background-color: #2e1f18; transform-style: preserve-3d; transform-origin: 50% 50%; backface-visibility: hidden; will-change: transform; border-radius: 14px; overflow: hidden; box-shadow: 0 30px 60px -20px rgba(0,0,0,0.5); }
+.endless-root .endless-plane { position: absolute; top: 50%; left: 50%; background-color: #111111; transform-style: preserve-3d; transform-origin: 50% 50%; backface-visibility: hidden; will-change: transform; border-radius: 14px; overflow: hidden; box-shadow: 0 30px 60px -20px rgba(0,0,0,0.5); }
 .endless-root .endless-plane img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; transform: translateZ(0); }
-.endless-root .endless-vignette { position: absolute; inset: 0; z-index: 40; pointer-events: none; background: radial-gradient(ellipse 55% 50% at 50% 50%, rgba(71,49,38,0.95) 0%, rgba(71,49,38,0.7) 55%, rgba(71,49,38,0) 100%); }
+.endless-root .endless-vignette { position: absolute; inset: 0; z-index: 40; pointer-events: none; background: radial-gradient(ellipse 55% 50% at 50% 50%, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.65) 55%, rgba(0,0,0,0) 100%); }
 .endless-root .endless-content { position: absolute; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 1.25rem; }
-@media (max-width: 767px) { .endless-root .endless-vignette { background: radial-gradient(ellipse 90% 45% at 50% 50%, rgba(71,49,38,0.96) 0%, rgba(71,49,38,0.82) 60%, rgba(71,49,38,0.2) 100%); } }
+@media (max-width: 767px) { .endless-root .endless-vignette { background: radial-gradient(ellipse 90% 45% at 50% 50%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.8) 60%, rgba(0,0,0,0.2) 100%); } }
 @supports (-webkit-touch-callout: none) { .endless-root { overflow: visible; clip-path: inset(0); } }
 `;
 

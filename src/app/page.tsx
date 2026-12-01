@@ -86,9 +86,9 @@ export default function Home() {
         className="bg-bone"
         items={ORBIT}
         stats={[
-          { value: "20+", label: "businesses we have built for" },
-          { value: "$10,000+", label: "job won by a client from one blog post we wrote" },
-          { value: "$20.61", label: "cost per lead on our own Meta ad campaign" },
+          { value: "20+", label: "brands launched online" },
+          { value: "$10K+", label: "job won from a single blog post" },
+          { value: "$20.61", label: "per lead from our own Meta ads" },
         ]}
         headline={
           <>

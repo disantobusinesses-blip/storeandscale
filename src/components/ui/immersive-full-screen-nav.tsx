@@ -5,6 +5,7 @@
 import gsap from "gsap";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import type { ReactNode, RefObject } from "react";
 import { useEffect, useRef, useState } from "react";
 import { MagneticButton } from "@/components/ui/magnetic-button";
@@ -90,6 +91,10 @@ function FullscreenNav({
   children: (isOpen: boolean, close: () => void) => ReactNode;
 }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
+  // Only the homepage has a dark hero behind the bar; other pages get the solid bar straight away.
+  const solid = scrolled || pathname !== "/";
   const overlayRef = useRef<HTMLElement | null>(null);
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const tlRef = useRef<gsap.core.Timeline | gsap.core.Tween | null>(null);
@@ -139,6 +144,13 @@ function FullscreenNav({
   };
 
   useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
@@ -149,19 +161,23 @@ function FullscreenNav({
 
   return (
     <div ref={rootRef}>
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-[70] px-3 pt-3 sm:px-5 sm:pt-5">
-        <div
-          className={`pointer-events-auto mx-auto flex max-w-6xl items-center justify-between rounded-full py-2 pl-2 pr-2 transition-colors duration-500 ${
-            isOpen ? "bg-transparent" : "bg-espresso/90 shadow-[0_12px_30px_-18px_rgba(17,17,17,0.6)] backdrop-blur-md"
-          }`}
-        >
-          <Link href="/" onClick={close} className="flex items-center gap-3 rounded-full pr-3 outline-none focus-visible:ring-2 focus-visible:ring-bone" aria-label="Store & Scale home">
-            <Image src="/brand/ss-monogram.png" alt="" width={40} height={40} className="rounded-full" priority />
-            <span className="font-display text-[17px] uppercase tracking-tight text-bone">
+      <header
+        className={`fixed inset-x-0 top-0 z-[70] border-b transition-[background-color,border-color,backdrop-filter] duration-500 ${
+          isOpen
+            ? "border-transparent bg-transparent"
+            : solid
+              ? "border-bone/10 bg-ink/75 backdrop-blur-xl backdrop-saturate-150"
+              : "border-transparent bg-transparent"
+        }`}
+      >
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:h-20">
+          <Link href="/" onClick={close} className="flex items-center gap-3 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-bone" aria-label="Store & Scale home">
+            <Image src="/brand/ss-monogram.png" alt="" width={36} height={36} className="rounded-md" priority />
+            <span className="font-display text-[18px] uppercase tracking-tight text-bone">
               Store <span className="text-clay">&amp;</span> Scale
             </span>
           </Link>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             <MagneticButton asChild variant="bone" className={`hidden min-h-10 px-5 py-2 text-sm sm:inline-flex ${isOpen ? "sm:hidden" : ""}`}>
               <Link href="/quote">Get my quote</Link>
             </MagneticButton>
@@ -172,11 +188,11 @@ function FullscreenNav({
               aria-label={isOpen ? "Close menu" : "Open menu"}
               aria-expanded={isOpen}
               aria-controls="site-menu"
-              className="flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-full bg-bone/10 outline-none hover:bg-bone/20 focus-visible:ring-2 focus-visible:ring-bone"
+              className="flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-md outline-none hover:bg-bone/10 focus-visible:ring-2 focus-visible:ring-bone"
             >
-              <span className={`block h-0.5 w-5 bg-bone transition-all duration-700 ease-in-out ${isOpen ? "translate-y-2 rotate-45" : ""}`} />
-              <span className={`block h-0.5 w-5 bg-bone transition-all duration-500 ${isOpen ? "scale-x-0 opacity-0" : ""}`} />
-              <span className={`block h-0.5 w-5 bg-bone transition-all duration-700 ease-in-out ${isOpen ? "-translate-y-2 -rotate-45" : ""}`} />
+              <span className={`block h-0.5 w-6 bg-bone transition-all duration-700 ease-in-out ${isOpen ? "translate-y-2 rotate-45" : ""}`} />
+              <span className={`block h-0.5 w-6 bg-bone transition-all duration-500 ${isOpen ? "scale-x-0 opacity-0" : ""}`} />
+              <span className={`block h-0.5 w-6 bg-bone transition-all duration-700 ease-in-out ${isOpen ? "-translate-y-2 -rotate-45" : ""}`} />
             </button>
           </div>
         </div>
