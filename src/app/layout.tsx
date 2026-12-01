@@ -22,7 +22,7 @@ const SITE = "https://storeandscale.com";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: {
-    default: "Store & Scale | Shopify Stores and Custom Websites, Melbourne",
+    default: "Store & Scale | Shopify Stores and Custom Websites, Australia",
     template: "%s | Store & Scale",
   },
   description:
@@ -57,9 +57,7 @@ const schema = {
     "Shopify store design and custom website development for Australian businesses, plus content and ad creative.",
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Essendon",
     addressRegion: "VIC",
-    postalCode: "3041",
     addressCountry: "AU",
   },
   areaServed: { "@type": "Country", name: "Australia" },

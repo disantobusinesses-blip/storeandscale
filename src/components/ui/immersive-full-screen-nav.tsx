@@ -83,7 +83,9 @@ function FullscreenNav({
   closeDuration = 1.1,
   ease = "power4.inOut",
   children,
+  inlineLinks,
 }: {
+  inlineLinks: NavLink[];
   overlayBg: string;
   openDuration?: number;
   closeDuration?: number;
@@ -93,8 +95,6 @@ function FullscreenNav({
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
-  // Only the homepage has a dark hero behind the bar; other pages get the solid bar straight away.
-  const solid = scrolled || pathname !== "/";
   const overlayRef = useRef<HTMLElement | null>(null);
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const tlRef = useRef<gsap.core.Timeline | gsap.core.Tween | null>(null);
@@ -162,23 +162,44 @@ function FullscreenNav({
   return (
     <div ref={rootRef}>
       <header
-        className={`fixed inset-x-0 top-0 z-[70] border-b transition-[background-color,border-color,backdrop-filter] duration-500 ${
+        className={`fixed inset-x-0 top-0 z-[70] border-b transition-[background-color,border-color,box-shadow] duration-500 ${
           isOpen
             ? "border-transparent bg-transparent"
-            : solid
-              ? "border-bone/10 bg-ink/75 backdrop-blur-xl backdrop-saturate-150"
-              : "border-transparent bg-transparent"
+            : scrolled
+              ? "border-ink/10 bg-bone/80 shadow-[0_10px_30px_-20px_rgba(17,17,17,0.35)] backdrop-blur-xl backdrop-saturate-150"
+              : "border-ink/5 bg-bone"
         }`}
       >
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:h-20">
-          <Link href="/" onClick={close} className="flex items-center gap-3 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-bone" aria-label="Store & Scale home">
-            <Image src="/brand/ss-monogram.png" alt="" width={36} height={36} className="rounded-md" priority />
-            <span className="font-display text-[18px] uppercase tracking-tight text-bone">
-              Store <span className="text-clay">&amp;</span> Scale
-            </span>
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 sm:h-[72px]">
+          <Link
+            href="/"
+            onClick={close}
+            className={`font-display shrink-0 rounded-md text-[19px] uppercase tracking-tight outline-none transition-colors duration-500 focus-visible:ring-2 focus-visible:ring-clay ${isOpen ? "text-bone" : "text-ink"}`}
+            aria-label="Store & Scale home"
+          >
+            Store <span className="text-clay">&amp;</span> Scale
           </Link>
-          <div className="flex items-center gap-3">
-            <MagneticButton asChild variant="bone" className={`hidden min-h-10 px-5 py-2 text-sm sm:inline-flex ${isOpen ? "sm:hidden" : ""}`}>
+
+          <nav aria-label="Primary" className={`hidden items-center gap-1 lg:flex ${isOpen ? "lg:invisible" : ""}`}>
+            {inlineLinks.map((l) => {
+              const active = pathname === l.href;
+              return (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`rounded-full px-3.5 py-2 text-[14px] font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-clay ${
+                    active ? "bg-sand text-espresso" : "text-ink/70 hover:bg-sand/60 hover:text-ink"
+                  }`}
+                >
+                  {l.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <MagneticButton asChild variant="espresso" className={`hidden min-h-10 px-5 py-2 text-sm sm:inline-flex ${isOpen ? "sm:hidden" : ""}`}>
               <Link href="/quote">Get my quote</Link>
             </MagneticButton>
             <button
@@ -188,11 +209,13 @@ function FullscreenNav({
               aria-label={isOpen ? "Close menu" : "Open menu"}
               aria-expanded={isOpen}
               aria-controls="site-menu"
-              className="flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-md outline-none hover:bg-bone/10 focus-visible:ring-2 focus-visible:ring-bone"
+              className={`flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-clay lg:hidden ${
+                isOpen ? "hover:bg-bone/10 lg:flex" : "hover:bg-sand/60"
+              }`}
             >
-              <span className={`block h-0.5 w-6 bg-bone transition-all duration-700 ease-in-out ${isOpen ? "translate-y-2 rotate-45" : ""}`} />
-              <span className={`block h-0.5 w-6 bg-bone transition-all duration-500 ${isOpen ? "scale-x-0 opacity-0" : ""}`} />
-              <span className={`block h-0.5 w-6 bg-bone transition-all duration-700 ease-in-out ${isOpen ? "-translate-y-2 -rotate-45" : ""}`} />
+              <span className={`block h-0.5 w-6 transition-all duration-700 ease-in-out ${isOpen ? "translate-y-2 rotate-45 bg-bone" : "bg-ink"}`} />
+              <span className={`block h-0.5 w-6 transition-all duration-500 ${isOpen ? "scale-x-0 bg-bone opacity-0" : "bg-ink"}`} />
+              <span className={`block h-0.5 w-6 transition-all duration-700 ease-in-out ${isOpen ? "-translate-y-2 -rotate-45 bg-bone" : "bg-ink"}`} />
             </button>
           </div>
         </div>
@@ -291,7 +314,7 @@ function NavPanel({
               ref={(el) => {
                 linksRef.current[i] = el;
               }}
-              className="font-display text-[13vw] uppercase leading-[1.02] lg:text-[6.2vw]"
+              className="font-display text-[9.5vw] uppercase leading-[1.04] sm:text-[7vw] lg:text-[5vw]"
               style={{ opacity: 0 }}
             >
               <NavLinkHover label={link.label} href={link.href} onClick={close} tabbable={isOpen} />
@@ -337,7 +360,7 @@ export default function ImmersiveFullscreenNav({
 }) {
   const openDuration = 1.1;
   return (
-    <FullscreenNav overlayBg="#473126" openDuration={openDuration}>
+    <FullscreenNav overlayBg="#473126" openDuration={openDuration} inlineLinks={links.filter((l) => l.href !== "/quote")}>
       {(isOpen, close) => (
         <NavPanel links={links} images={images} tagline={tagline} location={location} isOpen={isOpen} close={close} delay={openDuration} />
       )}

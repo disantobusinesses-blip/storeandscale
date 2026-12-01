@@ -25,7 +25,22 @@ export type PricingTier = {
   note: string;
 };
 
-export function PricingToggle({ tiers, defaultValue }: { tiers: PricingTier[]; defaultValue: string }) {
+export function PricingToggle({
+  tiers,
+  defaultValue,
+  eyebrow = "Pricing",
+  title = "Clear starting prices.",
+  description = "Pick what you need. All prices exclude GST, and your quote confirms the final price.",
+  headingLevel = "h2",
+}: {
+  tiers: PricingTier[];
+  defaultValue: string;
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  headingLevel?: "h1" | "h2";
+}) {
+  const Heading = headingLevel;
   const [selected, setSelected] = useState(defaultValue);
   const current = tiers.find((t) => t.value === selected) ?? tiers[0];
 
@@ -33,9 +48,9 @@ export function PricingToggle({ tiers, defaultValue }: { tiers: PricingTier[]; d
     <div className="mx-auto w-full max-w-4xl">
       <div className="flex flex-col items-center gap-8">
         <div className="flex flex-col items-center gap-4 text-center">
-          <span className="w-fit rounded-full bg-sand px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-espresso">Pricing</span>
-          <h2 className="font-display text-5xl uppercase leading-[0.92] text-ink sm:text-6xl">Clear starting prices.</h2>
-          <p className="max-w-xl text-lg text-[#5c5249]">Pick what you need. All prices exclude GST, and your quote confirms the final price.</p>
+          <span className="w-fit rounded-full bg-sand px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-espresso">{eyebrow}</span>
+          <Heading className="font-display text-5xl uppercase leading-[0.92] text-ink sm:text-6xl">{title}</Heading>
+          <p className="max-w-xl text-lg text-[#5c5249]">{description}</p>
         </div>
 
         <ToggleGroup.Root

@@ -1,8 +1,23 @@
 import Link from "next/link";
 
+const SERVICES = [
+  { label: "Shopify stores", href: "/shopify-stores" },
+  { label: "Websites", href: "/websites" },
+  { label: "Content and ad creative", href: "/scale" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "Get a quote", href: "/quote" },
+];
+
+const COMPANY = [
+  { label: "Our work", href: "/work" },
+  { label: "FAQ", href: "/faq" },
+  { label: "Privacy policy", href: "/privacy" },
+  { label: "Terms and conditions", href: "/terms" },
+];
+
 export default function SiteFooter() {
   return (
-    <footer className="bg-ink pb-32 pt-20 text-bone">
+    <footer className="bg-ink pb-16 pt-20 text-bone">
       <div className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <p className="font-display text-4xl uppercase leading-none">
@@ -12,23 +27,30 @@ export default function SiteFooter() {
           <a href="mailto:hello@storeandscale.com" className="mt-8 inline-block text-lg font-semibold underline decoration-clay underline-offset-4 hover:text-sand">
             hello@storeandscale.com
           </a>
-          <p className="mt-2 text-sand/70">Essendon, Melbourne VIC 3041. Working with businesses Australia-wide.</p>
+          <p className="mt-2 text-sand/70">Australian owned. Working with brands Australia-wide.</p>
         </div>
         <nav aria-label="Footer services">
           <p className="text-sm font-semibold uppercase tracking-[0.16em] text-sand/60">Services</p>
           <ul className="mt-4 space-y-3">
-            <li><Link href="/#services" className="hover:text-sand">Shopify stores</Link></li>
-            <li><Link href="/#services" className="hover:text-sand">Custom websites</Link></li>
-            <li><Link href="/#services" className="hover:text-sand">Content and ad creative</Link></li>
-            <li><Link href="/quote" className="hover:text-sand">Get a quote</Link></li>
+            {SERVICES.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="hover:text-sand">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </nav>
         <nav aria-label="Footer company">
           <p className="text-sm font-semibold uppercase tracking-[0.16em] text-sand/60">Company</p>
           <ul className="mt-4 space-y-3">
-            <li><Link href="/#work" className="hover:text-sand">Our work</Link></li>
-            <li><Link href="/#faq" className="hover:text-sand">FAQ</Link></li>
-            <li><Link href="/privacy" className="hover:text-sand">Privacy policy</Link></li>
+            {COMPANY.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="hover:text-sand">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </nav>
       </div>

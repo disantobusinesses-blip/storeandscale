@@ -3,13 +3,12 @@ import { ArrowUpRight, Code2, Megaphone, ShoppingBag, Clapperboard, Sparkles, St
 import Endless from "@/components/ui/endless";
 import { MagneticButton } from "@/components/ui/magnetic-button";
 import CommunityOrbit, { type OrbitItem } from "@/components/ui/community-orbit";
-import { AnimatedFolder, type FolderProject } from "@/components/ui/animated-folder";
+import { AnimatedFolder } from "@/components/ui/animated-folder";
+import { BRAND_WORK, FAQ_GENERAL, FAQ_SCALE, FAQ_SHOPIFY, FAQ_WEBSITES, OVERVIEW_TIERS, SERVICE_WORK, SHOPIFY_WORK } from "@/lib/site-data";
 import { PricingToggle } from "@/components/ui/pricing-toggle";
 import { Accordion } from "@/components/ui/accordion";
 import { CtaMarquee } from "@/components/ui/cta-marquee";
 import { TextReveal } from "@/components/ui/text-reveal";
-import { FluidType } from "@/components/ui/fluid-type";
-import WorkGrid from "@/components/work-grid";
 
 const CORRIDOR = ["bynd", "halo", "eay", "earthborne", "globalconnect", "estetica", "onyx", "halo-2", "earthborne-2", "eay-2", "estetica-2", "onyx-2"].map(
   (n) => `/work/m-${n}.webp`,
@@ -31,27 +30,7 @@ const ORBIT: OrbitItem[] = [
   { kind: "avatar", ring: "inner", angle: 44, src: "/work/m-eay.webp", alt: "EAY Electrical" },
 ];
 
-const SHOPIFY_WORK: FolderProject[] = [{ id: "halo", title: "HALO", url: "https://haloluggage.com", image: "/work/d-halo.webp", thumb: "/work/m-halo.webp" }];
-
-const CUSTOM_WORK: FolderProject[] = [
-  { id: "earthborne", title: "Earthborne By Design", url: "https://www.earthbornebydesign.com.au", image: "/work/d-earthborne.webp", thumb: "/work/m-earthborne.webp" },
-  { id: "eay", title: "EAY Electrical", url: "https://eayelectrical.com.au", image: "/work/d-eay.webp", thumb: "/work/m-eay.webp" },
-  { id: "bynd", title: "BYND MOTION", url: "https://byndmotion.com", image: "/work/d-bynd.webp", thumb: "/work/m-bynd.webp" },
-];
-
-const BRAND_WORK: FolderProject[] = [
-  { id: "onyx", title: "Onyx Global", url: "https://onyxglobal.com.au", image: "/work/d-onyx.webp", thumb: "/work/m-onyx.webp" },
-  { id: "estetica", title: "Estética Socials", url: "https://esteticasydney.com", image: "/work/d-estetica.webp", thumb: "/work/m-estetica.webp" },
-  { id: "globalconnect", title: "The Global Connect", url: "https://theglobalconnect.com.au", image: "/work/d-globalconnect.webp", thumb: "/work/m-globalconnect.webp" },
-];
-
-const FAQ = [
-  { id: "shopify-fee", title: "Do I pay Shopify as well?", content: "Yes. Shopify charges its own monthly plan directly to you. Our store care plan covers updates, fixes and support on top of that." },
-  { id: "edit", title: "Can I edit my store myself?", content: "Yes. Shopify stores are managed in your own Shopify admin, so you can add products and change prices any time." },
-  { id: "monthly", title: "Is there a monthly cost for websites?", content: "Yes. Every custom website includes a monthly hosting plan so your site stays fast, secure and backed up." },
-  { id: "quotes", title: "How do quotes work?", content: "Answer a few quick questions in our quote form. We reply by email with a fixed price for your project." },
-  { id: "ads", title: "Do you run ads for us?", content: "We create ad creatives for your brand, and we publish guides that show you how to run Meta ads yourself." },
-];
+const FAQ = [...FAQ_SHOPIFY.slice(0, 2), FAQ_WEBSITES[0], FAQ_GENERAL[0], FAQ_SCALE[0]];
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return <p className="text-sm font-semibold uppercase tracking-[0.18em] text-clay">{children}</p>;
@@ -96,8 +75,8 @@ export default function Home() {
           </>
         }
         tags={[
-          { icon: <Sparkles />, label: "See our work", href: "#work" },
-          { icon: <Store />, label: "View pricing", href: "#pricing" },
+          { icon: <Sparkles />, label: "See our work", href: "/work" },
+          { icon: <Store />, label: "View pricing", href: "/pricing" },
           { icon: <ArrowUpRight />, label: "Get my quote", href: "/quote" },
         ]}
       />
@@ -118,9 +97,12 @@ export default function Home() {
                 <li className="border-t border-bone/15 pt-3">Custom websites for trades and service businesses</li>
                 <li className="border-t border-bone/15 pt-3">Products loaded, apps and email set up</li>
               </ul>
-              <div className="mt-10">
+              <div className="mt-10 flex flex-wrap gap-3">
                 <MagneticButton asChild variant="bone">
-                  <Link href="/quote">Quote my build</Link>
+                  <Link href="/shopify-stores">Shopify stores</Link>
+                </MagneticButton>
+                <MagneticButton asChild variant="outline-bone">
+                  <Link href="/websites">Websites</Link>
                 </MagneticButton>
               </div>
             </article>
@@ -136,7 +118,7 @@ export default function Home() {
               </ul>
               <div className="mt-10">
                 <MagneticButton asChild variant="espresso">
-                  <Link href="/quote">Quote my growth plan</Link>
+                  <Link href="/scale">How we help you scale</Link>
                 </MagneticButton>
               </div>
             </article>
@@ -156,11 +138,14 @@ export default function Home() {
           </div>
           <div className="grid gap-6 md:grid-cols-3">
             <AnimatedFolder title="Shopify stores" projects={SHOPIFY_WORK} />
-            <AnimatedFolder title="Service businesses" projects={CUSTOM_WORK} />
+            <AnimatedFolder title="Service businesses" projects={SERVICE_WORK} />
             <AnimatedFolder title="Brands and platforms" projects={BRAND_WORK} />
           </div>
-          <h3 className="font-display mb-8 mt-24 text-center text-3xl uppercase text-ink sm:text-4xl">Every project</h3>
-          <WorkGrid />
+          <div className="mt-12 text-center">
+            <MagneticButton asChild variant="outline-ink">
+              <Link href="/work">See every project</Link>
+            </MagneticButton>
+          </div>
         </div>
       </section>
 
@@ -190,52 +175,7 @@ export default function Home() {
 
       {/* PRICING */}
       <section id="pricing" aria-label="Pricing" className="scroll-mt-24 bg-white px-5 py-24 sm:py-32">
-        <PricingToggle
-          defaultValue="shopify"
-          tiers={[
-            {
-              value: "shopify",
-              label: "Shopify stores",
-              title: "Shopify stores",
-              price: "$1,999",
-              description: "From a styled theme with up to 10 products to a fully custom store with up to 50.",
-              note: "+ GST. Store care plan from $59 a month.",
-              features: [
-                "Starter: up to 10 products, from $1,999",
-                "Growth: up to 20 products, from $3,499",
-                "Premium: up to 50 products, from $5,999",
-                "Apps for reviews, upsells and more",
-                "Welcome and abandoned cart emails on Growth and Premium",
-                "1 free blog a month on Growth and Premium",
-              ],
-            },
-            {
-              value: "websites",
-              label: "Websites",
-              title: "Custom websites",
-              price: "$1,999",
-              description: "Fast, custom-built sites for trades and service businesses.",
-              note: "+ GST. Hosting plan from $59 a month.",
-              features: [
-                "Starter from $1,999",
-                "Growth from $2,999",
-                "Premium from $6,999",
-                "Custom design, no templates",
-                "Built for speed and Google",
-                "Enquiry forms with spam protection",
-              ],
-            },
-            {
-              value: "single",
-              label: "Single page",
-              title: "Single page or single product",
-              price: "$859",
-              description: "A one-page site for a trade business, or a Shopify store for one product.",
-              note: "+ GST. Hosting or store care from $59 a month.",
-              features: ["One page or one product", "Mobile-first design", "Enquiry form or checkout set up", "Google Analytics set up"],
-            },
-          ]}
-        />
+        <PricingToggle defaultValue="shopify" tiers={OVERVIEW_TIERS} />
       </section>
 
       {/* FAQ */}
@@ -253,21 +193,13 @@ export default function Home() {
               </a>
             </p>
           </div>
-          <Accordion items={FAQ} defaultOpen={["shopify-fee"]} />
+          <div>
+            <Accordion items={FAQ} defaultOpen={["shopify-fee"]} />
+            <Link href="/faq" className="mt-6 inline-block font-semibold text-espresso underline underline-offset-4">
+              See all questions
+            </Link>
+          </div>
         </div>
-      </section>
-
-      {/* LIQUID GLASS WORDMARK */}
-      <section aria-label="Store and Scale" className="relative h-[44vh] min-h-[300px] bg-ink sm:h-[62vh] sm:min-h-[420px]">
-        <FluidType
-          lines={["STORE &", "SCALE"]}
-          colors={["#473126", "#e8dccb", "#9e684c", "#f2c9a6"]}
-          outline="rgba(248,247,244,0.28)"
-          className="font-display uppercase"
-        />
-        <p className="pointer-events-none absolute bottom-6 left-0 right-0 text-center text-xs font-semibold uppercase tracking-[0.2em] text-sand/50">
-          Move across the words
-        </p>
       </section>
 
       {/* FINAL CTA */}
