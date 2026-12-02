@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Code2, Megaphone, ShoppingBag, Clapperboard, Sparkles, Store } from "lucide-react";
 import Endless from "@/components/ui/endless";
+import { HeroWordmark } from "@/components/hero-wordmark";
 import { MagneticButton } from "@/components/ui/magnetic-button";
 import CommunityOrbit, { type OrbitItem } from "@/components/ui/community-orbit";
 import { AnimatedFolder } from "@/components/ui/animated-folder";
@@ -42,11 +43,8 @@ export default function Home() {
       {/* HERO */}
       <Endless images={CORRIDOR}>
         <p className="text-xs font-semibold uppercase tracking-[0.22em] text-clay sm:text-sm">Shopify stores. Custom websites. Growth.</p>
-        <h1 className="font-display mt-5 max-w-4xl text-[13vw] uppercase leading-[0.88] text-espresso sm:text-7xl lg:text-[104px]">
-          Build the store.
-          <br />
-          <span className="text-clay">Scale</span> the brand.
-        </h1>
+        <h1 className="sr-only">Build the store. Scale the brand.</h1>
+        <HeroWordmark />
         <p className="mt-6 max-w-xl text-base leading-relaxed text-[#5c5249] sm:text-lg">
           We design and build Shopify stores and custom websites for Australian businesses, then create the content and ad creative that brings buyers back.
         </p>

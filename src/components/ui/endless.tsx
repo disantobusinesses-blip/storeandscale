@@ -21,9 +21,9 @@ const css = `
 .endless-root .endless-world { position: absolute; inset: 0; transform: translate3d(0,0,0); transform-style: preserve-3d; }
 .endless-root .endless-plane { position: absolute; top: 50%; left: 50%; background-color: #e8dccb; transform-style: preserve-3d; transform-origin: 50% 50%; backface-visibility: hidden; will-change: transform; border-radius: 14px; overflow: hidden; box-shadow: 0 30px 60px -20px rgba(71,49,38,0.35); }
 .endless-root .endless-plane img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; transform: translateZ(0); }
-.endless-root .endless-vignette { position: absolute; inset: 0; z-index: 40; pointer-events: none; background: radial-gradient(ellipse 62% 56% at 50% 50%, rgba(248,247,244,0.97) 0%, rgba(248,247,244,0.85) 55%, rgba(248,247,244,0) 100%); }
+.endless-root .endless-vignette { position: absolute; inset: 0; z-index: 40; pointer-events: none; background: radial-gradient(ellipse 62% 56% at 50% 50%, rgba(248,247,244,0.88) 0%, rgba(248,247,244,0.66) 55%, rgba(248,247,244,0) 100%); }
 .endless-root .endless-content { position: absolute; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 1.25rem; }
-@media (max-width: 767px) { .endless-root .endless-vignette { background: radial-gradient(ellipse 90% 45% at 50% 50%, rgba(248,247,244,0.97) 0%, rgba(248,247,244,0.85) 60%, rgba(248,247,244,0.25) 100%); } }
+@media (max-width: 767px) { .endless-root .endless-vignette { background: radial-gradient(ellipse 90% 45% at 50% 50%, rgba(248,247,244,0.9) 0%, rgba(248,247,244,0.72) 60%, rgba(248,247,244,0.15) 100%); } }
 @supports (-webkit-touch-callout: none) { .endless-root { overflow: visible; clip-path: inset(0); } }
 `;
 
