@@ -139,7 +139,7 @@ export default function QuoteForm() {
       <div className="rounded-[32px] border border-[#e2d9cc] bg-white p-8 text-center sm:p-12" role="status">
         <p className="text-sm font-semibold uppercase tracking-[0.14em] text-clay">Request sent</p>
         <h2 className="font-display mt-4 text-4xl uppercase leading-none text-ink">Thanks. Your quote is on its way.</h2>
-        <p className="mx-auto mt-5 max-w-md text-lg text-[#5c5249]">We will email your quote from hello@storeandscale.com.</p>
+        <p className="mx-auto mt-5 max-w-md text-lg text-[#5c5249]">We will reply within 1 business day from hello@storeandscale.com. A confirmation is on its way to your inbox.</p>
         <Link href="/" className="mt-8 inline-block font-semibold text-espresso underline underline-offset-4">
           Back to home
         </Link>
@@ -153,6 +153,8 @@ export default function QuoteForm() {
     <div className="rounded-[32px] border border-[#e2d9cc] bg-white p-6 shadow-[0_30px_60px_-40px_rgba(71,49,38,0.5)] sm:p-10">
       <Questionnaire onSubmit={handleSubmit}>
         <QuestionnaireProgress />
+        {/* Spam trap: hidden from people, bots fill it in and get silently dropped */}
+        <input type="text" name="website_url" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 opacity-0" />
 
         <QuestionnaireItem name="need" required>
           <QuestionnaireTitle>What do you need?</QuestionnaireTitle>

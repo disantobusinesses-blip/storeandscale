@@ -22,6 +22,12 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false }, { status: 400 });
   }
 
+  // Spam trap: real visitors never see this field.
+  if (String(body.website_url ?? "").trim()) {
+    console.warn("QUOTE_SPAM_DROPPED");
+    return NextResponse.json({ ok: true });
+  }
+
   const data = Object.fromEntries(FIELDS.map((k) => [k, clean(body[k])]));
   if (!data.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
     return NextResponse.json({ ok: false, error: "missing fields" }, { status: 400 });
@@ -53,9 +59,43 @@ export async function POST(req: Request) {
       subject: `New quote request: ${data.need || "general"} (${data.package || "-"}) from ${data.name}`,
       text,
     });
-    return NextResponse.json({ ok: true });
   } catch (err) {
     console.error("QUOTE_NOT_SENT", err instanceof Error ? err.message : err);
     return NextResponse.json({ ok: false }, { status: 502 });
   }
+
+  // Confirmation to the client. Only a cleaned first name is echoed back, so the
+  // form can't be used to send someone else's text to a stranger's inbox.
+  const first = (data.name.split(/\s+/)[0] || "").replace(/[^\p{L}'-]/gu, "").slice(0, 24);
+  const hi = first ? `Hi ${first},` : "Hi,";
+  try {
+    await transporter.sendMail({
+      from: process.env.SMTP_FROM || `Store & Scale <${SMTP_USER}>`,
+      to: data.email,
+      replyTo: process.env.QUOTE_TO || "hello@storeandscale.com",
+      subject: "We've got your quote request",
+      text: `${hi}\n\nThanks for reaching out to Store & Scale. We've received your request and will reply within 1 business day with your quote and next steps.\n\nWant to add anything in the meantime? Just reply to this email.\n\nStefano\nStore & Scale\nstoreandscale.com`,
+      html: confirmationHtml(hi),
+    });
+  } catch (err) {
+    // The lead is already in the inbox, so a failed confirmation is logged, not shown.
+    console.error("QUOTE_CONFIRMATION_NOT_SENT", err instanceof Error ? err.message : err);
+  }
+
+  return NextResponse.json({ ok: true });
+}
+
+function confirmationHtml(hi: string) {
+  return `<div style="font-family:Arial,Helvetica,sans-serif;color:#111111;font-size:15px;line-height:22px;max-width:520px;">
+<p>${hi}</p>
+<p>Thanks for reaching out to Store &amp; Scale. We've received your request and will reply within <strong>1 business day</strong> with your quote and next steps.</p>
+<p>Want to add anything in the meantime? Just reply to this email.</p>
+<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;margin-top:20px;"><tr>
+<td valign="top" style="padding:0 14px 0 0;"><a href="https://storeandscale.com"><img src="https://storeandscale.com/brand/email-logo.png" width="56" height="56" alt="Store &amp; Scale" style="display:block;border:0;"></a></td>
+<td valign="top" style="border-left:2px solid #9E684C;padding:0 0 0 14px;font-size:13px;line-height:18px;">
+<div style="font-weight:bold;font-size:15px;">Stefano</div>
+<div style="color:#473126;">Founder, Store &amp; Scale</div>
+<div style="color:#9E684C;font-style:italic;">Build the store. Scale the brand.</div>
+<a href="https://storeandscale.com" style="color:#111111;font-weight:bold;text-decoration:none;">storeandscale.com</a>
+</td></tr></table></div>`;
 }
