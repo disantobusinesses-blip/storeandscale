@@ -1,10 +1,13 @@
 import { NextResponse } from "next/server";
+import nodemailer from "nodemailer";
 
-// Sends quote requests to hello@storeandscale.com via Resend.
-// Needs RESEND_API_KEY (and a verified storeandscale.com sender) set in Vercel.
-// Until that is set, requests return 503 and the form tells the visitor to email directly.
+// Sends quote requests to hello@storeandscale.com over SMTP (Google Workspace),
+// same setup as the IAS site. Needs in Vercel: SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS
+// (optional SMTP_FROM, QUOTE_TO). Until they are set, requests return 503 and the form
+// tells the visitor to email directly. Every request is logged first so no lead is lost.
 
-const TO = "hello@storeandscale.com";
+export const runtime = "nodejs";
+
 const FIELDS = ["need", "package", "pages", "store_type", "content_amount", "creative_amount", "name", "email", "business", "notes"] as const;
 
 function clean(v: unknown) {
@@ -24,24 +27,35 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: "missing fields" }, { status: 400 });
   }
 
-  const key = process.env.RESEND_API_KEY;
-  if (!key) {
-    console.error("Quote request received but RESEND_API_KEY is not set", data);
+  // Backup copy of every lead in the Vercel logs, in case email ever fails.
+  console.log("QUOTE_REQUEST", JSON.stringify(data));
+
+  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS } = process.env;
+  if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) {
+    console.error("QUOTE_NOT_SENT: SMTP env vars missing");
     return NextResponse.json({ ok: false, error: "email not configured" }, { status: 503 });
   }
 
-  const text = FIELDS.map((k) => `${k}: ${data[k] || "-"}`).join("\n");
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      from: process.env.QUOTE_FROM ?? "Store & Scale <quotes@storeandscale.com>",
-      to: [TO],
-      reply_to: data.email,
-      subject: `New quote request: ${data.need} (${data.package})`,
-      text,
-    }),
+  const port = Number(SMTP_PORT || 465);
+  const transporter = nodemailer.createTransport({
+    host: SMTP_HOST,
+    port,
+    secure: port === 465,
+    auth: { user: SMTP_USER, pass: SMTP_PASS },
   });
 
-  return NextResponse.json({ ok: res.ok }, { status: res.ok ? 200 : 502 });
+  const text = FIELDS.map((k) => `${k}: ${data[k] || "-"}`).join("\n");
+  try {
+    await transporter.sendMail({
+      from: process.env.SMTP_FROM || `Store & Scale <${SMTP_USER}>`,
+      to: process.env.QUOTE_TO || "hello@storeandscale.com",
+      replyTo: `${data.name} <${data.email}>`,
+      subject: `New quote request: ${data.need || "general"} (${data.package || "-"}) from ${data.name}`,
+      text,
+    });
+    return NextResponse.json({ ok: true });
+  } catch (err) {
+    console.error("QUOTE_NOT_SENT", err instanceof Error ? err.message : err);
+    return NextResponse.json({ ok: false }, { status: 502 });
+  }
 }
