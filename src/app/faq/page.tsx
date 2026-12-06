@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import PageHeader from "@/components/page-header";
 import PageCta from "@/components/page-cta";
 import { Accordion } from "@/components/ui/accordion";
 import { FAQ_GENERAL, FAQ_SCALE, FAQ_SHOPIFY, FAQ_WEBSITES } from "@/lib/site-data";
 
-export const metadata: Metadata = {
-  title: "FAQ",
+export const metadata: Metadata = pageMetadata({
+  title: "Frequently Asked Questions",
   description: "Answers to common questions about Store & Scale Shopify stores, custom websites, monthly plans, content and ad creatives.",
-  alternates: { canonical: "/faq" },
-};
+  path: "/faq",
+});
 
 const GROUPS = [
   { title: "Getting started", items: FAQ_GENERAL },

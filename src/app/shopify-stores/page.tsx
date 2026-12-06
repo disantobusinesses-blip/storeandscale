@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { ArrowUpRight, CreditCard, LayoutTemplate, Mail, PackageCheck, Puzzle, Smartphone } from "lucide-react";
 import PageHeader, { SectionHeading } from "@/components/page-header";
@@ -7,11 +8,11 @@ import { PricingToggle } from "@/components/ui/pricing-toggle";
 import { Accordion } from "@/components/ui/accordion";
 import { FAQ_SHOPIFY, SHOPIFY_TIERS } from "@/lib/site-data";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Shopify Store Design and Setup",
   description: "Custom Shopify store design and setup for Australian brands. Products loaded, apps and email set up. Packages from $859 + GST.",
-  alternates: { canonical: "/shopify-stores" },
-};
+  path: "/shopify-stores",
+});
 
 const INCLUDED = [
   { icon: LayoutTemplate, title: "Designed around your brand", text: "Your colours, fonts and photos, laid out to sell, not a stock theme left as it came." },
@@ -54,9 +55,9 @@ export default function ShopifyPage() {
             href="https://haloluggage.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="relative block aspect-[16/10] overflow-hidden rounded-[24px] outline-none focus-visible:ring-2 focus-visible:ring-clay"
+            className="relative block aspect-[16/10] overflow-hidden rounded-[24px]"
           >
-            <Image src="/work/d-halo.webp" alt="HALO Shopify store homepage" fill sizes="(min-width: 1024px) 640px, 100vw" className="object-cover object-top" />
+            <Image src="/work/d-halo.webp" alt="HALO Shopify store homepage" width={1200} height={750} sizes="(min-width: 1024px) 640px, 100vw" className="absolute inset-0 h-full w-full object-cover object-top" />
           </a>
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.18em] text-clay">Featured store</p>

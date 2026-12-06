@@ -258,7 +258,7 @@ export default function CommunityOrbit({
             >
               <Link
                 href={t.href}
-                className="group flex h-11 items-center gap-2.5 rounded-full border border-[#e2d9cc] bg-white pl-1.5 pr-5 text-[15px] font-semibold text-ink transition-all duration-200 hover:border-clay hover:shadow-[0_6px_16px_-6px_rgba(71,49,38,0.3)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay"
+                className="group flex h-11 items-center gap-2.5 rounded-full border border-[#e2d9cc] bg-white pl-1.5 pr-5 text-[15px] font-semibold text-ink transition-all duration-200 hover:border-clay hover:shadow-[0_6px_16px_-6px_rgba(71,49,38,0.3)]"
               >
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sand text-espresso transition-colors group-hover:bg-espresso group-hover:text-bone [&>svg]:h-4 [&>svg]:w-4">
                   {t.icon}

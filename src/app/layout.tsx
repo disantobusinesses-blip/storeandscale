@@ -22,7 +22,7 @@ const SITE = "https://storeandscale.com";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: {
-    default: "Store & Scale | Shopify Stores and Custom Websites, Australia",
+    default: "Store & Scale | Shopify Stores and Websites, Australia",
     template: "%s | Store & Scale",
   },
   description:
@@ -46,22 +46,29 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+// Organization rather than LocalBusiness: Store & Scale works Australia-wide
+// with no public shopfront, and the home address is deliberately not published.
+// LocalBusiness requires a full street address, Organization does not.
 const schema = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
+  "@type": "Organization",
   name: "Store & Scale",
+  legalName: "AI Capital Holdings Pty Ltd",
   url: SITE,
-  email: "hello@storeandscale.com",
+  logo: `${SITE}/brand/ss-monogram.png`,
   image: `${SITE}/opengraph-image.png`,
+  email: "hello@storeandscale.com",
   description:
     "Shopify store design and custom website development for Australian businesses, plus content and ad creative.",
-  address: {
-    "@type": "PostalAddress",
-    addressRegion: "VIC",
-    addressCountry: "AU",
-  },
   areaServed: { "@type": "Country", name: "Australia" },
-  priceRange: "$859 to $6,999 AUD",
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "sales",
+    email: "hello@storeandscale.com",
+    areaServed: "AU",
+    availableLanguage: "English",
+  },
+  taxID: "38 693 023 371",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

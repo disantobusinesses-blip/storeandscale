@@ -41,6 +41,8 @@ export function PricingToggle({
   headingLevel?: "h1" | "h2";
 }) {
   const Heading = headingLevel;
+  // Card title sits one level below the section heading (h1 to h2, h2 to h3).
+  const CardHeading = headingLevel === "h1" ? "h2" : "h3";
   const [selected, setSelected] = useState(defaultValue);
   const current = tiers.find((t) => t.value === selected) ?? tiers[0];
 
@@ -64,7 +66,8 @@ export function PricingToggle({
             <ToggleGroup.Item
               key={tier.value}
               value={tier.value}
-              className="rounded-full px-4 py-2.5 text-[13px] font-semibold sm:min-w-28 sm:px-6 sm:text-sm text-ink/70 outline-none transition-colors hover:text-ink focus-visible:ring-2 focus-visible:ring-clay data-[state=on]:bg-espresso data-[state=on]:text-bone sm:px-6"
+              aria-label={`Show ${tier.label} pricing`}
+              className="rounded-full px-4 py-2.5 text-[13px] font-semibold sm:min-w-28 sm:px-6 sm:text-sm text-ink/70 transition-colors hover:text-ink data-[state=on]:bg-espresso data-[state=on]:text-bone sm:px-6"
             >
               {tier.label}
             </ToggleGroup.Item>
@@ -77,7 +80,7 @@ export function PricingToggle({
               <div className="grid grid-cols-1 items-start gap-8 rounded-[30px] bg-white p-7 shadow-[0_30px_60px_-40px_rgba(71,49,38,0.5)] sm:p-10 md:grid-cols-[1.25fr_auto_1fr]">
                 <div className="flex flex-col gap-6 md:order-3">
                   <div className="flex flex-col gap-2">
-                    <h3 className="text-xl font-bold text-ink">{current.title}</h3>
+                    <CardHeading className="text-xl font-bold text-ink">{current.title}</CardHeading>
                     <p className="text-[15px] leading-relaxed text-[#5c5249]">{current.description}</p>
                   </div>
                   <div className="flex flex-col gap-1">

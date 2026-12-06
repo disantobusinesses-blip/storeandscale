@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { BookOpen, Clapperboard, Megaphone } from "lucide-react";
 import PageHeader, { SectionHeading } from "@/components/page-header";
@@ -8,11 +9,11 @@ import { MagneticButton } from "@/components/ui/magnetic-button";
 import NumberTicker from "@/components/ui/number-ticker";
 import { FAQ_SCALE } from "@/lib/site-data";
 
-export const metadata: Metadata = {
-  title: "Content and Meta Ad Creatives for Ecommerce Brands",
-  description: "Social content, short videos and ready-to-run Meta ad creatives for Australian brands, plus guides to run your own ads.",
-  alternates: { canonical: "/scale" },
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Content and Meta Ad Creatives for Brands",
+  description: "Social content, short-form videos and ready-to-run Meta ad creatives for Australian ecommerce brands, plus simple guides so you can run your own ads.",
+  path: "/scale",
+});
 
 const SERVICES = [
   {

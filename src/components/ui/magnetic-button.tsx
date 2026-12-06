@@ -60,7 +60,7 @@ const MagneticButton = ({
       onPointerLeave={reset}
       style={{ x, y }}
       className={cn(
-        "inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-7 py-3 text-[15px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2",
+        "inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-7 py-3 text-[15px] font-semibold transition-colors",
         variants[variant],
         className,
       )}

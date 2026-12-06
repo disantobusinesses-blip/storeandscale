@@ -36,7 +36,7 @@ export function AnimatedFolder({ title, projects, className }: { title: string; 
         role="group"
         aria-label={`${title}: ${projects.length} ${projects.length === 1 ? "project" : "projects"}`}
         className={cn(
-          "group relative flex cursor-pointer flex-col outline-none focus-visible:ring-2 focus-visible:ring-clay items-center justify-center rounded-[28px] border border-[#e2d9cc] bg-white p-8 transition-all duration-500 ease-out hover:border-clay/40 hover:shadow-[0_30px_60px_-30px_rgba(71,49,38,0.45)]",
+          "group relative flex cursor-pointer flex-col items-center justify-center rounded-[28px] border border-[#e2d9cc] bg-white p-8 transition-all duration-500 ease-out hover:border-clay/40 hover:shadow-[0_30px_60px_-30px_rgba(71,49,38,0.45)]",
           className,
         )}
         style={{ minHeight: "340px", perspective: "1000px" }}

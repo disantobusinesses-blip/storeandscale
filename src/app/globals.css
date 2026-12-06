@@ -67,3 +67,25 @@ body {
     scroll-behavior: auto;
   }
 }
+
+/* One visible focus style for keyboard users, site-wide. */
+:focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 3px;
+}
+/* Form fields: keep the outline tight to the field edge. */
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline-offset: 1px;
+}
+/* Radix tab panels take focus programmatically; show the ring inset so it isn't clipped. */
+[role="tabpanel"]:focus-visible {
+  outline-offset: -2px;
+}
+/* Resting outline colour is Clay too, so transition-colors never fades the focus ring in from the text colour. */
+@layer base {
+  * {
+    outline-color: var(--clay);
+  }
+}

@@ -174,7 +174,7 @@ function FullscreenNav({
           <Link
             href="/"
             onClick={close}
-            className={`font-display shrink-0 rounded-md text-[19px] uppercase tracking-tight outline-none transition-colors duration-500 focus-visible:ring-2 focus-visible:ring-clay ${isOpen ? "text-bone" : "text-ink"}`}
+            className={`font-display shrink-0 rounded-md text-[19px] uppercase tracking-tight transition-colors duration-500 ${isOpen ? "text-bone" : "text-ink"}`}
             aria-label="Store & Scale home"
           >
             Store <span className="text-clay">&amp;</span> Scale
@@ -188,7 +188,7 @@ function FullscreenNav({
                   key={l.href}
                   href={l.href}
                   aria-current={active ? "page" : undefined}
-                  className={`rounded-full px-3.5 py-2 text-[14px] font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-clay ${
+                  className={`rounded-full px-3.5 py-2 text-[14px] font-semibold transition-colors ${
                     active ? "bg-sand text-espresso" : "text-ink/70 hover:bg-sand/60 hover:text-ink"
                   }`}
                 >
@@ -209,7 +209,7 @@ function FullscreenNav({
               aria-label={isOpen ? "Close menu" : "Open menu"}
               aria-expanded={isOpen}
               aria-controls="site-menu"
-              className={`flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-clay lg:hidden ${
+              className={`flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-md lg:hidden ${
                 isOpen ? "hover:bg-bone/10 lg:flex" : "hover:bg-sand/60"
               }`}
             >
@@ -240,7 +240,7 @@ function FullscreenNav({
 /* Character-split hover reveal on each big link */
 function NavLinkHover({ label, href, onClick, tabbable }: { label: string; href: string; onClick: () => void; tabbable: boolean }) {
   return (
-    <Link href={href} onClick={onClick} tabIndex={tabbable ? 0 : -1} className="group/link inline-block outline-none focus-visible:text-clay">
+    <Link href={href} onClick={onClick} tabIndex={tabbable ? 0 : -1} className="group/link inline-block focus-visible:text-clay">
       <span className="sr-only">{label}</span>
       <span aria-hidden="true" className="relative inline-block overflow-hidden align-middle leading-[1.08]">
         {[...label].map((char, i) => (
@@ -331,7 +331,7 @@ function NavPanel({
               style={{ opacity: 0 }}
               className="relative h-[28vw] w-[42vw] overflow-hidden rounded-xl lg:h-[14vw] lg:w-[22vw]"
             >
-              <Image src={img.src} alt={img.alt} fill sizes="(min-width: 1024px) 22vw, 42vw" className="object-cover object-top" />
+              <Image src={img.src} alt={img.alt} width={1200} height={750} sizes="(min-width: 1024px) 22vw, 42vw" className="absolute inset-0 h-full w-full object-cover object-top" />
             </div>
           ))}
         </div>

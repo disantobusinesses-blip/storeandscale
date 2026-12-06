@@ -159,7 +159,7 @@ function AccordionRow({
       <h3>
         <button
           {...header}
-          className="flex w-full items-center gap-4 px-6 py-5 text-left outline-none transition-colors duration-150 hover:bg-bone focus-visible:bg-sand/60"
+          className="flex w-full items-center gap-4 px-6 py-5 text-left transition-colors duration-150 hover:bg-bone focus-visible:bg-sand/60"
         >
           <span className={`min-w-0 flex-1 text-[17px] font-semibold ${open ? "text-espresso" : "text-ink"}`}>
             {item.title}

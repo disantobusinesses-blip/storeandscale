@@ -30,7 +30,7 @@ function QuestionnaireItem({
     <QuestionnairePrimitive.Item
       data-slot="questionnaire-item"
       data-multiple={props.multiple ? "" : undefined}
-      className={cn("flex min-w-0 flex-col gap-5 border-0 p-0 outline-none", className)}
+      className={cn("flex min-w-0 flex-col gap-5 border-0 p-0", className)}
       {...props}
     />
   );
@@ -65,7 +65,7 @@ function QuestionnaireChoice({ children, className, ...props }: React.ComponentP
     <QuestionnairePrimitive.Choice
       data-slot="questionnaire-choice"
       className={cn(
-        "group/choice relative flex min-h-16 cursor-pointer select-none items-center gap-4 rounded-[20px] border border-[#e2d9cc] bg-white px-5 py-4 text-start text-[16px] font-medium text-ink outline-none transition-colors hover:border-clay hover:bg-bone has-[>input:focus-visible]:ring-2 has-[>input:focus-visible]:ring-clay data-checked:border-espresso data-checked:bg-sand/40 data-invalid:border-[#b42318]",
+        "group/choice relative flex min-h-16 cursor-pointer select-none items-center gap-4 rounded-[20px] border border-[#e2d9cc] bg-white px-5 py-4 text-start text-[16px] font-medium text-ink transition-colors hover:border-clay hover:bg-bone has-[>input:focus-visible]:ring-2 has-[>input:focus-visible]:ring-clay data-checked:border-espresso data-checked:bg-sand/40 data-invalid:border-[#b42318]",
         className,
       )}
       {...props}
@@ -93,7 +93,7 @@ function QuestionnaireInput({ className, ...props }: React.ComponentProps<typeof
     <QuestionnairePrimitive.Input
       data-slot="questionnaire-input"
       className={cn(
-        "h-14 w-full min-w-0 rounded-[18px] border border-[#d9cfc1] bg-white px-5 text-[17px] text-ink outline-none transition-[color,box-shadow] placeholder:text-[#9b8f82] focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 aria-invalid:border-[#b42318]",
+        "h-14 w-full min-w-0 rounded-[18px] border border-[#d9cfc1] bg-white px-5 text-[17px] text-ink transition-[color,box-shadow] placeholder:text-[#9b8f82] focus-visible:border-clay focus-visible:ring-2 focus-visible:ring-clay/40 aria-invalid:border-[#b42318]",
         className,
       )}
       {...props}

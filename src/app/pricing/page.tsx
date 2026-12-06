@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import PageCta from "@/components/page-cta";
 import { SectionHeading } from "@/components/page-header";
@@ -6,11 +7,11 @@ import { PricingToggle } from "@/components/ui/pricing-toggle";
 import { Accordion } from "@/components/ui/accordion";
 import { FAQ_GENERAL, OVERVIEW_TIERS } from "@/lib/site-data";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Pricing: Shopify Stores and Websites",
   description: "Clear starting prices for Shopify stores, custom websites and single page builds. From $859 + GST, with monthly plans from $59.",
-  alternates: { canonical: "/pricing" },
-};
+  path: "/pricing",
+});
 
 const MONTHLY = [
   { name: "Hosting", price: "$59", text: "Fast, secure hosting with backups for custom websites." },

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Clause, EMAIL, ENTITY, LegalPage } from "@/components/legal-page";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Terms and Conditions",
-  description: "The terms that apply to Store & Scale website builds, Shopify stores, monthly plans, content and ad creative services.",
-  alternates: { canonical: "/terms" },
-};
+  description: "The terms that apply to Store & Scale website builds, Shopify stores, monthly plans, content and ad creative services in Australia.",
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (

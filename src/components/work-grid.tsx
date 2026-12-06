@@ -23,15 +23,16 @@ function Grid({ items }: { items: Project[] }) {
             href={p.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="group block overflow-hidden rounded-[24px] border border-[#e2d9cc] bg-white outline-none focus-visible:ring-2 focus-visible:ring-clay"
+            className="group block overflow-hidden rounded-[24px] border border-[#e2d9cc] bg-white"
           >
             <div className="relative aspect-[16/10] overflow-hidden bg-sand">
               <Image
                 src={`/work/d-${p.slug}.webp`}
                 alt={`${p.name} website homepage`}
-                fill
+                width={1200}
+                height={750}
                 sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
-                className="object-cover object-top"
+                className="absolute inset-0 h-full w-full object-cover object-top"
               />
             </div>
             <div className="flex items-start justify-between gap-4 p-5">

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import QuoteForm from "@/components/quote-form";
 
-export const metadata: Metadata = {
-  title: "Get a Quote",
-  description: "Get a fixed quote for a Shopify store, custom website or content and ad creative. Answer a few quick questions.",
-  alternates: { canonical: "/quote" },
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Get a Free Quote for a Store or Website",
+  description: "Get a fixed quote for a Shopify store, custom website, or content and ad creatives. Answer a few quick questions and we reply within one business day.",
+  path: "/quote",
+});
 
 export default function QuotePage() {
   return (

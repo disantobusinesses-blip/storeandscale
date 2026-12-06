@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Gauge, MapPin, MessageSquareText, Search, ShieldCheck, Sparkles } from "lucide-react";
 import PageHeader, { SectionHeading } from "@/components/page-header";
 import PageCta from "@/components/page-cta";
@@ -7,11 +8,11 @@ import { Accordion } from "@/components/ui/accordion";
 import { AnimatedFolder } from "@/components/ui/animated-folder";
 import { BRAND_WORK, FAQ_WEBSITES, SERVICE_WORK, WEBSITE_TIERS } from "@/lib/site-data";
 
-export const metadata: Metadata = {
-  title: "Custom Websites for Trades and Service Businesses",
+export const metadata: Metadata = pageMetadata({
+  title: "Custom Websites for Trades and Services",
   description: "Fast, custom-built websites for Australian trades and service businesses. No templates, built for Google. From $859 + GST.",
-  alternates: { canonical: "/websites" },
-};
+  path: "/websites",
+});
 
 const INCLUDED = [
   { icon: Sparkles, title: "Custom design", text: "Designed for your business from scratch. No templates, no page builders." },
