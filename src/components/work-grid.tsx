@@ -11,6 +11,10 @@ const PROJECTS: Project[] = [
   { slug: "eay", name: "EAY Electrical", type: "Custom website", line: "Licensed electricians, Melbourne", url: "https://eayelectrical.com.au" },
   { slug: "earthborne", name: "Earthborne By Design", type: "Custom website", line: "Interior design studio, Gold Coast", url: "https://www.earthbornebydesign.com.au" },
   { slug: "estetica", name: "Estética Socials", type: "Custom website", line: "Social media studio, Sydney", url: "https://esteticasydney.com" },
+  { slug: "reborn", name: "Reborn Physiques", type: "Custom website", line: "Online bodybuilding and lifestyle coaching", url: "https://rebornphysiques.com" },
+  { slug: "azzura", name: "Azzura Consulting", type: "Custom website", line: "Business strategy consulting", url: "https://www.azzuraconsulting.com.au" },
+  { slug: "tamar", name: "Tamar Cabinets", type: "Custom website", line: "Bespoke cabinetry and joinery, Melbourne", url: "https://www.tamarcabinets.com.au" },
+  { slug: "jpp", name: "Just Pro Plumbing", type: "Custom website", line: "Licensed plumbers, Sydney", url: "https://www.justproplumbing.com.au" },
   { slug: "onyx", name: "Onyx Global", type: "Custom website", line: "Travel card and digital wallet", url: "https://onyxglobal.com.au" },
 ];
 
