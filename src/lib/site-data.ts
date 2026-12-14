@@ -9,11 +9,15 @@ export const SERVICE_WORK: FolderProject[] = [
   { id: "earthborne", title: "Earthborne By Design", url: "https://www.earthbornebydesign.com.au", image: "/work/d-earthborne.webp", thumb: "/work/m-earthborne.webp" },
   { id: "eay", title: "EAY Electrical", url: "https://eayelectrical.com.au", image: "/work/d-eay.webp", thumb: "/work/m-eay.webp" },
   { id: "bynd", title: "BYND MOTION", url: "https://byndmotion.com", image: "/work/d-bynd.webp", thumb: "/work/m-bynd.webp" },
+  { id: "estetica", title: "Estética Socials", url: "https://esteticasydney.com", image: "/work/d-estetica.webp", thumb: "/work/m-estetica.webp" },
+  { id: "reborn", title: "Reborn Physiques", url: "https://rebornphysiques.com", image: "/work/d-reborn.webp", thumb: "/work/m-reborn.webp" },
+  { id: "azzura", title: "Azzura Consulting", url: "https://www.azzuraconsulting.com.au", image: "/work/d-azzura.webp", thumb: "/work/m-azzura.webp" },
+  { id: "tamar", title: "Tamar Cabinets", url: "https://www.tamarcabinets.com.au", image: "/work/d-tamar.webp", thumb: "/work/m-tamar.webp" },
+  { id: "jpp", title: "Just Pro Plumbing", url: "https://www.justproplumbing.com.au", image: "/work/d-jpp.webp", thumb: "/work/m-jpp.webp" },
 ];
 
 export const BRAND_WORK: FolderProject[] = [
   { id: "onyx", title: "Onyx Global", url: "https://onyxglobal.com.au", image: "/work/d-onyx.webp", thumb: "/work/m-onyx.webp" },
-  { id: "estetica", title: "Estética Socials", url: "https://esteticasydney.com", image: "/work/d-estetica.webp", thumb: "/work/m-estetica.webp" },
   { id: "globalconnect", title: "The Global Connect", url: "https://theglobalconnect.com.au", image: "/work/d-globalconnect.webp", thumb: "/work/m-globalconnect.webp" },
 ];
 
