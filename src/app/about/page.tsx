@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMetadata, SITE } from "@/lib/seo";
 import { BUSINESS, FOUNDER_ID, ORG_ID } from "@/lib/business";
-import PageHeader, { SectionHeading } from "@/components/page-header";
+import { SectionHeading } from "@/components/page-header";
+import Elias from "@/components/ui/elias-author-hero";
 import PageCta from "@/components/page-cta";
 
 export const metadata: Metadata = pageMetadata({
@@ -52,13 +53,23 @@ export default function AboutPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <PageHeader
-        eyebrow="About"
-        title="Built in Melbourne. Selling Australia-wide."
-        intro="Store & Scale designs and builds Shopify stores and custom websites for Australian businesses, then makes the content and ad creative that brings buyers back."
+      <Elias
+        name={{ first: "Stef", last: "Disanto" }}
+        intro={{
+          roles: ["Founder", "Store & Scale"],
+          headline: ["Built in Melbourne.", "Selling Australia-wide."],
+          description:
+            "Store & Scale designs and builds Shopify stores and custom websites for Australian businesses, then makes the content and ad creative that brings buyers back.",
+        }}
+        portrait={{
+          src: "/brand/founder-studio.webp",
+          width: 1608,
+          height: 2004,
+          alt: "Stefano Disanto, founder of Store & Scale, in a white photo studio behind a camera on a tripod",
+        }}
       />
 
-      <section aria-labelledby="who" className="bg-bone px-5 pb-20 sm:pb-28">
+      <section aria-labelledby="who" className="bg-bone px-5 pb-20 pt-20 sm:pb-28 sm:pt-28">
         <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1.2fr_1fr]">
           <div>
             <SectionHeading id="who" eyebrow="Who runs it" title="One founder, start to finish." />
@@ -78,7 +89,7 @@ export default function AboutPage() {
               </p>
             </div>
           </div>
-          <dl className="h-fit rounded-[28px] border border-[#e2d9cc] bg-white p-7 sm:p-9">
+            <dl className="h-fit rounded-[28px] border border-[#e2d9cc] bg-white p-7 sm:p-9">
             {FACTS.map((f) => (
               <div key={f.label} className="flex flex-col gap-1 border-b border-[#efe7dc] py-4 first:pt-0 last:border-0 last:pb-0 sm:flex-row sm:justify-between sm:gap-6">
                 <dt className="text-sm font-semibold uppercase tracking-[0.14em] text-clay">{f.label}</dt>
@@ -93,7 +104,7 @@ export default function AboutPage() {
                 </dd>
               </div>
             ))}
-          </dl>
+            </dl>
         </div>
       </section>
 
