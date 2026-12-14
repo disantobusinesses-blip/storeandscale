@@ -35,7 +35,7 @@ export default function ContactPage() {
       <PageHeader
         eyebrow="Contact"
         title="Talk to us by email."
-        intro="The fastest way to a price is the quote form: it shows your starting price in AUD before you send anything. For anything else, email us and we reply within one business day."
+        intro="The fastest way to a price is the quote form: it shows your starting price in AUD before you send your request. For anything else, email us and we reply within one business day."
       />
       <section aria-labelledby="contact-details" className="bg-bone px-5 pb-24 sm:pb-32">
         <div className="mx-auto max-w-3xl">

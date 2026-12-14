@@ -28,7 +28,7 @@ export default function QuotePage() {
           <ol className="mt-6 space-y-4 text-[17px] leading-relaxed text-[#3d342e]">
             <li>
               <strong className="text-ink">1. You see your starting price first.</strong> The form shows the starting price for the package you
-              pick, in AUD, before you send anything.
+              pick, in AUD, before you send your request.
             </li>
             <li>
               <strong className="text-ink">2. We reply within one business day.</strong> You get a fixed quote by email from hello@storeandscale.com,

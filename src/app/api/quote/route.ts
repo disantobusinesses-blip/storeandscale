@@ -9,7 +9,7 @@ import { estimateFor, estimateLine } from "@/lib/quote-pricing";
 
 export const runtime = "nodejs";
 
-const FIELDS = ["need", "package", "pages", "store_type", "content_amount", "creative_amount", "budget_ok", "name", "email", "business", "notes"] as const;
+const FIELDS = ["need", "package", "pages", "store_type", "content_amount", "creative_amount", "budget_ok", "name", "business", "email", "phone", "notes"] as const;
 
 function clean(v: unknown) {
   return String(v ?? "").slice(0, 2000).replace(/[<>]/g, "");

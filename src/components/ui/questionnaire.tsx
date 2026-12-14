@@ -12,11 +12,34 @@ function Questionnaire({ className, ...props }: React.ComponentProps<typeof Ques
   return <QuestionnairePrimitive.Root data-slot="questionnaire" className={cn("flex w-full min-w-0 flex-col gap-6", className)} {...props} />;
 }
 
-function QuestionnaireProgress({ className, ...props }: React.ComponentProps<typeof QuestionnairePrimitive.Progress>) {
+function QuestionnaireProgress({
+  className,
+  expectedTotal,
+  ...props
+}: React.ComponentProps<typeof QuestionnairePrimitive.Progress> & { expectedTotal?: number }) {
   return (
     <QuestionnairePrimitive.Progress
       data-slot="questionnaire-progress"
-      className={cn("min-h-[1lh] text-sm font-semibold uppercase tracking-[0.14em] text-clay tabular-nums", className)}
+      className={cn("flex flex-col gap-2", className)}
+      render={(p, state) => {
+        // Later questions mount as answers come in, so use the expected total
+        // to keep the bar moving forward only.
+        const total = Math.max(state.total, expectedTotal ?? 0, 1);
+        const pct = Math.min(100, Math.round((state.current / total) * 100));
+        return (
+          <div {...p} aria-valuemax={total} aria-valuetext={`Step ${state.current} of ${total}`}>
+            <div className="flex items-baseline justify-between text-sm font-semibold uppercase tracking-[0.14em] tabular-nums">
+              <span className="text-clay">
+                Step {state.current} of {total}
+              </span>
+              <span className="text-[#5c5249]">{pct}% done</span>
+            </div>
+            <div className="h-2 overflow-hidden rounded-full bg-sand">
+              <div className="h-full rounded-full bg-espresso transition-[width] duration-500 ease-out motion-reduce:transition-none" style={{ width: `${pct}%` }} />
+            </div>
+          </div>
+        );
+      }}
       {...props}
     />
   );
@@ -60,7 +83,12 @@ function QuestionnaireChoices({ className, ...props }: React.ComponentProps<type
   return <QuestionnairePrimitive.Choices data-slot="questionnaire-choices" className={cn("grid min-w-0 gap-3", className)} {...props} />;
 }
 
-function QuestionnaireChoice({ children, className, ...props }: React.ComponentProps<typeof QuestionnairePrimitive.Choice>) {
+function QuestionnaireChoice({
+  children,
+  className,
+  trailing,
+  ...props
+}: React.ComponentProps<typeof QuestionnairePrimitive.Choice> & { trailing?: React.ReactNode }) {
   return (
     <QuestionnairePrimitive.Choice
       data-slot="questionnaire-choice"
@@ -80,6 +108,8 @@ function QuestionnaireChoice({ children, className, ...props }: React.ComponentP
       <QuestionnairePrimitive.ChoiceLabel data-slot="questionnaire-choice-label" className="flex min-w-0 flex-1 flex-col gap-0.5 leading-snug">
         {children}
       </QuestionnairePrimitive.ChoiceLabel>
+      {/* Sits above the full-card radio input so it can be tapped on its own. */}
+      {trailing && <span className="relative z-20 shrink-0">{trailing}</span>}
     </QuestionnairePrimitive.Choice>
   );
 }
