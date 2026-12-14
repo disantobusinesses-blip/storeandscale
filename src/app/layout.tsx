@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { BUSINESS, SAME_AS } from "@/lib/business";
+import { BUSINESS, FOUNDER_ID, ORG_ID, SAME_AS } from "@/lib/business";
 import { Archivo, Inter } from "next/font/google";
 import "./globals.css";
 import SiteNav from "@/components/site-nav";
@@ -54,7 +54,7 @@ const schema = {
   "@graph": [
     {
       "@type": "Organization",
-      "@id": `${SITE}/#organization`,
+      "@id": ORG_ID,
       name: BUSINESS.name,
       alternateName: BUSINESS.alternateName,
       url: SITE,
@@ -63,7 +63,7 @@ const schema = {
       email: BUSINESS.email,
       description:
         "Shopify store design and custom website development for Australian businesses, plus content and ad creative.",
-      founder: { "@type": "Person", name: BUSINESS.founder },
+      founder: { "@id": FOUNDER_ID },
       legalName: BUSINESS.legalName,
       taxID: BUSINESS.abn,
       parentOrganization: {
@@ -96,7 +96,15 @@ const schema = {
       alternateName: BUSINESS.alternateName,
       url: SITE,
       inLanguage: "en-AU",
-      publisher: { "@id": `${SITE}/#organization` },
+      publisher: { "@id": ORG_ID },
+    },
+    {
+      "@type": "Person",
+      "@id": FOUNDER_ID,
+      name: BUSINESS.founder,
+      jobTitle: "Founder",
+      url: `${SITE}/about`,
+      worksFor: { "@id": ORG_ID },
     },
   ],
 };

@@ -33,11 +33,18 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  images: { minimumCacheTTL: 86400 },
   async redirects() {
     return LEGACY_BLOG_EXCLUDED.map((p) => ({ source: `/blog/${p.slug}`, destination: p.to, permanent: false }));
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // Screenshots and brand files are not fingerprinted, so cache for a day
+      // and refresh in the background rather than forever.
+      { source: "/work/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }] },
+      { source: "/brand/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }] },
+    ];
   },
 };
 

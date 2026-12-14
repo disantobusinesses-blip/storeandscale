@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { formatDate, type PostCard as Card } from "@/lib/blog";
 
-export default function PostCard({ post, headingLevel = "h2" }: { post: Card; headingLevel?: "h2" | "h3" }) {
+export default function PostCard({ post, headingLevel = "h2", eager = false }: { post: Card; headingLevel?: "h2" | "h3"; eager?: boolean }) {
   const Heading = headingLevel;
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-[28px] border border-[#e2d9cc] bg-white transition-shadow hover:shadow-[0_30px_60px_-40px_rgba(71,49,38,0.55)]">
@@ -13,7 +13,8 @@ export default function PostCard({ post, headingLevel = "h2" }: { post: Card; he
             alt={post.featured_image_alt || post.title}
             width={1200}
             height={630}
-            loading="lazy"
+            loading={eager ? "eager" : "lazy"}
+            fetchPriority={eager ? "high" : undefined}
             decoding="async"
             className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />

@@ -5,6 +5,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import { gsap } from "gsap";
+import { workImageSize } from "@/lib/work-image";
 
 const TOTAL_FALLBACK = 12;
 const Z_FAR = -2400;
@@ -120,7 +121,7 @@ export default function Endless({ images, children }: { images: string[]; childr
           {images.map((url) => (
             <div className="endless-plane" key={url}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={url} alt="" decoding="async" />
+              <img src={url} alt="" {...workImageSize(url)} decoding="async" />
             </div>
           ))}
         </div>

@@ -43,6 +43,7 @@ ${pkgLines("website")}
 - [Our work](${SITE}/work): live stores and websites we have built
 - [FAQ](${SITE}/faq): common questions on pricing, ownership and process
 - [About](${SITE}/about): who runs the business, ABN and location
+- [Contact](${SITE}/contact): email and reply times
 - [Get a quote](${SITE}/quote): see your starting price, then request a fixed quote
 - [Blog](${SITE}/blog): guides for Australian business owners
 

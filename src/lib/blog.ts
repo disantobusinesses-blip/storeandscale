@@ -23,14 +23,14 @@ export type Post = {
   updated_at: string;
 };
 
-export type PostCard = Pick<Post, "slug" | "title" | "excerpt" | "category" | "reading_time" | "featured_image" | "featured_image_alt" | "published_at">;
+export type PostCard = Pick<Post, "slug" | "title" | "excerpt" | "category" | "reading_time" | "featured_image" | "featured_image_alt" | "published_at" | "updated_at">;
 
 export const BLOG_REVALIDATE = 600;
 
 const URL = process.env.NEXT_PUBLIC_IAS_SUPABASE_URL;
 const KEY = process.env.NEXT_PUBLIC_IAS_SUPABASE_ANON_KEY;
 const TABLE = "storeandscale_posts";
-const CARD_FIELDS = "slug,title,excerpt,category,reading_time,featured_image,featured_image_alt,published_at";
+const CARD_FIELDS = "slug,title,excerpt,category,reading_time,featured_image,featured_image_alt,published_at,updated_at";
 
 async function query<T>(params: string): Promise<T[]> {
   if (!URL || !KEY) {

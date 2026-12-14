@@ -23,4 +23,7 @@ export const BUSINESS = {
   googleProfileUrl: null as string | null,
 } as const;
 
+export const ORG_ID = "https://storeandscale.com/#organization";
+export const FOUNDER_ID = "https://storeandscale.com/about#founder";
+
 export const SAME_AS = [BUSINESS.instagramUrl, BUSINESS.googleProfileUrl].filter((u): u is string => Boolean(u));

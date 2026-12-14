@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import PageHeader from "@/components/page-header";
 import PageCta from "@/components/page-cta";
@@ -38,6 +39,27 @@ export default function WorkPage() {
             Every project
           </h2>
           <WorkGrid />
+        </div>
+      </section>
+      <section aria-labelledby="work-approach" className="bg-bone px-5 py-20 sm:py-24">
+        <div className="mx-auto max-w-3xl">
+          <h2 id="work-approach" className="font-display text-3xl uppercase leading-none text-ink sm:text-5xl">How these were built</h2>
+          <div className="mt-6 space-y-5 text-lg leading-relaxed text-[#3d342e]">
+            <p>
+              Every site on this page was designed and built by Store &amp; Scale and is live today. The Shopify stores run on Shopify&apos;s own
+              theme system, so each owner manages products, prices and discounts in their own admin. The custom websites are built for
+              speed, and the trade and service sites are laid out to turn visitors into enquiries.
+            </p>
+            <p>
+              The mix covers product brands selling online and trade and service businesses winning work from Google. If you are weighing
+              up which one suits you, read{" "}
+              <Link href="/blog/shopify-vs-custom-website" className="font-semibold text-espresso underline decoration-clay underline-offset-4">
+                Shopify vs a custom website
+              </Link>{" "}
+              or see the starting prices on our{" "}
+              <Link href="/pricing" className="font-semibold text-espresso underline decoration-clay underline-offset-4">pricing page</Link>.
+            </p>
+          </div>
         </div>
       </section>
       <ReviewsSection id="work-reviews" />

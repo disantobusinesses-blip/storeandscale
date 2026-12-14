@@ -48,11 +48,11 @@ export default function PrivacyPage() {
         </ul>
       </Clause>
 
-      <Clause n={3} title="Who we share it with">
-        <p>We do not sell, rent or trade your personal information. We share it only with service providers who help us run our business, such as:</p>
+      <Clause n={3} title="Who we share it with (sub-processors)">
+        <p>We do not sell, rent or trade your personal information. We share it only with service providers (sub-processors) who process data on our behalf to help us run our business, such as:</p>
         <ul>
           <li>Website hosting and infrastructure providers (for example Vercel).</li>
-          <li>Email delivery providers, so quote requests and messages reach us.</li>
+          <li>Email delivery providers, so quote requests and messages reach us (for example Google Workspace).</li>
           <li>Payment processors (for example Stripe).</li>
           <li>Analytics and advertising platforms (for example Google Analytics and Meta).</li>
           <li>Spam protection services on our forms (for example Cloudflare).</li>

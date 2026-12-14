@@ -57,7 +57,7 @@ export default function ShopifyPage() {
             rel="noopener noreferrer"
             className="relative block aspect-[16/10] overflow-hidden rounded-[24px]"
           >
-            <Image src="/work/d-halo.webp" alt="HALO Shopify store homepage" width={1200} height={750} sizes="(min-width: 1024px) 640px, 100vw" className="absolute inset-0 h-full w-full object-cover object-top" />
+            <Image src="/work/d-halo.webp" alt="HALO Shopify store homepage" width={1200} height={750} priority sizes="(min-width: 1024px) 640px, 100vw" className="absolute inset-0 h-full w-full object-cover object-top" />
           </a>
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.18em] text-clay">Featured store</p>

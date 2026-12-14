@@ -8,6 +8,7 @@ import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
 import { animate, motion, useInView, useReducedMotion } from "framer-motion";
 import { CircleCheck } from "lucide-react";
+import { workImageSize } from "@/lib/work-image";
 
 export type OrbitRing = "outer" | "inner";
 interface OrbitBase {
@@ -65,7 +66,7 @@ function OrbitAvatar({ src, alt, size = 76 }: OrbitAvatarItem) {
     <div className="rounded-full border border-[#e2d9cc] bg-white p-[3px] shadow-[0_6px_16px_-6px_rgba(71,49,38,0.35)]" style={{ width: size, height: size }}>
       <div className="h-full w-full overflow-hidden rounded-full bg-sand">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} alt={alt ?? ""} draggable={false} className="h-full w-full select-none object-cover object-top" />
+        <img src={src} alt={alt ?? ""} {...workImageSize(src)} loading="lazy" decoding="async" draggable={false} className="h-full w-full select-none object-cover object-top" />
       </div>
     </div>
   );

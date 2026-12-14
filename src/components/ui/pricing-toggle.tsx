@@ -56,6 +56,7 @@ export function PricingToggle({
         </div>
 
         <ToggleGroup.Root
+          style={{ outline: "revert" }}
           type="single"
           value={selected}
           onValueChange={(v) => v && setSelected(v)}

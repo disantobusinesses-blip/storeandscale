@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMetadata, SITE } from "@/lib/seo";
-import { BUSINESS } from "@/lib/business";
+import { BUSINESS, FOUNDER_ID, ORG_ID } from "@/lib/business";
 import PageHeader, { SectionHeading } from "@/components/page-header";
 import PageCta from "@/components/page-cta";
 
@@ -44,7 +44,8 @@ const schema = {
   "@type": "AboutPage",
   url: `${SITE}/about`,
   name: "About Store & Scale",
-  mainEntity: { "@id": `${SITE}/#organization` },
+  mainEntity: { "@id": ORG_ID },
+  about: { "@id": FOUNDER_ID },
 };
 
 export default function AboutPage() {

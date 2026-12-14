@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
+import Link from "next/link";
 import QuoteForm from "@/components/quote-form";
+import { MONTHLY, PACKAGES, aud } from "@/lib/quote-pricing";
 
 export const metadata: Metadata = pageMetadata({
   title: "Get a Free Quote for a Store or Website",
@@ -20,6 +22,51 @@ export default function QuotePage() {
         <div className="mt-10">
           <QuoteForm />
         </div>
+
+        <section aria-labelledby="next-steps" className="mt-20">
+          <h2 id="next-steps" className="font-display text-3xl uppercase leading-none text-ink sm:text-4xl">What happens next</h2>
+          <ol className="mt-6 space-y-4 text-[17px] leading-relaxed text-[#3d342e]">
+            <li>
+              <strong className="text-ink">1. You see your starting price first.</strong> The form shows the starting price for the package you
+              pick, in AUD, before you send anything.
+            </li>
+            <li>
+              <strong className="text-ink">2. We reply within one business day.</strong> You get a fixed quote by email from hello@storeandscale.com,
+              with what is included and the monthly plan that goes with it.
+            </li>
+            <li>
+              <strong className="text-ink">3. You decide.</strong> There is no call to book and no pressure. Reply to the email with any questions,
+              or say go when you are ready.
+            </li>
+          </ol>
+        </section>
+
+        <section aria-labelledby="start-prices" className="mt-16">
+          <h2 id="start-prices" className="font-display text-3xl uppercase leading-none text-ink sm:text-4xl">Starting prices</h2>
+          <p className="mt-4 text-[17px] text-[#5c5249]">All prices are in Australian dollars and exclude GST.</p>
+          <div className="mt-6 grid gap-6 sm:grid-cols-2">
+            {(["shopify", "website"] as const).map((need) => (
+              <div key={need} className="rounded-[24px] border border-[#e2d9cc] bg-white p-6">
+                <h3 className="text-lg font-bold text-ink">{need === "shopify" ? "Shopify stores" : "Custom websites"}</h3>
+                <ul className="mt-3 space-y-2 text-[15px] text-[#3d342e]">
+                  {Object.values(PACKAGES[need]).map((p) => (
+                    <li key={p.label} className="flex justify-between gap-4">
+                      <span>{p.label.replace(/ (Shopify store|website)$/, "")}</span>
+                      <span className="font-semibold text-ink">{aud(p.from)}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-3 text-sm text-[#5c5249]">
+                  {MONTHLY[need].label} from {aud(MONTHLY[need].from)} a month.
+                </p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-6 text-[15px] text-[#5c5249]">
+            Content and ad creatives are priced by quote. See everything each package includes on the{" "}
+            <Link href="/pricing" className="font-semibold text-espresso underline decoration-clay underline-offset-4">pricing page</Link>.
+          </p>
+        </section>
       </div>
     </section>
   );

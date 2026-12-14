@@ -6,6 +6,7 @@ import type React from "react";
 import { forwardRef, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, ExternalLink, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { workImageSize } from "@/lib/work-image";
 
 export interface FolderProject {
   id: string;
@@ -325,7 +326,7 @@ function ImageLightbox({
             >
               {projects.map((p) => (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img key={p.id} src={p.image} alt={`${p.title} website`} className="h-auto max-h-[70vh] w-full flex-shrink-0 bg-bone object-contain" style={{ minWidth: "100%" }} />
+                <img key={p.id} src={p.image} alt={`${p.title} website`} {...workImageSize(p.image)} loading="lazy" decoding="async" className="h-auto max-h-[70vh] w-full flex-shrink-0 bg-bone object-contain" style={{ minWidth: "100%" }} />
               ))}
             </div>
           </div>
@@ -398,7 +399,7 @@ const ProjectCard = forwardRef<
       }}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={image} alt="" className="h-full w-full object-cover object-top" />
+      <img src={image} alt="" {...workImageSize(image)} loading="lazy" decoding="async" className="h-full w-full object-cover object-top" />
       <span className="absolute inset-0 bg-gradient-to-t from-espresso/70 to-transparent" />
       <span className="absolute bottom-1.5 left-1.5 right-1.5 truncate text-left text-[10px] font-semibold text-bone">{title}</span>
     </button>

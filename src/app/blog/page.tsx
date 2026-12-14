@@ -5,6 +5,7 @@ import PageHeader from "@/components/page-header";
 import PageCta from "@/components/page-cta";
 import PostCard from "@/components/blog/post-card";
 import { getPosts } from "@/lib/blog";
+import { ORG_ID } from "@/lib/business";
 
 export const revalidate = 600;
 
@@ -22,7 +23,7 @@ export default async function BlogPage() {
     "@type": "Blog",
     name: "Store & Scale Blog",
     url: `${SITE}/blog`,
-    publisher: { "@type": "Organization", name: "Store & Scale", url: SITE },
+    publisher: { "@id": ORG_ID },
     blogPost: posts.slice(0, 20).map((p) => ({
       "@type": "BlogPosting",
       headline: p.title,
@@ -47,8 +48,8 @@ export default async function BlogPage() {
           </h2>
           {posts.length > 0 ? (
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {posts.map((p) => (
-                <PostCard key={p.slug} post={p} headingLevel="h3" />
+              {posts.map((p, i) => (
+                <PostCard key={p.slug} post={p} headingLevel="h3" eager={i < 3} />
               ))}
             </div>
           ) : (

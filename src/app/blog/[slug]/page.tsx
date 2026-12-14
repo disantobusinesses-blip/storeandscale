@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SITE } from "@/lib/seo";
+import { BUSINESS, FOUNDER_ID, ORG_ID } from "@/lib/business";
 import PageCta from "@/components/page-cta";
 import PostCard from "@/components/blog/post-card";
 import { faqEntries, formatDate, getPost, getPosts, getRelated } from "@/lib/blog";
@@ -66,8 +67,11 @@ export default async function BlogPostPage({ params }: Props) {
       image: [image],
       datePublished: post.published_at,
       dateModified: post.updated_at,
-      author: { "@type": "Person", name: post.author },
-      publisher: { "@type": "Organization", name: "Store & Scale", logo: { "@type": "ImageObject", url: `${SITE}/brand/ss-monogram.png` } },
+      author:
+        post.author === BUSINESS.founder
+          ? { "@type": "Person", "@id": FOUNDER_ID, name: post.author, url: `${SITE}/about` }
+          : { "@type": "Person", name: post.author },
+      publisher: { "@id": ORG_ID },
       mainEntityOfPage: { "@type": "WebPage", "@id": url },
       keywords: post.tags.length ? post.tags.join(", ") : undefined,
     },
@@ -110,7 +114,16 @@ export default async function BlogPostPage({ params }: Props) {
           {post.category && <p className="mt-8 text-sm font-semibold uppercase tracking-[0.18em] text-clay">{post.category}</p>}
           <h1 className="font-display mt-4 text-4xl uppercase leading-[0.92] text-ink sm:text-6xl">{post.title}</h1>
           <p className="mt-6 flex flex-wrap gap-x-4 gap-y-1 text-[15px] text-[#5c5249]">
-            <span>By {post.author}</span>
+            <span>
+              By{" "}
+              {post.author === BUSINESS.founder ? (
+                <Link href="/about" className="font-medium text-espresso underline decoration-clay underline-offset-4">
+                  {post.author}
+                </Link>
+              ) : (
+                post.author
+              )}
+            </span>
             <time dateTime={post.published_at}>{formatDate(post.published_at)}</time>
             {post.reading_time && <span>{post.reading_time}</span>}
           </p>
