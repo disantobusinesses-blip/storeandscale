@@ -11,6 +11,7 @@ const SERVICES = [
 const COMPANY = [
   { label: "Our work", href: "/work" },
   { label: "FAQ", href: "/faq" },
+  { label: "Blog", href: "/blog" },
   { label: "Privacy policy", href: "/privacy" },
   { label: "Terms and conditions", href: "/terms" },
 ];

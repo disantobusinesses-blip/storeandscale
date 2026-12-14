@@ -7,6 +7,7 @@ const LINKS = [
   { label: "Scale", href: "/scale" },
   { label: "Pricing", href: "/pricing" },
   { label: "FAQ", href: "/faq" },
+  { label: "Blog", href: "/blog" },
   { label: "Get a quote", href: "/quote" },
 ];
 
