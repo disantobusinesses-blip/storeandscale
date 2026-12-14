@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { estimateFor, estimateLine } from "@/lib/quote-pricing";
 
 // Sends quote requests to hello@storeandscale.com over SMTP (Google Workspace),
 // same setup as the IAS site. Needs in Vercel: SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS
@@ -8,7 +9,7 @@ import nodemailer from "nodemailer";
 
 export const runtime = "nodejs";
 
-const FIELDS = ["need", "package", "pages", "store_type", "content_amount", "creative_amount", "name", "email", "business", "notes"] as const;
+const FIELDS = ["need", "package", "pages", "store_type", "content_amount", "creative_amount", "budget_ok", "name", "email", "business", "notes"] as const;
 
 function clean(v: unknown) {
   return String(v ?? "").slice(0, 2000).replace(/[<>]/g, "");
@@ -34,7 +35,7 @@ export async function POST(req: Request) {
   }
 
   // Backup copy of every lead in the Vercel logs, in case email ever fails.
-  console.log("QUOTE_REQUEST", JSON.stringify(data));
+  console.log("QUOTE_REQUEST", JSON.stringify({ ...data, price: estimateLine(estimateFor(data.need, data.package)) }));
 
   const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS } = process.env;
   if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) {
@@ -50,13 +51,18 @@ export async function POST(req: Request) {
     auth: { user: SMTP_USER, pass: SMTP_PASS },
   });
 
-  const text = FIELDS.map((k) => `${k}: ${data[k] || "-"}`).join("\n");
+  // Price comes from the server-side table for the package picked, not from the browser.
+  const estimate = estimateFor(data.need, data.package);
+  const price = estimateLine(estimate);
+  const budget = estimate?.kind === "fixed" ? (data.budget_ok === "yes" ? "Confirmed" : "Not confirmed") : "n/a (priced by quote)";
+  const text = [`PRICE SELECTED: ${price}`, `Budget confirmed: ${budget}`, "", ...FIELDS.map((k) => `${k}: ${data[k] || "-"}`)].join("\n");
+  const priceTag = estimate?.kind === "fixed" ? `from $${estimate.from.toLocaleString("en-AU")}` : "by quote";
   try {
     await transporter.sendMail({
       from: process.env.SMTP_FROM || `Store & Scale <${SMTP_USER}>`,
       to: process.env.QUOTE_TO || "hello@storeandscale.com",
       replyTo: `${data.name} <${data.email}>`,
-      subject: `New quote request: ${data.need || "general"} (${data.package || "-"}) from ${data.name}`,
+      subject: `New quote: ${estimate?.label ?? data.need ?? "general"} (${priceTag}) from ${data.name}`,
       text,
     });
   } catch (err) {

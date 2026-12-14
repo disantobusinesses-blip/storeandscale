@@ -19,9 +19,18 @@ import {
   QuestionnaireSubmit,
   QuestionnaireTitle,
 } from "@/components/ui/questionnaire";
+import { PACKAGES, aud, estimateFor } from "@/lib/quote-pricing";
 
 type Need = "website" | "shopify" | "scale";
 type Opt = { value: string; label: string; note?: string };
+
+// Package options read their prices from lib/quote-pricing, the same table the
+// email uses, so the form and the inbox can never disagree.
+const packageOptions = (need: "website" | "shopify", names: Record<string, string>): Opt[] =>
+  Object.entries(names).map(([value, label]) => {
+    const p = PACKAGES[need][value];
+    return { value, label, note: [p.detail, `From ${aud(p.from)} + GST`].filter(Boolean).join(". ") };
+  });
 
 const NEEDS: Opt[] = [
   { value: "website", label: "A website", note: "Custom site for a trade or service business" },
@@ -33,23 +42,13 @@ const NEEDS: Opt[] = [
 const STEP2: Record<Need, { title: string; description: string; options: Opt[] }> = {
   website: {
     title: "Which package?",
-    description: "Pick the closest fit. Your quote confirms the final price.",
-    options: [
-      { value: "single-page", label: "Single page", note: "From $859 + GST" },
-      { value: "starter", label: "Starter", note: "From $1,999 + GST" },
-      { value: "growth", label: "Growth", note: "From $2,999 + GST" },
-      { value: "premium", label: "Premium", note: "From $6,999 + GST" },
-    ],
+    description: "Prices in Australian dollars. Your quote confirms the final price.",
+    options: packageOptions("website", { "single-page": "Single page", starter: "Starter", growth: "Growth", premium: "Premium" }),
   },
   shopify: {
     title: "Which package?",
-    description: "Each package includes the number of products shown.",
-    options: [
-      { value: "single-product", label: "Single product store", note: "1 product. From $859 + GST" },
-      { value: "starter", label: "Starter", note: "Up to 10 products. From $1,999 + GST" },
-      { value: "growth", label: "Growth", note: "Up to 20 products. From $3,499 + GST. 1 free blog a month" },
-      { value: "premium", label: "Premium", note: "Up to 50 products. From $5,999 + GST. 1 free blog a month" },
-    ],
+    description: "Prices in Australian dollars. Each package includes the number of products shown.",
+    options: packageOptions("shopify", { "single-product": "Single product store", starter: "Starter", growth: "Growth", premium: "Premium" }),
   },
   scale: {
     title: "What kind of help?",
@@ -148,6 +147,7 @@ export default function QuoteForm() {
   }
 
   const branch = need ? `${need}-${pick ?? "none"}` : "none";
+  const estimate = estimateFor(need, pick);
 
   return (
     <div className="rounded-[32px] border border-[#e2d9cc] bg-white p-6 shadow-[0_30px_60px_-40px_rgba(71,49,38,0.5)] sm:p-10">
@@ -206,6 +206,37 @@ export default function QuoteForm() {
         )}
         {need === "scale" && (pick === "ad-creatives" || pick === "both") && (
           <ChoiceStep key={`ads-${branch}`} name="creative_amount" title="How many ad creatives?" options={monthly("creatives")} />
+        )}
+
+        {/* Price check before contact details: builds show their AUD starting price and
+            must be confirmed, so only people with the budget send a request. */}
+        {estimate?.kind === "fixed" && (
+          <QuestionnaireItem key={`budget-${branch}`} name="budget_ok" required>
+            <QuestionnaireTitle>Your starting price</QuestionnaireTitle>
+            <QuestionnaireDescription>Your quote confirms the final price for your project.</QuestionnaireDescription>
+            <div className="rounded-[24px] border border-[#e2d9cc] bg-bone p-6">
+              <p className="text-sm font-semibold uppercase tracking-[0.14em] text-clay">{estimate.label}</p>
+              <p className="mt-3 flex flex-wrap items-baseline gap-x-2 text-ink">
+                <span className="text-sm font-semibold uppercase tracking-[0.12em] text-[#5c5249]">From</span>
+                <span className="font-display text-5xl leading-none">{aud(estimate.from)}</span>
+                <span className="text-base font-medium text-[#5c5249]">+ GST</span>
+              </p>
+              <p className="mt-3 text-[15px] text-[#5c5249]">
+                Plus {estimate.monthlyLabel.toLowerCase()} from {aud(estimate.monthlyFrom)} a month + GST.
+              </p>
+            </div>
+            <QuestionnaireChoices>
+              <QuestionnaireChoice value="yes">
+                This works for my budget
+                <QuestionnaireChoiceDescription>Not the right fit? Press Back to pick another package.</QuestionnaireChoiceDescription>
+              </QuestionnaireChoice>
+            </QuestionnaireChoices>
+            <QuestionnaireError>Confirm the starting price to continue, or press Back to pick another package.</QuestionnaireError>
+            <QuestionnaireActions>
+              <QuestionnairePrevious />
+              <QuestionnaireNext />
+            </QuestionnaireActions>
+          </QuestionnaireItem>
         )}
 
         <QuestionnaireItem name="name" required>
