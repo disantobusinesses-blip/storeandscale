@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { AtSign, MapPin, Star } from "lucide-react";
+import { BUSINESS } from "@/lib/business";
 
 const SERVICES = [
   { label: "Shopify stores", href: "/shopify-stores" },
@@ -9,6 +11,7 @@ const SERVICES = [
 ];
 
 const COMPANY = [
+  { label: "About", href: "/about" },
   { label: "Our work", href: "/work" },
   { label: "FAQ", href: "/faq" },
   { label: "Blog", href: "/blog" },
@@ -29,6 +32,28 @@ export default function SiteFooter() {
             hello@storeandscale.com
           </a>
           <p className="mt-2 text-sand/70">Australian owned. Working with brands Australia-wide.</p>
+          <p className="mt-4 flex items-center gap-2 text-sand">
+            <MapPin aria-hidden className="size-4 text-clay" />
+            {BUSINESS.localityLine}
+          </p>
+          {(BUSINESS.instagramUrl || BUSINESS.googleProfileUrl) && (
+            <ul className="mt-6 flex flex-wrap gap-3" aria-label="Store & Scale profiles">
+              {BUSINESS.instagramUrl && (
+                <li>
+                  <a href={BUSINESS.instagramUrl} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-full border border-bone/20 px-4 py-2 text-sm font-semibold hover:border-sand hover:text-sand">
+                    <AtSign aria-hidden className="size-4" /> Instagram
+                  </a>
+                </li>
+              )}
+              {BUSINESS.googleProfileUrl && (
+                <li>
+                  <a href={BUSINESS.googleProfileUrl} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-full border border-bone/20 px-4 py-2 text-sm font-semibold hover:border-sand hover:text-sand">
+                    <Star aria-hidden className="size-4" /> Google reviews
+                  </a>
+                </li>
+              )}
+            </ul>
+          )}
         </div>
         <nav aria-label="Footer services">
           <p className="text-sm font-semibold uppercase tracking-[0.16em] text-sand/60">Services</p>

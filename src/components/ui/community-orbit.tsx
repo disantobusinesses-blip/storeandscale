@@ -121,10 +121,12 @@ function splitValue(value: string) {
 function CountUp({ value, delay, start }: { value: string; delay: number; start: boolean }) {
   const parts = splitValue(value);
   const reduced = useReducedMotion();
-  const [n, setN] = useState(0);
+  // Start at the real value so the server HTML shows it; the browser resets
+  // to 0 only when the count-up actually runs.
+  const [n, setN] = useState(parts?.target ?? 0);
   useEffect(() => {
-    if (!parts || !start) return;
-    if (reduced) return setN(parts.target);
+    if (!parts || !start || reduced) return;
+    setN(0);
     const controls = animate(0, parts.target, { delay, duration: 1.6, ease: [0.16, 1, 0.3, 1], onUpdate: setN });
     return () => controls.stop();
     // eslint-disable-next-line react-hooks/exhaustive-deps

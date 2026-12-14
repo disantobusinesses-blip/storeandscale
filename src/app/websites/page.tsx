@@ -10,7 +10,7 @@ import { BRAND_WORK, FAQ_WEBSITES, SERVICE_WORK, WEBSITE_TIERS } from "@/lib/sit
 
 export const metadata: Metadata = pageMetadata({
   title: "Custom Websites for Trades and Services",
-  description: "Fast, custom-built websites for Australian trades and service businesses. No templates, built for Google. From $859 + GST.",
+  description: "Fast, custom-built websites for Australian trades and service businesses, designed to win enquiries and be found on Google. From AUD $859 + GST.",
   path: "/websites",
 });
 

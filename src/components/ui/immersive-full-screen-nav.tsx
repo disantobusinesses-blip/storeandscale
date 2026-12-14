@@ -162,7 +162,7 @@ function FullscreenNav({
   return (
     <div ref={rootRef}>
       <header
-        className={`fixed inset-x-0 top-0 z-[70] border-b transition-[background-color,border-color,box-shadow] duration-500 ${
+        className={`fixed inset-x-0 top-[var(--strip-h,0px)] z-[70] border-b transition-[background-color,border-color,box-shadow] duration-500 ${
           isOpen
             ? "border-transparent bg-transparent"
             : scrolled

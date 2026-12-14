@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import PageHeader from "@/components/page-header";
 import PageCta from "@/components/page-cta";
+import ReviewsSection from "@/components/reviews/reviews-section";
 import WorkGrid from "@/components/work-grid";
 import { AnimatedFolder } from "@/components/ui/animated-folder";
 import { BRAND_WORK, SERVICE_WORK, SHOPIFY_WORK } from "@/lib/site-data";
 
 export const metadata: Metadata = pageMetadata({
   title: "Our Work: Shopify Stores and Custom Websites",
-  description: "Live Shopify stores and custom websites built by Store & Scale for Australian brands, from ecommerce to trades and service businesses.",
+  description: "See live Shopify stores and custom websites built by Store & Scale for Australian brands, from ecommerce stores to trades and service businesses.",
   path: "/work",
 });
 
@@ -39,6 +40,7 @@ export default function WorkPage() {
           <WorkGrid />
         </div>
       </section>
+      <ReviewsSection id="work-reviews" />
       <PageCta />
     </>
   );

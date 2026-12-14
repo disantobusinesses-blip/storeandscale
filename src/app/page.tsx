@@ -1,4 +1,8 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
+import ReviewsStrip from "@/components/reviews/reviews-strip";
+import ReviewsSection from "@/components/reviews/reviews-section";
 import { ArrowUpRight, Code2, Megaphone, ShoppingBag, Clapperboard, Sparkles, Store } from "lucide-react";
 import Endless from "@/components/ui/endless";
 import { HeroWordmark } from "@/components/hero-wordmark";
@@ -10,6 +14,15 @@ import { PricingToggle } from "@/components/ui/pricing-toggle";
 import { Accordion } from "@/components/ui/accordion";
 import { CtaMarquee } from "@/components/ui/cta-marquee";
 import { TextReveal } from "@/components/ui/text-reveal";
+
+export const metadata: Metadata = {
+  ...pageMetadata({
+    title: "Shopify Stores and Websites, Australia",
+    description: "Store & Scale builds Shopify stores and custom websites for Australian businesses, then makes the content and ad creative that brings buyers back.",
+    path: "/",
+  }),
+  title: { absolute: "Store & Scale | Shopify Stores and Websites, Australia" },
+};
 
 const CORRIDOR = ["bynd", "halo", "eay", "earthborne", "globalconnect", "estetica", "onyx", "halo-2", "earthborne-2", "eay-2", "estetica-2", "onyx-2"].map(
   (n) => `/work/m-${n}.webp`,
@@ -41,6 +54,7 @@ export default function Home() {
   return (
     <>
       {/* HERO */}
+      <ReviewsStrip />
       <Endless images={CORRIDOR}>
         <p className="text-xs font-semibold uppercase tracking-[0.22em] text-clay sm:text-sm">Shopify stores. Custom websites. Growth.</p>
         <h1 className="sr-only">Build the store. Scale the brand.</h1>
@@ -172,6 +186,8 @@ export default function Home() {
       </section>
 
       {/* PRICING */}
+      <ReviewsSection />
+
       <section id="pricing" aria-label="Pricing" className="scroll-mt-24 bg-white px-5 py-24 sm:py-32">
         <PricingToggle defaultValue="shopify" tiers={OVERVIEW_TIERS} />
       </section>

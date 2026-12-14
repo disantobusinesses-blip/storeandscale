@@ -5,7 +5,7 @@ import { Clause, EMAIL, ENTITY, LegalPage } from "@/components/legal-page";
 
 export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
-  description: "How Store & Scale collects, uses, stores and protects your personal information under the Australian Privacy Principles.",
+  description: "How Store & Scale collects, uses, stores and protects your personal information, in line with the Australian Privacy Principles and the Privacy Act.",
   path: "/privacy",
 });
 

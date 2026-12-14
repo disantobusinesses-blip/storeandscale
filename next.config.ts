@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { LEGACY_BLOG_EXCLUDED } from "./src/lib/legacy-blog";
 
 const isDev = process.env.NODE_ENV !== "production";
 
@@ -32,6 +33,9 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  async redirects() {
+    return LEGACY_BLOG_EXCLUDED.map((p) => ({ source: `/blog/${p.slug}`, destination: p.to, permanent: false }));
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

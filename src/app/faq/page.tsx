@@ -7,7 +7,7 @@ import { FAQ_GENERAL, FAQ_SCALE, FAQ_SHOPIFY, FAQ_WEBSITES } from "@/lib/site-da
 
 export const metadata: Metadata = pageMetadata({
   title: "Frequently Asked Questions",
-  description: "Answers to common questions about Store & Scale Shopify stores, custom websites, monthly plans, content and ad creatives.",
+  description: "Answers to common questions about Store & Scale Shopify stores, custom websites, pricing, monthly plans, ownership, content and Meta ad creatives.",
   path: "/faq",
 });
 

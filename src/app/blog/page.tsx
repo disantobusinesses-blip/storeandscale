@@ -10,7 +10,7 @@ export const revalidate = 600;
 
 export const metadata: Metadata = pageMetadata({
   title: "Blog: Shopify, Websites and Growth Tips",
-  description: "Practical guides for Australian business owners on Shopify stores, custom websites, content, Meta ad creatives and growing online sales, from the Store & Scale team.",
+  description: "Practical guides for Australian business owners on Shopify stores, custom websites, content and Meta ad creatives, written by the Store & Scale team.",
   path: "/blog",
 });
 

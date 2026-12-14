@@ -9,7 +9,7 @@ import { FAQ_GENERAL, OVERVIEW_TIERS } from "@/lib/site-data";
 
 export const metadata: Metadata = pageMetadata({
   title: "Pricing: Shopify Stores and Websites",
-  description: "Clear starting prices for Shopify stores, custom websites and single page builds. From $859 + GST, with monthly plans from $59.",
+  description: "Starting prices in AUD for Shopify stores, custom websites and single page builds. Builds from $859 + GST, with hosting and store care from $59 a month.",
   path: "/pricing",
 });
 

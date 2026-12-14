@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { BUSINESS, SAME_AS } from "@/lib/business";
 import { Archivo, Inter } from "next/font/google";
 import "./globals.css";
 import SiteNav from "@/components/site-nav";
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
     template: "%s | Store & Scale",
   },
   description:
-    "Store & Scale designs and builds Shopify stores and custom websites for Australian businesses, then creates the content and ad creative that brings buyers back.",
+    "Store & Scale builds Shopify stores and custom websites for Australian businesses, then makes the content and ad creative that brings buyers back.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -46,29 +47,58 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-// Organization rather than LocalBusiness: Store & Scale works Australia-wide
-// with no public shopfront, and the home address is deliberately not published.
-// LocalBusiness requires a full street address, Organization does not.
+// Organization + WebSite, sitewide. Locality only, no street address: the
+// business runs Australia-wide with no public shopfront.
 const schema = {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "Store & Scale",
-  legalName: "AI Capital Holdings Pty Ltd",
-  url: SITE,
-  logo: `${SITE}/brand/ss-monogram.png`,
-  image: `${SITE}/opengraph-image.png`,
-  email: "hello@storeandscale.com",
-  description:
-    "Shopify store design and custom website development for Australian businesses, plus content and ad creative.",
-  areaServed: { "@type": "Country", name: "Australia" },
-  contactPoint: {
-    "@type": "ContactPoint",
-    contactType: "sales",
-    email: "hello@storeandscale.com",
-    areaServed: "AU",
-    availableLanguage: "English",
-  },
-  taxID: "38 693 023 371",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE}/#organization`,
+      name: BUSINESS.name,
+      alternateName: BUSINESS.alternateName,
+      url: SITE,
+      logo: { "@type": "ImageObject", url: BUSINESS.logo },
+      image: `${SITE}/opengraph-image.png`,
+      email: BUSINESS.email,
+      description:
+        "Shopify store design and custom website development for Australian businesses, plus content and ad creative.",
+      founder: { "@type": "Person", name: BUSINESS.founder },
+      legalName: BUSINESS.legalName,
+      taxID: BUSINESS.abn,
+      parentOrganization: {
+        "@type": "Organization",
+        name: BUSINESS.legalName,
+        taxID: BUSINESS.abn,
+        identifier: { "@type": "PropertyValue", propertyID: "ABN", value: BUSINESS.abn },
+      },
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: BUSINESS.locality,
+        addressRegion: BUSINESS.region,
+        postalCode: BUSINESS.postcode,
+        addressCountry: BUSINESS.country,
+      },
+      areaServed: { "@type": "Country", name: "Australia" },
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "sales",
+        email: BUSINESS.email,
+        areaServed: "AU",
+        availableLanguage: "English",
+      },
+      ...(SAME_AS.length ? { sameAs: SAME_AS } : {}),
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE}/#website`,
+      name: BUSINESS.name,
+      alternateName: BUSINESS.alternateName,
+      url: SITE,
+      inLanguage: "en-AU",
+      publisher: { "@id": `${SITE}/#organization` },
+    },
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
