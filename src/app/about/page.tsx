@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { pageMetadata, SITE } from "@/lib/seo";
 import { BUSINESS, FOUNDER_ID, ORG_ID } from "@/lib/business";
-import { SectionHeading } from "@/components/page-header";
-import Elias from "@/components/ui/elias-author-hero";
+import PageHeader, { SectionHeading } from "@/components/page-header";
 import PageCta from "@/components/page-cta";
 
 export const metadata: Metadata = pageMetadata({
   title: "About Store & Scale",
   description:
-    "Store & Scale is an Australian owned business run by Stefano Disanto, building Shopify stores, custom websites, content and ad creative from Essendon VIC.",
+    "Store & Scale is an Australian owned business run by its founder Stefano, building Shopify stores, custom websites, content and ad creative from Essendon VIC.",
   path: "/about",
 });
 
@@ -53,29 +53,19 @@ export default function AboutPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <Elias
-        name={{ first: "Stef", last: "Disanto" }}
-        intro={{
-          roles: ["Founder", "Store & Scale"],
-          headline: ["Built in Melbourne.", "Selling Australia-wide."],
-          description:
-            "Store & Scale designs and builds Shopify stores and custom websites for Australian businesses, then makes the content and ad creative that brings buyers back.",
-        }}
-        portrait={{
-          src: "/brand/founder-studio.webp",
-          width: 1608,
-          height: 2004,
-          alt: "Stefano Disanto, founder of Store & Scale, in a white photo studio behind a camera on a tripod",
-        }}
+      <PageHeader
+        eyebrow="About"
+        title="Built in Melbourne. Selling Australia-wide."
+        intro="Store & Scale designs and builds Shopify stores and custom websites for Australian businesses, then makes the content and ad creative that brings buyers back."
       />
 
-      <section aria-labelledby="who" className="bg-bone px-5 pb-20 pt-20 sm:pb-28 sm:pt-28">
+      <section aria-labelledby="who" className="bg-bone px-5 pb-20 sm:pb-28">
         <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1.2fr_1fr]">
           <div>
             <SectionHeading id="who" eyebrow="Who runs it" title="One founder, start to finish." />
             <div className="mt-8 space-y-5 text-lg leading-relaxed text-[#3d342e]">
               <p>
-                Store &amp; Scale is run by founder {BUSINESS.founder}. You deal with him directly, from your first quote through to
+                Store &amp; Scale is run by its founder, {BUSINESS.founderFirst}. You deal with him directly, from your first quote through to
                 launch day and the months after.
               </p>
               <p>
@@ -89,22 +79,32 @@ export default function AboutPage() {
               </p>
             </div>
           </div>
+            <div className="space-y-6">
+            <Image
+              src="/brand/founder-studio-photo.webp"
+              alt="Stefano, founder of Store & Scale, in a white photo studio behind a camera on a tripod"
+              width={1200}
+              height={1500}
+              sizes="(min-width: 1024px) 480px, 100vw"
+              className="h-auto w-full rounded-[28px]"
+            />
             <dl className="h-fit rounded-[28px] border border-[#e2d9cc] bg-white p-7 sm:p-9">
-            {FACTS.map((f) => (
-              <div key={f.label} className="flex flex-col gap-1 border-b border-[#efe7dc] py-4 first:pt-0 last:border-0 last:pb-0 sm:flex-row sm:justify-between sm:gap-6">
-                <dt className="text-sm font-semibold uppercase tracking-[0.14em] text-clay">{f.label}</dt>
-                <dd className="text-base font-medium text-ink sm:text-right">
-                  {f.label === "Email" ? (
-                    <a href={`mailto:${f.value}`} className="underline decoration-clay underline-offset-4">
-                      {f.value}
-                    </a>
-                  ) : (
-                    f.value
-                  )}
-                </dd>
-              </div>
-            ))}
-            </dl>
+              {FACTS.map((f) => (
+                <div key={f.label} className="flex flex-col gap-1 border-b border-[#efe7dc] py-4 first:pt-0 last:border-0 last:pb-0 sm:flex-row sm:justify-between sm:gap-6">
+                  <dt className="text-sm font-semibold uppercase tracking-[0.14em] text-clay">{f.label}</dt>
+                  <dd className="text-base font-medium text-ink sm:text-right">
+                    {f.label === "Email" ? (
+                      <a href={`mailto:${f.value}`} className="underline decoration-clay underline-offset-4">
+                        {f.value}
+                      </a>
+                    ) : (
+                      f.value
+                    )}
+                  </dd>
+                </div>
+              ))}
+              </dl>
+          </div>
         </div>
       </section>
 
