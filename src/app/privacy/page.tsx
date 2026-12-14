@@ -48,7 +48,7 @@ export default function PrivacyPage() {
         </ul>
       </Clause>
 
-      <Clause n={3} title="Who we share it with (sub-processors)">
+      <Clause n={3} title="Who we share it with: sub-processors and data processing">
         <p>We do not sell, rent or trade your personal information. We share it only with service providers (sub-processors) who process data on our behalf to help us run our business, such as:</p>
         <ul>
           <li>Website hosting and infrastructure providers (for example Vercel).</li>

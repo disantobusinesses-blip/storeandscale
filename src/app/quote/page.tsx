@@ -36,7 +36,7 @@ export default function QuotePage() {
             </li>
             <li>
               <strong className="text-ink">3. You decide.</strong> There is no call to book and no pressure. Reply to the email with any questions,
-              or say go when you are ready.
+              or say go when you are ready. If your project changes later, we update the quote before any work starts.
             </li>
           </ol>
         </section>
@@ -63,7 +63,8 @@ export default function QuotePage() {
             ))}
           </div>
           <p className="mt-6 text-[15px] text-[#5c5249]">
-            Content and ad creatives are priced by quote. See everything each package includes on the{" "}
+            Content and ad creatives are priced by quote. Questions first? Our{" "}
+            <Link href="/contact" className="font-semibold text-espresso underline decoration-clay underline-offset-4">contact page</Link> has every way to reach us. See everything each package includes on the{" "}
             <Link href="/pricing" className="font-semibold text-espresso underline decoration-clay underline-offset-4">pricing page</Link>.
           </p>
         </section>

@@ -73,7 +73,8 @@ export default function AboutPage() {
               </p>
               <p>
                 Starting prices are shown before you enquire, and builds start from AUD $859 + GST. Answer a few quick questions and
-                we reply by email with a fixed price for your project.
+                we reply by email with a fixed price for your project. Every way to reach us is on the{" "}
+                <Link href="/contact" className="font-semibold text-espresso underline decoration-clay underline-offset-4">contact page</Link>.
               </p>
             </div>
           </div>
