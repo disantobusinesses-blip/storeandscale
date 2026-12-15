@@ -76,7 +76,6 @@ const schema = {
         "@type": "PostalAddress",
         addressLocality: BUSINESS.locality,
         addressRegion: BUSINESS.region,
-        postalCode: BUSINESS.postcode,
         addressCountry: BUSINESS.country,
       },
       areaServed: { "@type": "Country", name: "Australia" },

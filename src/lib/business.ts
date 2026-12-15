@@ -12,12 +12,11 @@ export const BUSINESS = {
   logo: "https://storeandscale.com/brand/ss-monogram.png",
   founder: "Stefano D",
   founderFirst: "Stefano",
-  locality: "Essendon",
+  locality: "Melbourne",
   region: "VIC",
-  postcode: "3040",
   country: "AU",
-  /** Shown exactly as the Google Business Profile has it. */
-  localityLine: "Essendon VIC 3040",
+  /** City only: no suburb or postcode is shown anywhere on the site. */
+  localityLine: "Melbourne, Australia",
   /** e.g. "https://www.instagram.com/<handle>/". TODO: add once confirmed. */
   instagramUrl: null as string | null,
   /** The Google Business Profile share link. TODO: add once confirmed. */

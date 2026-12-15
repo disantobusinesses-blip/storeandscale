@@ -9,7 +9,7 @@ import PageCta from "@/components/page-cta";
 export const metadata: Metadata = pageMetadata({
   title: "About Store & Scale",
   description:
-    "Store & Scale is an Australian owned business run by its founder Stefano, building Shopify stores, custom websites, content and ad creative from Essendon VIC.",
+    "Store & Scale is an Australian owned business run by its founder Stefano, building Shopify stores, custom websites, content and ad creative from Melbourne.",
   path: "/about",
 });
 

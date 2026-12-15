@@ -7,7 +7,7 @@ import PageHeader from "@/components/page-header";
 export const metadata: Metadata = pageMetadata({
   title: "Contact Store & Scale",
   description:
-    "Email Store & Scale at hello@storeandscale.com or request a fixed quote online. Based in Essendon VIC 3040, working with businesses Australia-wide.",
+    "Email Store & Scale at hello@storeandscale.com or request a fixed quote online. Based in Melbourne, working with businesses Australia-wide.",
   path: "/contact",
 });
 
