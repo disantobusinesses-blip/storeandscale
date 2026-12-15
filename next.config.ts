@@ -35,7 +35,19 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: { minimumCacheTTL: 86400 },
   async redirects() {
-    return LEGACY_BLOG_EXCLUDED.map((p) => ({ source: `/blog/${p.slug}`, destination: p.to, permanent: false }));
+    // Pages of the old Intelligent AI System site, whose domain now forwards here path for path.
+    const oldSitePages = [
+      { source: "/services", destination: "/pricing", permanent: true },
+      { source: "/services/google-business-profile", destination: "/websites", permanent: true },
+      { source: "/features", destination: "/websites", permanent: true },
+      { source: "/projects", destination: "/work", permanent: true },
+      { source: "/privacy-policy", destination: "/privacy", permanent: true },
+      { source: "/terms-and-conditions", destination: "/terms", permanent: true },
+    ];
+    return [
+      ...oldSitePages,
+      ...LEGACY_BLOG_EXCLUDED.map((p) => ({ source: `/blog/${p.slug}`, destination: p.to, permanent: false })),
+    ];
   },
   async headers() {
     return [
