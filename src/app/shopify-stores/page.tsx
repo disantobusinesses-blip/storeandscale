@@ -10,7 +10,7 @@ import { FAQ_SHOPIFY, SHOPIFY_TIERS } from "@/lib/site-data";
 
 export const metadata: Metadata = pageMetadata({
   title: "Shopify Store Design and Setup",
-  description: "Custom Shopify store design and setup for Australian brands, with products loaded and apps set up. Packages from AUD $859 + GST, plus monthly care.",
+  description: "Custom Shopify store design and setup for Australian brands, with products loaded and apps set up. Packages from AUD $859 + GST. No monthly plan, updates by the hour.",
   path: "/shopify-stores",
 });
 

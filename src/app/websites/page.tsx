@@ -20,7 +20,7 @@ const INCLUDED = [
   { icon: Search, title: "Built for Google", text: "Clean structure, page titles and descriptions, and a quarterly SEO audit." },
   { icon: MessageSquareText, title: "Enquiries that reach you", text: "Quote and contact forms that land straight in your inbox." },
   { icon: ShieldCheck, title: "Spam protection", text: "Every form is protected, so you only hear from real customers." },
-  { icon: MapPin, title: "Get found locally", text: "Google Business Profile and Search Console set up on Growth and Premium." },
+  { icon: MapPin, title: "Get found locally", text: "Google Business Profile and Search Console set up on Growth and Premium, with a guide to running your profile yourself." },
 ];
 
 export default function WebsitesPage() {
@@ -65,7 +65,7 @@ export default function WebsitesPage() {
           defaultValue="growth"
           eyebrow="Website packages"
           title="Pick your website."
-          description="Prices exclude GST. Every website includes a monthly hosting plan from $59."
+          description="Prices exclude GST. Every website needs a monthly hosting plan: $59 for hosting only, or $99 with one minor change a month."
         />
       </section>
 

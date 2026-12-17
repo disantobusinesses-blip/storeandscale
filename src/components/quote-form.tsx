@@ -20,7 +20,7 @@ import {
   QuestionnaireSubmit,
   QuestionnaireTitle,
 } from "@/components/ui/questionnaire";
-import { CONTENT_PLANS, MANAGEMENT, MANAGEMENT_INCLUDES, PACKAGES, aud, estimateFor, isContentPlan, planContents, quoteTotals, type ContentPlanId } from "@/lib/quote-pricing";
+import { CONTENT_PLANS, SHOPIFY_UPDATES_LINE, MANAGEMENT, MANAGEMENT_INCLUDES, PACKAGES, aud, estimateFor, isContentPlan, planContents, quoteTotals, type ContentPlanId } from "@/lib/quote-pricing";
 import { SHOPIFY_TIERS, WEBSITE_TIERS } from "@/lib/site-data";
 
 type Need = "website" | "shopify" | "scale";
@@ -38,7 +38,7 @@ const NEEDS: Opt[] = [
     note: "Custom site for a trade or service business",
     info: {
       summary: "Best when customers call, book or send an enquiry. No online checkout.",
-      points: ["Built to win enquiries and be found on Google", "From AUD $859 + GST, plus hosting from AUD $59 a month"],
+      points: ["Built to win enquiries and be found on Google", "From AUD $859 + GST, plus hosting from AUD $59 a month plus GST"],
     },
   },
   {
@@ -47,7 +47,7 @@ const NEEDS: Opt[] = [
     note: "Design, setup and products loaded",
     info: {
       summary: "Best when you sell products online and need a cart, checkout and shipping.",
-      points: ["You manage products and prices in your own Shopify admin", "From AUD $859 + GST, plus store care from AUD $59 a month", "Shopify bills its own plan to you separately"],
+      points: ["You manage products and prices in your own Shopify admin", "From AUD $859 + GST. No monthly plan with us", "Store updates after launch are AUD $99 an hour plus GST, only when you ask", "Shopify bills its own plan to you separately"],
     },
   },
   {
@@ -514,31 +514,41 @@ export default function QuoteForm() {
                 {totals.upfront !== null && (
                   <SummaryRow strong label="Upfront build" note={`${totals.upfrontLabel}, starting price`} value={`From ${aud(totals.upfront)}`} />
                 )}
-                <SummaryRow
-                  strong={totals.upfront === null}
-                  label="First month"
-                  note={[
-                    totals.hostingLabel ? `${totals.hostingLabel} ${aud(totals.hosting)}` : null,
-                    totals.plan ? `${totals.plan.label} content plan ${aud(totals.planFirstMonth)}${totals.discounted ? " (20% off)" : ""}` : null,
-                    totals.management ? `Instagram management ${aud(totals.management)}` : null,
-                  ]
-                    .filter(Boolean)
-                    .join(" + ")}
-                  value={aud(totals.firstMonth)}
-                />
-                <SummaryRow
-                  label={totals.discounted ? "Then each month" : "Each month after"}
-                  note={[
-                    totals.hostingLabel ? `${totals.hostingLabel} ${aud(totals.hosting)}` : null,
-                    totals.plan ? `${totals.plan.label} content plan ${aud(totals.plan.monthly)}` : null,
-                    totals.management ? `Instagram management ${aud(totals.management)}` : null,
-                  ]
-                    .filter(Boolean)
-                    .join(" + ")}
-                  value={aud(totals.ongoing)}
-                />
+                {totals.ongoing > 0 && (
+                  <>
+                    <SummaryRow
+                      strong={totals.upfront === null}
+                      label="First month"
+                      note={[
+                        totals.hostingLabel ? `${totals.hostingLabel} ${aud(totals.hosting)}` : null,
+                        totals.plan ? `${totals.plan.label} content plan ${aud(totals.planFirstMonth)}${totals.discounted ? " (20% off)" : ""}` : null,
+                        totals.management ? `Instagram management ${aud(totals.management)}` : null,
+                      ]
+                        .filter(Boolean)
+                        .join(" + ")}
+                      value={aud(totals.firstMonth)}
+                    />
+                    <SummaryRow
+                      label={totals.discounted ? "Then each month" : "Each month after"}
+                      note={[
+                        totals.hostingLabel ? `${totals.hostingLabel} ${aud(totals.hosting)}` : null,
+                        totals.plan ? `${totals.plan.label} content plan ${aud(totals.plan.monthly)}` : null,
+                        totals.management ? `Instagram management ${aud(totals.management)}` : null,
+                      ]
+                        .filter(Boolean)
+                        .join(" + ")}
+                      value={aud(totals.ongoing)}
+                    />
+                  </>
+                )}
               </dl>
             </div>
+            {need === "shopify" && <p className="text-sm text-[#5c5249]">{SHOPIFY_UPDATES_LINE}.</p>}
+            {need === "website" && (
+              <p className="text-sm text-[#5c5249]">
+                Hosting covers hosting only. Want one minor change a month included? The Hosting + 1 change plan is AUD $99 a month plus GST.
+              </p>
+            )}
             {pick === "both" && <p className="text-sm text-[#5c5249]">Ad creatives are priced by quote and are not in these totals.</p>}
             <QuestionnaireChoices>
               <QuestionnaireChoice value="yes">

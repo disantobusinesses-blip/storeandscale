@@ -85,8 +85,8 @@ export default function ScalePage() {
           </ul>
           <div className="mt-12 rounded-[28px] bg-sand p-8 sm:flex sm:items-center sm:justify-between sm:gap-8 sm:p-10">
             <div>
-              <h3 className="text-2xl font-bold text-ink">Priced to what you need</h3>
-              <p className="mt-2 max-w-xl text-[#4a4038]">Content and ad creatives are quoted on how much you need each month. Tell us and we send a fixed monthly price.</p>
+              <h3 className="text-2xl font-bold text-ink">Content plans from $429 a month</h3>
+              <p className="mt-2 max-w-xl text-[#4a4038]">Four monthly content plans from AUD $429 to AUD $1,799 plus GST, month to month with no lock-in. Ad creatives are quoted on how many you need.</p>
             </div>
             <MagneticButton asChild variant="espresso" className="mt-6 sm:mt-0">
               <Link href="/quote">Quote my growth plan</Link>

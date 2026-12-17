@@ -10,14 +10,14 @@ import { CONTENT_INCLUDED, CONTENT_PLANS, MANAGEMENT, MANAGEMENT_INCLUDES, aud, 
 
 export const metadata: Metadata = pageMetadata({
   title: "Pricing: Shopify Stores and Websites",
-  description: "Starting prices in AUD for Shopify stores, custom websites and single page builds, from $859 + GST. Optional monthly content plans from $429 plus GST.",
+  description: "Starting prices in AUD for Shopify stores, custom websites and single page builds, from $859 + GST. Website hosting from $59 a month. Content plans from $429.",
   path: "/pricing",
 });
 
 const MONTHLY = [
-  { name: "Hosting", price: "$59", text: "Fast, secure hosting with backups for custom websites. Hosting and minor fixes only, with no content updates." },
-  { name: "Hosting + Updates", price: "$99", text: "Hosting plus small content updates each month." },
-  { name: "Store care", price: "$59", text: "Theme and app updates, small edits, fixes and support for Shopify stores." },
+  { name: "Hosting", price: "$59", unit: "a month plus GST", text: "For custom websites. We manage your hosting so the site stays online, secure and backed up. No changes to the site are included." },
+  { name: "Hosting + 1 change", price: "$99", unit: "a month plus GST", text: "For custom websites. Hosting, plus one minor change to your site each month." },
+  { name: "Changes and store updates", price: "$99", unit: "an hour plus GST", text: "Website changes outside your plan, and all Shopify store updates. One hour minimum, then billed by the hour for larger jobs." },
 ];
 
 export default function PricingPage() {
@@ -113,20 +113,33 @@ export default function PricingPage() {
 
       <section aria-labelledby="monthly" className="bg-white px-5 py-24 sm:py-32">
         <div className="mx-auto max-w-6xl">
-          <SectionHeading eyebrow="Monthly plans" title="Keep it running." id="monthly" />
+          <SectionHeading eyebrow="Hosting and changes" title="Keep it running." id="monthly" />
           <ul className="mt-12 grid gap-5 md:grid-cols-3">
             {MONTHLY.map((m) => (
               <li key={m.name} className="rounded-[24px] border border-[#e2d9cc] bg-bone p-7">
                 <h3 className="text-lg font-bold text-ink">{m.name}</h3>
                 <p className="mt-3">
                   <span className="font-display text-5xl text-ink">{m.price}</span>
-                  <span className="ml-1 text-sm text-[#5c5249]">a month + GST</span>
+                  <span className="ml-1 text-sm text-[#5c5249]">{m.unit}</span>
                 </p>
                 <p className="mt-3 leading-relaxed text-[#5c5249]">{m.text}</p>
               </li>
             ))}
           </ul>
-          <p className="mt-6 text-sm text-[#5c5249]">Shopify stores also need a Shopify plan, which you pay to Shopify directly.</p>
+          <ul className="mt-6 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#5c5249] marker:text-clay">
+            <li>
+              On the $59 Hosting plan, any change you ask for is billed at $99 an hour plus GST with a one hour minimum, so the smallest change costs
+              $99.
+            </li>
+            <li>
+              Shopify stores have no monthly plan with us. You pay Shopify for your Shopify plan directly, and store updates are billed at $99 an
+              hour plus GST depending on the work.
+            </li>
+            <li>
+              Google Business Profile set up, with a guide to running it yourself, is a one-off $199 plus GST. It is included free on Growth and
+              Premium websites. We do not post to or manage Google Business Profiles.
+            </li>
+          </ul>
         </div>
       </section>
 

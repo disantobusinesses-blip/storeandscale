@@ -25,11 +25,12 @@ Business name of ${BUSINESS.legalName}, ABN ${BUSINESS.abn}. Enquiries: ${BUSINE
 
 ### Shopify stores
 ${pkgLines("shopify")}
-- ${MONTHLY.shopify.label}: from ${aud(MONTHLY.shopify.from)} a month + GST (Shopify's own plan is billed separately by Shopify)
+- No monthly plan for stores. Store updates after launch are billed at AUD $99 an hour + GST, one hour minimum (Shopify's own plan is billed separately by Shopify)
 
 ### Custom websites
 ${pkgLines("website")}
-- ${MONTHLY.website.label}: from ${aud(MONTHLY.website.from)} a month + GST
+- Hosting: ${aud(MONTHLY.website.from)} a month + GST, hosting only with no changes included. Hosting + 1 change: AUD $99 a month + GST, includes one minor change a month. Other changes: AUD $99 an hour + GST, one hour minimum
+- Google Business Profile set up with a run-it-yourself guide: AUD $199 + GST one-off, included free on Growth and Premium websites. No Google Business Profile management is offered
 
 ### Content and ad creative
 - Optional monthly content plans (carousels and animated reels) from AUD $429 to AUD $1,799 a month plus GST, month to month. Optional Instagram management for AUD $599 a month plus GST. Ready-to-run Meta ad creatives, priced by quote.

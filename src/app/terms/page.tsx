@@ -5,7 +5,7 @@ import { Clause, EMAIL, ENTITY, LegalPage } from "@/components/legal-page";
 
 export const metadata: Metadata = pageMetadata({
   title: "Terms and Conditions",
-  description: "The terms that apply to Store & Scale website builds, Shopify stores, hosting and store care plans, content and ad creative services in Australia.",
+  description: "The terms that apply to Store & Scale website builds, Shopify stores, hosting, hourly changes, content plans and ad creative services in Australia.",
   path: "/terms",
 });
 
@@ -13,7 +13,7 @@ export default function TermsPage() {
   return (
     <LegalPage
       title="Terms and conditions"
-      updated="2 December 2026"
+      updated="17 December 2026"
       intro={
         <>
           <p>
@@ -30,7 +30,9 @@ export default function TermsPage() {
           <li>Custom website design and development.</li>
           <li>Single page websites and single product Shopify stores.</li>
           <li>Content creation and ad creatives for social media and Meta ads.</li>
-          <li>Monthly hosting, updates and Shopify store care plans.</li>
+          <li>Monthly website hosting plans, and changes to websites and Shopify stores billed by the hour.</li>
+          <li>Monthly content plans and Instagram management.</li>
+          <li>Google Business Profile set up.</li>
         </ul>
         <p>The exact scope of your project, including page or product counts, apps and features, is set out in your quote.</p>
       </Clause>
@@ -54,16 +56,30 @@ export default function TermsPage() {
         </p>
       </Clause>
 
-      <Clause n={4} title="Monthly plans">
+      <Clause n={4} title="Hosting, changes and store updates">
         <p>
-          Every website includes a monthly hosting plan, from $59 a month for Hosting or $99 a month for Hosting + Updates. Every Shopify store includes
-          a Store Care plan from $59 a month. Plans are billed monthly in advance and renew automatically until cancelled.
+          Every custom website needs a monthly hosting plan. Hosting is $59 a month and covers managing your hosting so the site stays online, secure
+          and backed up. It does not include any changes to your site. Hosting + 1 change is $99 a month and includes one minor change to your site
+          each month. An unused change does not roll over and has no cash value. We decide, acting reasonably, whether a request is a minor change,
+          and we will tell you before we start if it is not.
         </p>
         <p>
-          You can cancel a plan by emailing {EMAIL} at least 7 days before your next billing date. Your plan continues until the end of the paid month.
-          We do not refund part months. If you cancel hosting, we can hand over your site files once all invoices are paid.
+          Changes outside your plan are billed at $99 an hour, with a minimum charge of one hour. If you are on the $59 Hosting plan and ask for a
+          change, the minimum payable is $99. Larger changes are billed by the hour, and we will give you an estimate of the time before we start.
         </p>
-        <p>We may change plan prices with 30 days&rsquo; written notice. The change will not affect a billing period you have already paid for.</p>
+        <p>
+          Shopify stores do not have a monthly plan with us. If you ask us to update your Shopify store after launch, the work is billed at $99 an
+          hour depending on the work involved, with a minimum charge of one hour.
+        </p>
+        <p>
+          Hosting plans are billed monthly in advance and renew automatically until cancelled. You can cancel a plan by emailing {EMAIL} at least 7
+          days before your next billing date. Your plan continues until the end of the paid month. We do not refund part months. If you cancel
+          hosting, we can hand over your site files once all invoices are paid.
+        </p>
+        <p>
+          We may change plan prices and hourly rates with 30 days&rsquo; written notice. The change will not affect a billing period you have
+          already paid for.
+        </p>
       </Clause>
 
       <Clause n={5} title="Shopify and other third-party costs">
@@ -74,10 +90,30 @@ export default function TermsPage() {
         </p>
       </Clause>
 
-      <Clause n={6} title="Free monthly blog">
+      <Clause n={6} title="Content plans, Instagram management and Google Business Profile">
         <p>
-          Growth and Premium Shopify stores include one blog post a month while your Store Care plan is active. Unused posts do not roll over and have
-          no cash value.
+          Content plans are optional and run month to month with no lock-in. Current prices per month: Starter $429 (6 carousels), Growth $819 (8
+          carousels and 4 animated reels), Scale $1,299 (12 carousels and 8 animated reels) and Daily $1,799 (18 carousels and 12 animated reels).
+          Every content plan includes a 9-point Instagram audit at the start, one blog post a week published on your website, and our &ldquo;How to
+          scale Instagram&rdquo; cheat sheet. Posts and reels are delivered to you ready to post, and you post them. Blog posts are only provided
+          while a content plan is active and are not sold separately.
+        </p>
+        <p>
+          Instagram management is an optional add-on at $599 a month and is only available with a content plan. We post for you, run stories, reply
+          to comments, run trial reels, set up instant reply messages and carry out daily growth activity. You need to give us access to the
+          account. We do not promise follower numbers, reach or sales.
+        </p>
+        <p>
+          If you buy a new website or store, you get 20% off the first month of a content plan, then the normal price applies. The offer does not
+          apply to Instagram management, hosting, or to content plans bought without a new website or store.
+        </p>
+        <p>
+          Content plans and Instagram management are billed monthly in advance and renew until cancelled. You can cancel by emailing {EMAIL} at
+          least 7 days before your next billing date. We do not refund part months, and unused posts do not roll over.
+        </p>
+        <p>
+          Google Business Profile set up is a one-off $199 and includes a guide to running the profile yourself. It is included at no charge with
+          Growth and Premium websites. We do not post to or manage Google Business Profiles.
         </p>
       </Clause>
 

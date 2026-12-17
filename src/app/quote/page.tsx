@@ -32,7 +32,7 @@ export default function QuotePage() {
             </li>
             <li>
               <strong className="text-ink">2. We reply within one business day.</strong> You get a fixed quote by email from hello@storeandscale.com,
-              with what is included and the monthly plan that goes with it.
+              with what is included and any monthly costs that go with it.
             </li>
             <li>
               <strong className="text-ink">3. You decide.</strong> There is no call to book and no pressure. Reply to the email with any questions,
@@ -57,7 +57,9 @@ export default function QuotePage() {
                   ))}
                 </ul>
                 <p className="mt-3 text-sm text-[#5c5249]">
-                  {MONTHLY[need].label} from {aud(MONTHLY[need].from)} a month.
+                  {need === "website"
+                    ? `${MONTHLY.website.label} from ${aud(MONTHLY.website.from)} a month.`
+                    : "No monthly plan. Updates are AUD $99 an hour, only when you need them."}
                 </p>
               </div>
             ))}

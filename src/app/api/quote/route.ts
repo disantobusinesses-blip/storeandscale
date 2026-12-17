@@ -47,8 +47,8 @@ export async function POST(req: Request) {
     `Content plan: ${planLine}`,
     `Instagram management: ${totals?.management ? `Yes, ${gst(totals.management)} a month` : "No"}`,
     `Upfront build price: ${totals && totals.upfront !== null ? `${totals.upfrontLabel}, from ${gst(totals.upfront)}` : "None (no website or store in this request)"}`,
-    `First month price: ${totals ? gst(totals.firstMonth) : "n/a"}${
-      totals
+    `First month price: ${totals ? (totals.firstMonth ? gst(totals.firstMonth) : "None (no monthly plan picked)") : "n/a"}${
+      totals && totals.firstMonth
         ? ` (${[
             totals.hostingLabel ? `${totals.hostingLabel} ${aud(totals.hosting)}` : null,
             totals.plan ? `content plan ${aud(totals.planFirstMonth)}${totals.discounted ? " with 20% new customer offer" : ""}` : null,
@@ -58,7 +58,7 @@ export async function POST(req: Request) {
             .join(" + ")})`
         : ""
     }`,
-    `Ongoing monthly total: ${totals ? gst(totals.ongoing) : "n/a"}${totals?.hostingLabel ? `, including ${totals.hostingLabel.toLowerCase()}` : ""}`,
+    `Ongoing monthly total: ${totals ? (totals.ongoing ? gst(totals.ongoing) : "None. Shopify store updates are billed at AUD $99 an hour plus GST on request") : "n/a"}${totals?.hostingLabel ? `, including ${totals.hostingLabel.toLowerCase()} (hosting only, AUD $59)` : ""}`,
   ];
 
   // Backup copy of every lead in the Vercel logs, in case email ever fails.
