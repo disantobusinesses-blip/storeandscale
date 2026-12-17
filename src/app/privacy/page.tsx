@@ -29,7 +29,8 @@ export default function PrivacyPage() {
           <strong>Information you give us.</strong> When you request a quote, contact us or become a client, we may collect your name, email address,
           phone number, business name, website address, project details, billing details, and any brand assets, product information, photos or logins
           you share so we can deliver your project. Our quote form saves your name, business name, email and mobile number when you move past the
-          contact step, before you finish the form, so we can follow up if you get interrupted.
+          contact step, and the options you pick when you reach the last question, before you send the form, so we can follow up if you get
+          interrupted.
         </p>
         <p>
           <strong>Information collected automatically.</strong> When you use our site we may collect your IP address, device and browser type, pages

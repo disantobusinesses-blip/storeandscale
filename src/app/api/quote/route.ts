@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
-import { aud, estimateFor, estimateLine, planContents, quoteTotals } from "@/lib/quote-pricing";
+import { estimateFor, estimateLine } from "@/lib/quote-pricing";
+import { QUOTE_FIELDS as FIELDS, cleanField as clean, quoteSummary } from "@/lib/quote-email";
 
 // Sends quote requests to hello@storeandscale.com over SMTP (Google Workspace),
 // same setup as the IAS site. Needs in Vercel: SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS
@@ -8,12 +9,6 @@ import { aud, estimateFor, estimateLine, planContents, quoteTotals } from "@/lib
 // tells the visitor to email directly. Every request is logged first so no lead is lost.
 
 export const runtime = "nodejs";
-
-const FIELDS = ["need", "package", "pages", "store_type", "content_plan", "management", "creative_amount", "budget_ok", "name", "business", "email", "phone", "notes"] as const;
-
-function clean(v: unknown) {
-  return String(v ?? "").slice(0, 2000).replace(/[<>]/g, "");
-}
 
 export async function POST(req: Request) {
   let body: Record<string, unknown>;
@@ -34,32 +29,8 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: "missing fields" }, { status: 400 });
   }
 
-  // Backup copy of every lead in the Vercel logs, in case email ever fails.
   // Totals come from the server-side price table for what was picked, never from the browser.
-  const totals = quoteTotals(data.need, data.package, data.content_plan, data.management);
-  const gst = (n: number) => `${aud(n)} plus GST`;
-  const planLine = totals?.plan
-    ? `${totals.plan.label} (${planContents(totals.plan)}), ${gst(totals.plan.monthly)} a month`
-    : data.content_plan === "unsure"
-      ? "Not sure yet, wants a recommendation"
-      : "None";
-  const summary = [
-    `Content plan: ${planLine}`,
-    `Instagram management: ${totals?.management ? `Yes, ${gst(totals.management)} a month` : "No"}`,
-    `Upfront build price: ${totals && totals.upfront !== null ? `${totals.upfrontLabel}, from ${gst(totals.upfront)}` : "None (no website or store in this request)"}`,
-    `First month price: ${totals ? (totals.firstMonth ? gst(totals.firstMonth) : "None (no monthly plan picked)") : "n/a"}${
-      totals && totals.firstMonth
-        ? ` (${[
-            totals.hostingLabel ? `${totals.hostingLabel} ${aud(totals.hosting)}` : null,
-            totals.plan ? `content plan ${aud(totals.planFirstMonth)}${totals.discounted ? " with 20% new customer offer" : ""}` : null,
-            totals.management ? `management ${aud(totals.management)}` : null,
-          ]
-            .filter(Boolean)
-            .join(" + ")})`
-        : ""
-    }`,
-    `Ongoing monthly total: ${totals ? (totals.ongoing ? gst(totals.ongoing) : "None. Shopify store updates are billed at AUD $99 an hour plus GST on request") : "n/a"}${totals?.hostingLabel ? `, including ${totals.hostingLabel.toLowerCase()} (hosting only, AUD $59)` : ""}`,
-  ];
+  const { totals, summary } = quoteSummary(data);
 
   // Backup copy of every lead in the Vercel logs, in case email ever fails.
   console.log("QUOTE_REQUEST", JSON.stringify({ ...data, price: estimateLine(estimateFor(data.need, data.package)), summary }));

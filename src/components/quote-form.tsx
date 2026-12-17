@@ -287,6 +287,7 @@ export default function QuoteForm() {
   const formRef = useRef<HTMLFormElement>(null);
   const lastItem = useRef("name");
   const pinged = useRef<string | null>(null);
+  const sentPicks = useRef<string | null>(null);
 
   const read = (selector: string) => formRef.current?.querySelector<HTMLInputElement>(selector)?.value.trim() ?? "";
   const emailValue = () => read('input[type="email"]');
@@ -296,6 +297,18 @@ export default function QuoteForm() {
   function handleItemChange(item: string) {
     const from = lastItem.current;
     lastItem.current = item;
+    // Reaching the last question means every selection is made: send them to hello@ too.
+    // Sent once per distinct set of selections, so going Back and changing one sends the update.
+    if (item === "notes" && from !== "notes" && formRef.current) {
+      const picks = Object.fromEntries(new FormData(formRef.current));
+      delete picks.notes;
+      const key = JSON.stringify(picks);
+      if (picks.need && picks.package && sentPicks.current !== key) {
+        sentPicks.current = key;
+        fetch("/api/quote/progress", { method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true, body: key }).catch(() => {});
+      }
+      return;
+    }
     if (from !== "email" || item === "name") return;
     const email = emailValue();
     if (!EMAIL_RE.test(email) || pinged.current === email) return;
@@ -402,7 +415,7 @@ export default function QuoteForm() {
           )}
           <QuestionnaireError>Please add your email.</QuestionnaireError>
           <p className="text-sm text-[#5c5249]">
-            We save these details when you press Next, so we can follow up if you get interrupted. See our{" "}
+            We save these details when you press Next, and the options you pick as you go, so we can follow up if you get interrupted. See our{" "}
             <Link href="/privacy" className="underline underline-offset-4">
               privacy policy
             </Link>

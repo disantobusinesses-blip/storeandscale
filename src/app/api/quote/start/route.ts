@@ -42,7 +42,7 @@ export async function POST(req: Request) {
         `Email: ${lead.email}`,
         `Mobile: ${lead.phone || "-"}`,
         "",
-        "If they finish, the full request (package and price) arrives in a separate email.",
+        "Next you get a second email when they have picked their package and any content plan, and a third when they send the form.",
         "If nothing follows, they stopped part way and you can follow up with the details above.",
       ].join("\n"),
     });
