@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
-import { estimateFor, estimateLine } from "@/lib/quote-pricing";
+import { aud, estimateFor, estimateLine, planContents, quoteTotals } from "@/lib/quote-pricing";
 
 // Sends quote requests to hello@storeandscale.com over SMTP (Google Workspace),
 // same setup as the IAS site. Needs in Vercel: SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS
@@ -9,7 +9,7 @@ import { estimateFor, estimateLine } from "@/lib/quote-pricing";
 
 export const runtime = "nodejs";
 
-const FIELDS = ["need", "package", "pages", "store_type", "content_amount", "creative_amount", "budget_ok", "name", "business", "email", "phone", "notes"] as const;
+const FIELDS = ["need", "package", "pages", "store_type", "content_plan", "management", "creative_amount", "budget_ok", "name", "business", "email", "phone", "notes"] as const;
 
 function clean(v: unknown) {
   return String(v ?? "").slice(0, 2000).replace(/[<>]/g, "");
@@ -35,7 +35,34 @@ export async function POST(req: Request) {
   }
 
   // Backup copy of every lead in the Vercel logs, in case email ever fails.
-  console.log("QUOTE_REQUEST", JSON.stringify({ ...data, price: estimateLine(estimateFor(data.need, data.package)) }));
+  // Totals come from the server-side price table for what was picked, never from the browser.
+  const totals = quoteTotals(data.need, data.package, data.content_plan, data.management);
+  const gst = (n: number) => `${aud(n)} plus GST`;
+  const planLine = totals?.plan
+    ? `${totals.plan.label} (${planContents(totals.plan)}), ${gst(totals.plan.monthly)} a month`
+    : data.content_plan === "unsure"
+      ? "Not sure yet, wants a recommendation"
+      : "None";
+  const summary = [
+    `Content plan: ${planLine}`,
+    `Instagram management: ${totals?.management ? `Yes, ${gst(totals.management)} a month` : "No"}`,
+    `Upfront build price: ${totals && totals.upfront !== null ? `${totals.upfrontLabel}, from ${gst(totals.upfront)}` : "None (no website or store in this request)"}`,
+    `First month price: ${totals ? gst(totals.firstMonth) : "n/a"}${
+      totals
+        ? ` (${[
+            totals.hostingLabel ? `${totals.hostingLabel} ${aud(totals.hosting)}` : null,
+            totals.plan ? `content plan ${aud(totals.planFirstMonth)}${totals.discounted ? " with 20% new customer offer" : ""}` : null,
+            totals.management ? `management ${aud(totals.management)}` : null,
+          ]
+            .filter(Boolean)
+            .join(" + ")})`
+        : ""
+    }`,
+    `Ongoing monthly total: ${totals ? gst(totals.ongoing) : "n/a"}${totals?.hostingLabel ? `, including ${totals.hostingLabel.toLowerCase()}` : ""}`,
+  ];
+
+  // Backup copy of every lead in the Vercel logs, in case email ever fails.
+  console.log("QUOTE_REQUEST", JSON.stringify({ ...data, price: estimateLine(estimateFor(data.need, data.package)), summary }));
 
   const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS } = process.env;
   if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) {
@@ -55,8 +82,15 @@ export async function POST(req: Request) {
   const estimate = estimateFor(data.need, data.package);
   const price = estimateLine(estimate);
   const budget = estimate?.kind === "fixed" ? (data.budget_ok === "yes" ? "Confirmed" : "Not confirmed") : "n/a (priced by quote)";
-  const text = [`PRICE SELECTED: ${price}`, `Budget confirmed: ${budget}`, "", ...FIELDS.map((k) => `${k}: ${data[k] || "-"}`)].join("\n");
-  const priceTag = estimate?.kind === "fixed" ? `from $${estimate.from.toLocaleString("en-AU")}` : "by quote";
+  const confirmed = totals ? (data.budget_ok === "yes" ? "Confirmed" : "Not confirmed") : budget;
+  const text = [`PRICE SELECTED: ${price}`, ...summary, `Budget confirmed: ${confirmed}`, "", ...FIELDS.map((k) => `${k}: ${data[k] || "-"}`)].join("\n");
+  const priceTag = [
+    estimate?.kind === "fixed" ? `from $${estimate.from.toLocaleString("en-AU")}` : totals?.plan ? null : "by quote",
+    totals?.plan ? `${totals.plan.label} content plan` : null,
+    totals?.management ? "IG management" : null,
+  ]
+    .filter(Boolean)
+    .join(" + ");
   try {
     await transporter.sendMail({
       from: process.env.SMTP_FROM || `Store & Scale <${SMTP_USER}>`,

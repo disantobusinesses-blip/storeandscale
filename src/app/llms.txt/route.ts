@@ -32,7 +32,7 @@ ${pkgLines("website")}
 - ${MONTHLY.website.label}: from ${aud(MONTHLY.website.from)} a month + GST
 
 ### Content and ad creative
-- Social content and short-form videos, and ready-to-run Meta ad creatives for ecommerce brands. Priced by quote.
+- Optional monthly content plans (carousels and animated reels) from AUD $429 to AUD $1,799 a month plus GST, month to month. Optional Instagram management for AUD $599 a month plus GST. Ready-to-run Meta ad creatives, priced by quote.
 
 ## Key pages
 - [Home](${SITE}/): overview, work and stats

@@ -27,6 +27,78 @@ export const MONTHLY: Record<"website" | "shopify", { label: string; from: numbe
   shopify: { label: "Store care plan", from: 59 },
 };
 
+// Optional monthly content plans. All figures are AUD per month, plus GST, and
+// are written out here exactly as priced (no rounding done in code).
+// `save` is the per post saving against the Starter per post price.
+// `firstMonth` is the first month for customers buying a new website or store (20% off).
+export type ContentPlanId = "starter" | "growth" | "scale" | "daily";
+export type ContentPlan = { label: string; carousels: number; reels: number; posts: number; monthly: number; perPost: string; save: number; firstMonth: number };
+
+export const CONTENT_PLANS: Record<ContentPlanId, ContentPlan> = {
+  starter: { label: "Starter", carousels: 6, reels: 0, posts: 6, monthly: 429, perPost: "71.50", save: 0, firstMonth: 343 },
+  growth: { label: "Growth", carousels: 8, reels: 4, posts: 12, monthly: 819, perPost: "68.25", save: 5, firstMonth: 655 },
+  scale: { label: "Scale", carousels: 12, reels: 8, posts: 20, monthly: 1299, perPost: "64.95", save: 9, firstMonth: 1039 },
+  daily: { label: "Daily", carousels: 18, reels: 12, posts: 30, monthly: 1799, perPost: "59.97", save: 16, firstMonth: 1439 },
+};
+
+export const MANAGEMENT = { label: "Instagram management", monthly: 599 };
+
+export const CONTENT_INCLUDED = [
+  "A 9-point Instagram audit at the start",
+  "1 free blog post per week, published on your website",
+  "A \"How to scale Instagram\" cheat sheet: how to post, write captions and use trial reels",
+  "Posts and reels delivered ready to post. You post them",
+  "Month to month. No lock-in",
+];
+
+export const MANAGEMENT_INCLUDES = "Posting, stories, replying to comments, trial reels, instant reply DM setup and daily growth activity.";
+
+export const isContentPlan = (v: unknown): v is ContentPlanId => typeof v === "string" && Object.hasOwn(CONTENT_PLANS, v);
+
+/** "8 carousels and 4 animated reels a month (12 posts)" */
+export function planContents(p: ContentPlan): string {
+  if (!p.reels) return `${p.carousels} carousels a month`;
+  return `${p.carousels} carousels and ${p.reels} animated reels a month (${p.posts} posts)`;
+}
+
+export type QuoteTotals = {
+  /** Starting build price, or null when there is no website or store in the request. */
+  upfront: number | null;
+  upfrontLabel: string | null;
+  hosting: number;
+  hostingLabel: string | null;
+  plan: ContentPlan | null;
+  /** True when the 20% first month offer applies (a new website or store is part of the request). */
+  discounted: boolean;
+  planFirstMonth: number;
+  management: number;
+  firstMonth: number;
+  ongoing: number;
+};
+
+/** Every figure the summary step and the enquiry email show, worked out from the price tables above. */
+export function quoteTotals(need: string | null | undefined, pkg: string | null | undefined, planId: unknown, management: unknown): QuoteTotals | null {
+  const build = need === "website" || need === "shopify" ? PACKAGES[need][pkg ?? ""] : undefined;
+  const isBuild = (need === "website" || need === "shopify") && !!build;
+  const plan = isContentPlan(planId) ? CONTENT_PLANS[planId] : null;
+  if (!isBuild && !plan) return null;
+  const hosting = isBuild ? MONTHLY[need as "website" | "shopify"].from : 0;
+  const mgmt = plan && management === "yes" ? MANAGEMENT.monthly : 0;
+  const planFirstMonth = plan ? (isBuild ? plan.firstMonth : plan.monthly) : 0;
+  return {
+    upfront: isBuild ? build!.from : null,
+    upfrontLabel: isBuild ? build!.label : null,
+    hosting,
+    hostingLabel: isBuild ? MONTHLY[need as "website" | "shopify"].label : null,
+    plan,
+    discounted: isBuild && !!plan,
+    planFirstMonth,
+    management: mgmt,
+    firstMonth: hosting + planFirstMonth + mgmt,
+    ongoing: hosting + (plan ? plan.monthly : 0) + mgmt,
+  };
+}
+
 export const aud = (n: number) => `AUD $${n.toLocaleString("en-AU")}`;
 
 export type QuoteEstimate =
@@ -51,6 +123,6 @@ export function estimateFor(need: string | null | undefined, pkg: string | null 
 /** One line for emails and logs, e.g. "Growth Shopify store, from AUD $3,499 + GST (+ Store care plan from AUD $59/month)". */
 export function estimateLine(e: QuoteEstimate | null): string {
   if (!e) return "-";
-  if (e.kind === "quoted") return `${e.label}, priced by quote`;
+  if (e.kind === "quoted") return e.label === "Content" ? "Content plan (see below)" : e.label === "Ad creatives" ? "Ad creatives, priced by quote" : "Content plan (see below) and ad creatives priced by quote";
   return `${e.label}, from ${aud(e.from)} + GST (+ ${e.monthlyLabel} from ${aud(e.monthlyFrom)}/month + GST)`;
 }

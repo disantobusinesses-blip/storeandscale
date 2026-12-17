@@ -20,7 +20,7 @@ import {
   QuestionnaireSubmit,
   QuestionnaireTitle,
 } from "@/components/ui/questionnaire";
-import { PACKAGES, aud, estimateFor } from "@/lib/quote-pricing";
+import { CONTENT_PLANS, MANAGEMENT, MANAGEMENT_INCLUDES, PACKAGES, aud, estimateFor, isContentPlan, planContents, quoteTotals, type ContentPlanId } from "@/lib/quote-pricing";
 import { SHOPIFY_TIERS, WEBSITE_TIERS } from "@/lib/site-data";
 
 type Need = "website" | "shopify" | "scale";
@@ -56,7 +56,7 @@ const NEEDS: Opt[] = [
     note: "Content or ad creatives for your brand",
     info: {
       summary: "For brands that already have a store or site and want more buyers.",
-      points: ["Social posts and short videos, or ready-to-run Meta ad creatives", "Monthly, priced by quote"],
+      points: ["Monthly content plans from AUD $429 a month plus GST, with no lock-in", "Ready-to-run Meta ad creatives, priced by quote"],
     },
   },
 ];
@@ -96,8 +96,8 @@ const STEP2: Record<Need, { title: string; description: string; options: Opt[] }
       {
         value: "content",
         label: "Content",
-        note: "Posts and videos for your socials",
-        info: { summary: "Posts and short videos for Instagram, TikTok and Facebook, made to match your brand. You post them on your own pages." },
+        note: "A monthly plan of carousels and animated reels",
+        info: { summary: "Carousels and animated reels made to match your brand, delivered ready to post. You pick a monthly plan on the next step, from AUD $429 a month plus GST." },
       },
       {
         value: "ad-creatives",
@@ -105,7 +105,7 @@ const STEP2: Record<Need, { title: string; description: string; options: Opt[] }
         note: "Ready-to-run Meta ads for your brand",
         info: { summary: "Images and videos made to run as paid Meta ads. You run the ads yourself, and we publish guides that show you how." },
       },
-      { value: "both", label: "Both", info: { summary: "Content for your socials and creatives for your ads, quoted together." } },
+      { value: "both", label: "Both", info: { summary: "A monthly content plan for your socials, plus creatives for your ads. The ad creatives are priced by quote." } },
     ],
   },
 };
@@ -121,13 +121,61 @@ const STORE_TYPE: Opt[] = [
   { value: "redesign", label: "A redesign of my current store", info: { summary: "You already sell on Shopify. We redesign the store and keep your products, orders and customers in place." } },
 ];
 
+// Content plan options. With a new website or store the first month is 20% off,
+// so those options show the first month price beside the ongoing one.
+const planOptions = (withBuild: boolean): Opt[] =>
+  (Object.keys(CONTENT_PLANS) as ContentPlanId[]).map((id) => {
+    const p = CONTENT_PLANS[id];
+    const price = withBuild
+      ? `First month ${aud(p.firstMonth)}, then ${aud(p.monthly)} a month, plus GST`
+      : `${aud(p.monthly)} a month plus GST`;
+    return {
+      value: id,
+      label: `${p.label}: ${planContents(p).replace(" a month", "")}`,
+      note: [price, `$${p.perPost} per post`, p.save ? `Save ${p.save}% per post` : null].filter(Boolean).join(". "),
+      info: {
+        summary: `${planContents(p)}, made to match your brand and delivered ready to post. Month to month, with no lock-in.`,
+        points: ["9-point Instagram audit at the start", "1 free blog post per week on your website", "\"How to scale Instagram\" cheat sheet"],
+      },
+    };
+  });
+
+const NO_PLAN: Opt = {
+  value: "none",
+  label: "No thanks",
+  note: "Just the build. You can add a content plan any time",
+  info: { summary: "Content plans are optional. Your website or store quote is the same either way." },
+};
+
+const UNSURE_PLAN: Opt = {
+  value: "unsure",
+  label: "Not sure yet",
+  note: "We will recommend a plan in our reply",
+  info: { summary: "Tell us about your brand in the notes and we will suggest the plan that fits, with its price, in our reply." },
+};
+
+const MANAGEMENT_OPTIONS: Opt[] = [
+  {
+    value: "no",
+    label: "No thanks",
+    note: "We deliver the content and you post it",
+    info: { summary: "Every content plan is delivered ready to post, with a cheat sheet on how to post it. You stay in charge of your own Instagram." },
+  },
+  {
+    value: "yes",
+    label: "Add Instagram management",
+    note: `${aud(MANAGEMENT.monthly)} a month plus GST, on top of your content plan`,
+    info: { summary: `We run your Instagram for you. ${MANAGEMENT_INCLUDES} The first month offer does not apply to this add-on.` },
+  },
+];
+
 const monthly = (thing: string): Opt[] => [
   { value: "up-to-4", label: `Up to 4 ${thing} a month` },
   { value: "up-to-8", label: `Up to 8 ${thing} a month` },
   { value: "12+", label: `12 or more ${thing} a month` },
 ];
 
-function Choices({ options, onPick }: { options: Opt[]; onPick?: (value: string) => void }) {
+function Choices({ options, onPick, defaultValue }: { options: Opt[]; onPick?: (value: string) => void; defaultValue?: string }) {
   const [open, setOpen] = useState<string | null>(null);
   return (
     <QuestionnaireChoices>
@@ -138,6 +186,7 @@ function Choices({ options, onPick }: { options: Opt[]; onPick?: (value: string)
           <div key={o.value} className="min-w-0">
             <QuestionnaireChoice
               value={o.value}
+              defaultChecked={defaultValue === o.value}
               onChange={() => onPick?.(o.value)}
               trailing={
                 o.info && (
@@ -182,24 +231,40 @@ function ChoiceStep({
   description,
   options,
   onPick,
+  defaultValue,
 }: {
   name: string;
   title: string;
   description?: string;
   options: Opt[];
   onPick?: (value: string) => void;
+  defaultValue?: string;
 }) {
   return (
     <QuestionnaireItem name={name} required>
       <QuestionnaireTitle>{title}</QuestionnaireTitle>
       {description && <QuestionnaireDescription>{description}</QuestionnaireDescription>}
-      <Choices options={options} onPick={onPick} />
+      <Choices options={options} onPick={onPick} defaultValue={defaultValue} />
       <QuestionnaireError>Pick one to continue.</QuestionnaireError>
       <QuestionnaireActions>
         <QuestionnairePrevious />
         <QuestionnaireNext />
       </QuestionnaireActions>
     </QuestionnaireItem>
+  );
+}
+
+function SummaryRow({ label, value, note, strong }: { label: string; value: string; note?: string; strong?: boolean }) {
+  return (
+    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
+      <dt className="min-w-0 text-[15px] text-[#3d342e]">
+        <span className={strong ? "font-semibold text-ink" : undefined}>{label}</span>
+        {note && <span className="block text-sm text-[#5c5249]">{note}</span>}
+      </dt>
+      <dd className={strong ? "font-display text-3xl leading-none text-ink" : "text-[17px] font-semibold text-ink"}>
+        {value} <span className="font-sans text-sm font-medium text-[#5c5249]">plus GST</span>
+      </dd>
+    </div>
   );
 }
 
@@ -214,6 +279,9 @@ function enterClicksNext(e: React.KeyboardEvent<HTMLInputElement>) {
 export default function QuoteForm() {
   const [need, setNeed] = useState<Need | null>(null);
   const [pick, setPick] = useState<string | null>(null);
+  // Content plan: "none" by default beside a build, unanswered for content-only enquiries.
+  const [plan, setPlan] = useState<string | null>(null);
+  const [management, setManagement] = useState<"yes" | "no">("no");
   const [emailError, setEmailError] = useState(false);
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const formRef = useRef<HTMLFormElement>(null);
@@ -277,11 +345,26 @@ export default function QuoteForm() {
 
   const branch = need ? `${need}-${pick ?? "none"}` : "none";
   const estimate = estimateFor(need, pick);
+  const isBuild = need === "website" || need === "shopify";
+  const wantsContent = need === "scale" && (pick === "content" || pick === "both");
+  const hasPlan = isContentPlan(plan);
+  const totals = quoteTotals(need, pick, plan, management);
+  const showSummary = estimate?.kind === "fixed" || (wantsContent && hasPlan);
 
   // Steps: name, email, need, package, notes, plus what the branch adds.
-  const branchSteps =
-    need === "website" ? (pick === "single-page" ? 1 : 2) : need === "shopify" ? 2 : need === "scale" ? (pick === "both" ? 2 : 1) : 2;
+  const branchSteps = isBuild
+    ? (need === "website" && pick === "single-page" ? 0 : 1) + 1 + (hasPlan ? 1 : 0) + 1
+    : need === "scale"
+      ? (wantsContent ? 1 + (plan === "unsure" ? 0 : 2) : 0) + (pick === "ad-creatives" || pick === "both" ? 1 : 0)
+      : 3;
   const expectedTotal = 5 + branchSteps;
+
+  function pickPackage(v: string) {
+    setPick(v);
+    // The plan and management steps remount with the package, so their answers reset too.
+    setPlan(isBuild ? "none" : null);
+    setManagement("no");
+  }
 
   return (
     <div className="rounded-[32px] border border-[#e2d9cc] bg-white p-6 shadow-[0_30px_60px_-40px_rgba(71,49,38,0.5)] sm:p-10">
@@ -339,6 +422,8 @@ export default function QuoteForm() {
             onPick={(v) => {
               setNeed(v as Need);
               setPick(null);
+              setPlan(null);
+              setManagement("no");
             }}
           />
           <QuestionnaireError>Pick one to continue.</QuestionnaireError>
@@ -355,7 +440,7 @@ export default function QuoteForm() {
             title={STEP2[need].title}
             description={STEP2[need].description}
             options={STEP2[need].options}
-            onPick={setPick}
+            onPick={pickPackage}
           />
         )}
 
@@ -369,37 +454,99 @@ export default function QuoteForm() {
           <ChoiceStep key={`store-${branch}`} name="store_type" title="New store or redesign?" options={STORE_TYPE} />
         )}
 
-        {/* Scale: content and/or ad creatives, each with its own amount */}
-        {need === "scale" && (pick === "content" || pick === "both") && (
-          <ChoiceStep key={`content-${branch}`} name="content_amount" title="How much content?" options={monthly("pieces")} />
+        {/* Website or store: an optional content plan. "No thanks" is the default. */}
+        {isBuild && pick && (
+          <ChoiceStep
+            key={`plan-${branch}`}
+            name="content_plan"
+            title="Add a content plan?"
+            description="Optional. Monthly posts for your socials, with 20% off your first month when you buy a website or store. Month to month, no lock-in."
+            options={[NO_PLAN, ...planOptions(true)]}
+            defaultValue="none"
+            onPick={(v) => {
+              setPlan(v);
+              setManagement("no");
+            }}
+          />
         )}
+
+        {/* Scale: content is sold as a monthly plan, at the normal price */}
+        {wantsContent && (
+          <ChoiceStep
+            key={`plan-${branch}`}
+            name="content_plan"
+            title="Which content plan?"
+            description="Prices in Australian dollars, per month. Month to month, no lock-in. Tap the i to see what each one includes."
+            options={[...planOptions(false), UNSURE_PLAN]}
+            onPick={(v) => {
+              setPlan(v);
+              setManagement("no");
+            }}
+          />
+        )}
+
+        {/* Only offered once a content plan is picked */}
+        {hasPlan && (isBuild || wantsContent) && (
+          <ChoiceStep
+            key={`mgmt-${branch}-${plan}`}
+            name="management"
+            title="Want us to run your Instagram?"
+            description="Optional. Add this and we post and manage the account for you."
+            options={MANAGEMENT_OPTIONS}
+            defaultValue="no"
+            onPick={(v) => setManagement(v === "yes" ? "yes" : "no")}
+          />
+        )}
+
         {need === "scale" && (pick === "ad-creatives" || pick === "both") && (
           <ChoiceStep key={`ads-${branch}`} name="creative_amount" title="How many ad creatives?" options={monthly("creatives")} />
         )}
 
-        {/* Price check: builds show their AUD starting price and must be confirmed. */}
-        {estimate?.kind === "fixed" && (
-          <QuestionnaireItem key={`budget-${branch}`} name="budget_ok" required>
-            <QuestionnaireTitle>Your starting price</QuestionnaireTitle>
-            <QuestionnaireDescription>Your quote confirms the final price for your project.</QuestionnaireDescription>
-            <div className="rounded-[24px] border border-[#e2d9cc] bg-bone p-6">
-              <p className="text-sm font-semibold uppercase tracking-[0.14em] text-clay">{estimate.label}</p>
-              <p className="mt-3 flex flex-wrap items-baseline gap-x-2 text-ink">
-                <span className="text-sm font-semibold uppercase tracking-[0.12em] text-[#5c5249]">From</span>
-                <span className="font-display text-5xl leading-none">{aud(estimate.from)}</span>
-                <span className="text-base font-medium text-[#5c5249]">+ GST</span>
-              </p>
-              <p className="mt-3 text-[15px] text-[#5c5249]">
-                Plus {estimate.monthlyLabel.toLowerCase()} from {aud(estimate.monthlyFrom)} a month + GST.
-              </p>
+        {/* Summary before sending: upfront build price, first month and ongoing monthly totals. */}
+        {showSummary && totals && (
+          <QuestionnaireItem key={`budget-${branch}-${plan}-${management}`} name="budget_ok" required>
+            <QuestionnaireTitle>Your summary</QuestionnaireTitle>
+            <QuestionnaireDescription>
+              {totals.upfront !== null ? "Starting prices in Australian dollars. Your quote confirms the final price for your project." : "Prices in Australian dollars."}
+            </QuestionnaireDescription>
+            <div className="rounded-[24px] border border-[#e2d9cc] bg-bone px-6 py-3">
+              <dl className="divide-y divide-[#e2d9cc]">
+                {totals.upfront !== null && (
+                  <SummaryRow strong label="Upfront build" note={`${totals.upfrontLabel}, starting price`} value={`From ${aud(totals.upfront)}`} />
+                )}
+                <SummaryRow
+                  strong={totals.upfront === null}
+                  label="First month"
+                  note={[
+                    totals.hostingLabel ? `${totals.hostingLabel} ${aud(totals.hosting)}` : null,
+                    totals.plan ? `${totals.plan.label} content plan ${aud(totals.planFirstMonth)}${totals.discounted ? " (20% off)" : ""}` : null,
+                    totals.management ? `Instagram management ${aud(totals.management)}` : null,
+                  ]
+                    .filter(Boolean)
+                    .join(" + ")}
+                  value={aud(totals.firstMonth)}
+                />
+                <SummaryRow
+                  label={totals.discounted ? "Then each month" : "Each month after"}
+                  note={[
+                    totals.hostingLabel ? `${totals.hostingLabel} ${aud(totals.hosting)}` : null,
+                    totals.plan ? `${totals.plan.label} content plan ${aud(totals.plan.monthly)}` : null,
+                    totals.management ? `Instagram management ${aud(totals.management)}` : null,
+                  ]
+                    .filter(Boolean)
+                    .join(" + ")}
+                  value={aud(totals.ongoing)}
+                />
+              </dl>
             </div>
+            {pick === "both" && <p className="text-sm text-[#5c5249]">Ad creatives are priced by quote and are not in these totals.</p>}
             <QuestionnaireChoices>
               <QuestionnaireChoice value="yes">
                 This works for my budget
-                <QuestionnaireChoiceDescription>Not the right fit? Press Back to pick another package.</QuestionnaireChoiceDescription>
+                <QuestionnaireChoiceDescription>Not the right fit? Press Back to change your choices.</QuestionnaireChoiceDescription>
               </QuestionnaireChoice>
             </QuestionnaireChoices>
-            <QuestionnaireError>Confirm the starting price to continue, or press Back to pick another package.</QuestionnaireError>
+            <QuestionnaireError>Confirm the summary to continue, or press Back to change your choices.</QuestionnaireError>
             <QuestionnaireActions>
               <QuestionnairePrevious />
               <QuestionnaireNext />

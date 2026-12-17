@@ -63,7 +63,7 @@ export default function QuotePage() {
             ))}
           </div>
           <p className="mt-6 text-[15px] text-[#5c5249]">
-            Content and ad creatives are priced by quote. Questions first? Our{" "}
+            Optional content plans start at AUD $429 a month plus GST. Ad creatives are priced by quote. Questions first? Our{" "}
             <Link href="/contact" className="font-semibold text-espresso underline decoration-clay underline-offset-4">contact page</Link> has every way to reach us. See everything each package includes on the{" "}
             <Link href="/pricing" className="font-semibold text-espresso underline decoration-clay underline-offset-4">pricing page</Link>.
           </p>
