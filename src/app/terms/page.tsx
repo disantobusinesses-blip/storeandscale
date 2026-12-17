@@ -51,8 +51,13 @@ export default function TermsPage() {
 
       <Clause n={3} title="Payments">
         <p>
-          A deposit, as stated in your quote, is due before work starts. The balance is due before your site or store goes live, unless your quote says
-          otherwise. We may pause work or delay launch while an invoice is overdue.
+          A deposit of 50% of your build price is due before work starts. The remaining 50% is due before your site or store goes live or is handed
+          over to you, unless your quote says otherwise. We may pause work or delay launch while an invoice is overdue.
+        </p>
+        <p>
+          The deposit pays for the time we set aside for your project and the design and build work done in the first stage. If you cancel before
+          your project is finished, we keep the part of the deposit that covers work already done and time already reserved, and refund any part
+          that does not.
         </p>
       </Clause>
 
@@ -150,9 +155,19 @@ export default function TermsPage() {
 
       <Clause n={11} title="Refunds and Australian Consumer Law">
         <p>
-          Deposits cover time we reserve and work we start, so they are not refundable once work has begun, except where the law requires. If you are
-          unhappy with our work, email {EMAIL} and we will work with you to fix it. Nothing in these terms excludes, restricts or changes any right or
-          remedy you have under the Australian Consumer Law.
+          We do not give refunds for change of mind. Once your website or store has been built and handed over to you as described in your quote,
+          the work has been done and delivered, so the build price is not refundable because you have changed your mind, no longer need it, or
+          found a different option.
+        </p>
+        <p>
+          This does not affect your rights under the Australian Consumer Law. Our services come with guarantees that cannot be excluded, including
+          that they are provided with due care and skill, are fit for the purpose you told us about, and are delivered within a reasonable time. If
+          we fail to meet a guarantee, you are entitled to have the problem fixed, and for a major failure you are entitled to cancel and receive a
+          refund for the part of the service not properly provided, and compensation for any reasonably foreseeable loss.
+        </p>
+        <p>
+          If you are unhappy with our work, email {EMAIL} and we will work with you to fix it. Nothing in these terms excludes, restricts or changes
+          any right or remedy you have under the Australian Consumer Law.
         </p>
       </Clause>
 
