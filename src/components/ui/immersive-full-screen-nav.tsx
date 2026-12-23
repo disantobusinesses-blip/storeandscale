@@ -199,7 +199,7 @@ function FullscreenNav({
           </nav>
 
           <div className="flex items-center gap-2">
-            <MagneticButton asChild variant="espresso" className={`hidden min-h-10 px-5 py-2 text-sm sm:inline-flex ${isOpen ? "sm:hidden" : ""}`}>
+            <MagneticButton asChild variant="espresso" className={`min-h-10 px-4 py-2 text-[13px] max-[359px]:hidden sm:px-5 sm:text-sm ${isOpen ? "hidden" : "inline-flex"}`}>
               <Link href="/quote">Get my quote</Link>
             </MagneticButton>
             <button
@@ -314,10 +314,22 @@ function NavPanel({
               ref={(el) => {
                 linksRef.current[i] = el;
               }}
-              className="font-display text-[9.5vw] uppercase leading-[1.04] sm:text-[7vw] lg:text-[5vw]"
+              className={link.href === "/quote" ? "mt-7" : "font-display text-[9.5vw] uppercase leading-[1.04] sm:text-[7vw] lg:text-[5vw]"}
               style={{ opacity: 0 }}
             >
-              <NavLinkHover label={link.label} href={link.href} onClick={close} tabbable={isOpen} />
+              {link.href === "/quote" ? (
+                // The one action in the menu: a button, not another link in the list.
+                <Link
+                  href={link.href}
+                  onClick={close}
+                  tabIndex={isOpen ? 0 : -1}
+                  className="inline-flex min-h-14 w-full items-center justify-center rounded-full bg-bone px-8 text-lg font-semibold text-espresso transition-colors hover:bg-sand sm:w-auto"
+                >
+                  {link.label}
+                </Link>
+              ) : (
+                <NavLinkHover label={link.label} href={link.href} onClick={close} tabbable={isOpen} />
+              )}
             </div>
           ))}
         </div>
