@@ -8,10 +8,11 @@ import { Accordion } from "@/components/ui/accordion";
 import { MagneticButton } from "@/components/ui/magnetic-button";
 import NumberTicker from "@/components/ui/number-ticker";
 import { FAQ_SCALE } from "@/lib/site-data";
+import { ContentPlanCards, ContentPlanExtras } from "@/components/content-plans";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Content and Meta Ad Creatives for Brands",
-  description: "Social content, short-form videos and ready-to-run Meta ad creatives for Australian ecommerce brands, plus simple guides so you can run your own ads.",
+  title: "Content Plans and Meta Ad Creatives for Brands",
+  description: "Monthly content plans for Australian brands: carousels and animated reels from AUD $429 a month plus GST, no lock-in. Plus ready-to-run Meta ad creatives.",
   path: "/scale",
 });
 
@@ -19,8 +20,8 @@ const SERVICES = [
   {
     icon: Clapperboard,
     title: "Content",
-    text: "Posts and short videos for Instagram, TikTok and Facebook, made to match your brand and keep your feed active.",
-    points: ["Monthly content packs", "Short-form video", "Captions written for you"],
+    text: "Carousels and animated reels for Instagram, TikTok and Facebook, made to match your brand and keep your feed active.",
+    points: ["Four monthly plans, from 6 to 30 posts", "Animated reels on Growth and above", "Delivered ready to post"],
   },
   {
     icon: Megaphone,
@@ -40,10 +41,22 @@ export default function ScalePage() {
   return (
     <>
       <PageHeader
-        eyebrow="Scale"
+        compact
+        cta={false}
+        eyebrow="Content plans"
         title="Get seen. Get sales."
-        intro="Once your store or site is live, we create the content and ad creative that brings buyers in and keeps them coming back."
+        intro="Carousels and animated reels made for your brand every month, delivered ready to post. Four plans, month to month, no lock-in."
       />
+
+      <section aria-labelledby="plans" className="bg-bone px-5 pb-20 sm:pb-28">
+        <div className="mx-auto max-w-6xl">
+          <h2 id="plans" className="sr-only">
+            Content plans and prices
+          </h2>
+          <ContentPlanCards cta />
+          <ContentPlanExtras />
+        </div>
+      </section>
 
       <section aria-label="Proof" className="bg-ink px-5 py-20 text-bone">
         <div className="mx-auto grid max-w-6xl gap-10 sm:grid-cols-2">
@@ -62,12 +75,12 @@ export default function ScalePage() {
         </div>
       </section>
 
-      <section aria-labelledby="services" className="bg-bone px-5 py-24 sm:py-32">
+      <section aria-labelledby="services" className="bg-white px-5 py-24 sm:py-32">
         <div className="mx-auto max-w-6xl">
           <SectionHeading eyebrow="What we do" title="Three ways we help you grow." id="services" />
           <ul className="mt-12 grid gap-6 lg:grid-cols-3">
             {SERVICES.map(({ icon: Icon, title, text, points }) => (
-              <li key={title} className="flex flex-col rounded-[28px] border border-[#e2d9cc] bg-white p-8">
+              <li key={title} className="flex flex-col rounded-[28px] border border-[#e2d9cc] bg-bone p-8">
                 <span className="flex h-12 w-12 items-center justify-center rounded-full bg-espresso text-bone">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </span>
@@ -85,17 +98,17 @@ export default function ScalePage() {
           </ul>
           <div className="mt-12 rounded-[28px] bg-sand p-8 sm:flex sm:items-center sm:justify-between sm:gap-8 sm:p-10">
             <div>
-              <h3 className="text-2xl font-bold text-ink">Content plans from $429 a month</h3>
-              <p className="mt-2 max-w-xl text-[#4a4038]">Four monthly content plans from AUD $429 to AUD $1,799 plus GST, month to month with no lock-in. Ad creatives are quoted on how many you need.</p>
+              <h3 className="text-2xl font-bold text-ink">Need ad creatives too?</h3>
+              <p className="mt-2 max-w-xl text-[#4a4038]">Ad creatives are quoted on how many you need each month. Tell us and we send a fixed price.</p>
             </div>
             <MagneticButton asChild variant="espresso" className="mt-6 sm:mt-0">
-              <Link href="/quote">Quote my growth plan</Link>
+              <Link href="/quote">Get a quote</Link>
             </MagneticButton>
           </div>
         </div>
       </section>
 
-      <section aria-labelledby="scale-faq" className="bg-white px-5 py-24 sm:py-32">
+      <section aria-labelledby="scale-faq" className="bg-bone px-5 py-24 sm:py-32">
         <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1fr_1.4fr]">
           <SectionHeading eyebrow="FAQ" title="Growth questions." id="scale-faq" />
           <Accordion items={FAQ_SCALE} defaultOpen={["ads"]} />

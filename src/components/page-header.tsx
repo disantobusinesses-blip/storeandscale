@@ -7,20 +7,23 @@ export default function PageHeader({
   title,
   intro,
   cta = true,
+  compact = false,
 }: {
   eyebrow: string;
   title: string;
   intro: string;
   cta?: boolean;
+  /** Shorter header for pages where the content right below must show without scrolling. */
+  compact?: boolean;
 }) {
   return (
-    <section className="bg-bone px-5 pb-16 pt-36 sm:pb-20 sm:pt-44">
+    <section className={`bg-bone px-5 ${compact ? "pb-8 pt-28 sm:pb-10 sm:pt-32" : "pb-16 pt-36 sm:pb-20 sm:pt-44"}`}>
       <div className="mx-auto max-w-6xl">
         <p className="text-sm font-semibold uppercase tracking-[0.18em] text-clay">{eyebrow}</p>
-        <h1 className="font-display mt-4 max-w-4xl text-5xl uppercase leading-[0.9] text-ink sm:text-7xl lg:text-8xl">
+        <h1 className={`font-display max-w-4xl uppercase leading-[0.9] text-ink ${compact ? "mt-3 text-4xl sm:text-6xl" : "mt-4 text-5xl sm:text-7xl lg:text-8xl"}`}>
           <TextReveal text={title} />
         </h1>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#5c5249] sm:text-xl">{intro}</p>
+        <p className={`max-w-2xl leading-relaxed text-[#5c5249] ${compact ? "mt-4 text-base sm:text-lg" : "mt-6 text-lg sm:text-xl"}`}>{intro}</p>
         {cta && (
           <div className="mt-9 flex flex-wrap gap-3">
             <MagneticButton asChild variant="espresso">
