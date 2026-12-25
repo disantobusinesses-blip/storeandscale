@@ -9,7 +9,7 @@ import { HeroWordmark } from "@/components/hero-wordmark";
 import { MagneticButton } from "@/components/ui/magnetic-button";
 import CommunityOrbit, { type OrbitItem } from "@/components/ui/community-orbit";
 import { AnimatedFolder } from "@/components/ui/animated-folder";
-import { BRAND_WORK, FAQ_GENERAL, FAQ_SCALE, FAQ_SHOPIFY, FAQ_WEBSITES, OVERVIEW_TIERS, SERVICE_WORK, SHOPIFY_WORK } from "@/lib/site-data";
+import { FAQ_GENERAL, FAQ_SCALE, FAQ_SHOPIFY, FAQ_WEBSITES, OVERVIEW_TIERS, SERVICE_WORK, STORE_BRAND_WORK } from "@/lib/site-data";
 import { PricingToggle } from "@/components/ui/pricing-toggle";
 import { Accordion } from "@/components/ui/accordion";
 import { CtaMarquee } from "@/components/ui/cta-marquee";
@@ -146,16 +146,15 @@ export default function Home() {
             <h2 id="work-heading" className="font-display mt-4 text-5xl uppercase leading-[0.92] text-ink sm:text-6xl lg:text-7xl">
               <TextReveal text="Real brands. Live sites." />
             </h2>
-            <p className="mx-auto mt-5 max-w-lg text-lg text-[#5c5249]">Open a folder, then tap a site to see it up close.</p>
+            <p className="mx-auto mt-5 max-w-lg text-lg text-[#5c5249]">A few of the brands we build for and look after. Open a folder, then tap a site to see it up close.</p>
           </div>
-          <div className="grid gap-6 md:grid-cols-3">
-            <AnimatedFolder title="Shopify stores" projects={SHOPIFY_WORK} />
+          <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
+            <AnimatedFolder title="Stores and brands" projects={STORE_BRAND_WORK} />
             <AnimatedFolder title="Service businesses" projects={SERVICE_WORK} />
-            <AnimatedFolder title="Brands and platforms" projects={BRAND_WORK} />
           </div>
           <div className="mt-12 text-center">
             <MagneticButton asChild variant="outline-ink">
-              <Link href="/work">See every project</Link>
+              <Link href="/work">See more of our work</Link>
             </MagneticButton>
           </div>
         </div>

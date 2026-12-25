@@ -35,7 +35,7 @@ export function AnimatedFolder({ title, projects, className }: { title: string; 
     <>
       <div
         role="group"
-        aria-label={`${title}: ${projects.length} ${projects.length === 1 ? "project" : "projects"}`}
+        aria-label={`${title}: a selection of sites`}
         className={cn(
           "group relative flex cursor-pointer flex-col items-center justify-center rounded-[28px] border border-[#e2d9cc] bg-white p-8 transition-all duration-500 ease-out hover:border-clay/40 hover:shadow-[0_30px_60px_-30px_rgba(71,49,38,0.45)]",
           className,
@@ -114,7 +114,7 @@ export function AnimatedFolder({ title, projects, className }: { title: string; 
           {title}
         </h3>
         <p className="text-[15px] text-[#5c5249]">
-          {projects.length} {projects.length === 1 ? "project" : "projects"}
+          A few we look after
         </p>
         <p
           className="absolute bottom-4 left-1/2 -translate-x-1/2 text-xs font-semibold uppercase tracking-[0.14em] text-clay transition-all duration-300"

@@ -4,10 +4,14 @@ import PillMorphTabs from "@/components/ui/pill-morph-tabs";
 
 type Project = { slug: string; name: string; type: "Shopify store" | "Custom website"; line: string; url: string };
 
+// Tabs group by who the site is for, so no tab is left holding a single site.
+const SERVICE = new Set(["logiplan", "eay", "earthborne", "estetica", "reborn", "azzura", "tamar", "jpp"]);
+
 const PROJECTS: Project[] = [
   { slug: "halo", name: "HALO", type: "Shopify store", line: "Electric ride-on carry-on luggage", url: "https://haloluggage.com" },
   { slug: "bynd", name: "BYND MOTION", type: "Custom website", line: "CGI and content studio", url: "https://byndmotion.com" },
   { slug: "globalconnect", name: "The Global Connect", type: "Custom website", line: "China sourcing for Australian businesses", url: "https://theglobalconnect.com.au" },
+  { slug: "logiplan", name: "LogiPlan", type: "Custom website", line: "Commercial cleaning and facilities management, Melbourne", url: "https://www.logiplan.com.au" },
   { slug: "eay", name: "EAY Electrical", type: "Custom website", line: "Licensed electricians, Melbourne", url: "https://eayelectrical.com.au" },
   { slug: "earthborne", name: "Earthborne By Design", type: "Custom website", line: "Interior design studio, Gold Coast", url: "https://www.earthbornebydesign.com.au" },
   { slug: "estetica", name: "Estética Socials", type: "Custom website", line: "Social media studio, Sydney", url: "https://esteticasydney.com" },
@@ -60,11 +64,11 @@ function Grid({ items }: { items: Project[] }) {
 export default function WorkGrid() {
   return (
     <PillMorphTabs
-      ariaLabel="Filter projects"
+      ariaLabel="Filter our work"
       items={[
-        { value: "all", label: "All work", panel: <Grid items={PROJECTS} /> },
-        { value: "shopify", label: "Shopify", panel: <Grid items={PROJECTS.filter((p) => p.type === "Shopify store")} /> },
-        { value: "custom", label: "Custom sites", panel: <Grid items={PROJECTS.filter((p) => p.type === "Custom website")} /> },
+        { value: "all", label: "All", panel: <Grid items={PROJECTS} /> },
+        { value: "service", label: "Service businesses", panel: <Grid items={PROJECTS.filter((p) => SERVICE.has(p.slug))} /> },
+        { value: "brands", label: "Stores and brands", panel: <Grid items={PROJECTS.filter((p) => !SERVICE.has(p.slug))} /> },
       ]}
     />
   );

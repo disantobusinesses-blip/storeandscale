@@ -1,11 +1,10 @@
 import type { FolderProject } from "@/components/ui/animated-folder";
 import type { PricingTier } from "@/components/ui/pricing-toggle";
 
-export const SHOPIFY_WORK: FolderProject[] = [
-  { id: "halo", title: "HALO", url: "https://haloluggage.com", image: "/work/d-halo.webp", thumb: "/work/m-halo.webp" },
-];
+const HALO: FolderProject = { id: "halo", title: "HALO", url: "https://haloluggage.com", image: "/work/d-halo.webp", thumb: "/work/m-halo.webp" };
 
 export const SERVICE_WORK: FolderProject[] = [
+  { id: "logiplan", title: "LogiPlan", url: "https://www.logiplan.com.au", image: "/work/d-logiplan.webp", thumb: "/work/m-logiplan.webp" },
   { id: "earthborne", title: "Earthborne By Design", url: "https://www.earthbornebydesign.com.au", image: "/work/d-earthborne.webp", thumb: "/work/m-earthborne.webp" },
   { id: "eay", title: "EAY Electrical", url: "https://eayelectrical.com.au", image: "/work/d-eay.webp", thumb: "/work/m-eay.webp" },
   { id: "bynd", title: "BYND MOTION", url: "https://byndmotion.com", image: "/work/d-bynd.webp", thumb: "/work/m-bynd.webp" },
@@ -20,6 +19,9 @@ export const BRAND_WORK: FolderProject[] = [
   { id: "onyx", title: "Onyx Global", url: "https://onyxglobal.com.au", image: "/work/d-onyx.webp", thumb: "/work/m-onyx.webp" },
   { id: "globalconnect", title: "The Global Connect", url: "https://theglobalconnect.com.au", image: "/work/d-globalconnect.webp", thumb: "/work/m-globalconnect.webp" },
 ];
+
+// Home and work pages: the Shopify store sits with the brand sites, so no folder holds a single site.
+export const STORE_BRAND_WORK: FolderProject[] = [HALO, ...BRAND_WORK];
 
 export type FaqItem = { id: string; title: string; content: string };
 
