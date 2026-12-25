@@ -5,7 +5,9 @@ import PageHeader, { SectionHeading } from "@/components/page-header";
 import PageCta from "@/components/page-cta";
 import { PricingToggle } from "@/components/ui/pricing-toggle";
 import { Accordion } from "@/components/ui/accordion";
-import { AnimatedFolder } from "@/components/ui/animated-folder";
+import WorkFolder from "@/components/work-folder";
+import FeatureSection from "@/components/ui/feature-section";
+import { SiteShot } from "@/components/feature-visuals";
 import { BRAND_WORK, FAQ_WEBSITES, SERVICE_WORK, WEBSITE_TIERS } from "@/lib/site-data";
 
 export const metadata: Metadata = pageMetadata({
@@ -15,12 +17,12 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const INCLUDED = [
-  { icon: Sparkles, title: "Custom design", text: "Designed for your business from scratch. No templates, no page builders." },
-  { icon: Gauge, title: "Fast on every phone", text: "Built on modern code and hosting, so pages load in a blink." },
-  { icon: Search, title: "Built for Google", text: "Clean structure, page titles and descriptions, and a quarterly SEO audit." },
-  { icon: MessageSquareText, title: "Enquiries that reach you", text: "Quote and contact forms that land straight in your inbox." },
-  { icon: ShieldCheck, title: "Spam protection", text: "Every form is protected, so you only hear from real customers." },
-  { icon: MapPin, title: "Get found locally", text: "Google Business Profile and Search Console set up on Growth and Premium, with a guide to running your profile yourself." },
+  { icon: Sparkles, title: "Custom design", text: "Designed for your business from scratch. No templates, no page builders.", shot: { slug: "earthborne", name: "Earthborne By Design" } },
+  { icon: Gauge, title: "Fast on every phone", text: "Built on modern code and hosting, so pages load in a blink.", shot: { slug: "logiplan", name: "LogiPlan", phone: true } },
+  { icon: Search, title: "Built for Google", text: "Clean structure, page titles and descriptions, and a quarterly SEO audit.", shot: { slug: "eay", name: "EAY Electrical" } },
+  { icon: MessageSquareText, title: "Enquiries that reach you", text: "Quote and contact forms that land straight in your inbox.", shot: { slug: "logiplan", name: "LogiPlan" } },
+  { icon: ShieldCheck, title: "Spam protection", text: "Every form is protected, so you only hear from real customers.", shot: { slug: "tamar", name: "Tamar Cabinets" } },
+  { icon: MapPin, title: "Get found locally", text: "Google Business Profile and Search Console set up on Growth and Premium, with a guide to running your profile yourself.", shot: { slug: "jpp", name: "Just Pro Plumbing", phone: true } },
 ];
 
 export default function WebsitesPage() {
@@ -35,26 +37,26 @@ export default function WebsitesPage() {
       <section aria-labelledby="included" className="bg-bone px-5 pb-24">
         <div className="mx-auto max-w-6xl">
           <SectionHeading eyebrow="What you get" title="Built properly from day one." id="included" />
-          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {INCLUDED.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="rounded-[24px] border border-[#e2d9cc] bg-white p-7">
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-sand text-espresso">
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <h3 className="mt-5 text-lg font-bold text-ink">{title}</h3>
-                <p className="mt-2 leading-relaxed text-[#5c5249]">{text}</p>
-              </li>
-            ))}
-          </ul>
+          <FeatureSection
+            className="mt-10"
+            label="What you get with a website"
+            features={INCLUDED.map(({ icon: Icon, title, text, shot }) => ({
+              id: title,
+              title,
+              description: text,
+              icon: <Icon aria-hidden="true" />,
+              visual: <SiteShot {...shot} />,
+            }))}
+          />
         </div>
       </section>
 
       <section aria-labelledby="sites" className="bg-white px-5 py-24 sm:py-32">
         <div className="mx-auto max-w-6xl">
           <SectionHeading eyebrow="Recent sites" title="See them live." id="sites" center />
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
-            <AnimatedFolder title="Service businesses" projects={SERVICE_WORK} />
-            <AnimatedFolder title="Brands and platforms" projects={BRAND_WORK} />
+          <div className="mx-auto mt-6 grid max-w-4xl gap-x-6 gap-y-4 md:grid-cols-2">
+            <WorkFolder title="Service businesses" projects={SERVICE_WORK} />
+            <WorkFolder title="Brands and platforms" projects={BRAND_WORK} art="clay" delay={140} />
           </div>
         </div>
       </section>

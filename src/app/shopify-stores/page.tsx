@@ -6,6 +6,8 @@ import PageHeader, { SectionHeading } from "@/components/page-header";
 import PageCta from "@/components/page-cta";
 import { PricingToggle } from "@/components/ui/pricing-toggle";
 import { Accordion } from "@/components/ui/accordion";
+import FeatureSection from "@/components/ui/feature-section";
+import { SiteShot } from "@/components/feature-visuals";
 import { FAQ_SHOPIFY, SHOPIFY_TIERS } from "@/lib/site-data";
 
 export const metadata: Metadata = pageMetadata({
@@ -15,12 +17,12 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const INCLUDED = [
-  { icon: LayoutTemplate, title: "Designed around your brand", text: "Your colours, fonts and photos, laid out to sell, not a stock theme left as it came." },
-  { icon: PackageCheck, title: "Products loaded for you", text: "Titles, descriptions, prices, variants and images, entered and checked." },
-  { icon: Puzzle, title: "Apps that lift sales", text: "Reviews, upsells, buy now pay later and more, set up and styled to match." },
-  { icon: Mail, title: "Emails that bring buyers back", text: "Welcome and abandoned cart emails on Growth, full flows on Premium." },
-  { icon: CreditCard, title: "Checkout ready", text: "Payments, shipping rates and taxes set up so you can take orders on day one." },
-  { icon: Smartphone, title: "Built for phones first", text: "Most shoppers buy on mobile, so every page is designed for small screens first." },
+  { icon: LayoutTemplate, title: "Designed around your brand", text: "Your colours, fonts and photos, laid out to sell, not a stock theme left as it came.", shot: { slug: "halo", name: "HALO" } },
+  { icon: PackageCheck, title: "Products loaded for you", text: "Titles, descriptions, prices, variants and images, entered and checked.", shot: { slug: "halo-2", name: "HALO", phone: true } },
+  { icon: Puzzle, title: "Apps that lift sales", text: "Reviews, upsells, buy now pay later and more, set up and styled to match.", shot: { slug: "halo", name: "HALO" } },
+  { icon: Mail, title: "Emails that bring buyers back", text: "Welcome and abandoned cart emails on Growth, full flows on Premium.", shot: { slug: "halo", name: "HALO", phone: true } },
+  { icon: CreditCard, title: "Checkout ready", text: "Payments, shipping rates and taxes set up so you can take orders on day one.", shot: { slug: "halo", name: "HALO" } },
+  { icon: Smartphone, title: "Built for phones first", text: "Most shoppers buy on mobile, so every page is designed for small screens first.", shot: { slug: "halo-2", name: "HALO", phone: true } },
 ];
 
 export default function ShopifyPage() {
@@ -35,17 +37,17 @@ export default function ShopifyPage() {
       <section aria-labelledby="included" className="bg-bone px-5 pb-24">
         <div className="mx-auto max-w-6xl">
           <SectionHeading eyebrow="What you get" title="Everything to start selling." id="included" />
-          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {INCLUDED.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="rounded-[24px] border border-[#e2d9cc] bg-white p-7">
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-sand text-espresso">
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <h3 className="mt-5 text-lg font-bold text-ink">{title}</h3>
-                <p className="mt-2 leading-relaxed text-[#5c5249]">{text}</p>
-              </li>
-            ))}
-          </ul>
+          <FeatureSection
+            className="mt-10"
+            label="What you get with a Shopify store"
+            features={INCLUDED.map(({ icon: Icon, title, text, shot }) => ({
+              id: title,
+              title,
+              description: text,
+              icon: <Icon aria-hidden="true" />,
+              visual: <SiteShot {...shot} />,
+            }))}
+          />
         </div>
       </section>
 

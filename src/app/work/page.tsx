@@ -5,7 +5,7 @@ import PageHeader from "@/components/page-header";
 import PageCta from "@/components/page-cta";
 import ReviewsSection from "@/components/reviews/reviews-section";
 import WorkGrid from "@/components/work-grid";
-import { AnimatedFolder } from "@/components/ui/animated-folder";
+import WorkFolder from "@/components/work-folder";
 import { SERVICE_WORK, STORE_BRAND_WORK } from "@/lib/site-data";
 
 export const metadata: Metadata = pageMetadata({
@@ -20,16 +20,16 @@ export default function WorkPage() {
       <PageHeader
         eyebrow="Our work"
         title="Real brands. Live sites."
-        intro="A few of the brands we build for and look after. Open a folder to fan out the sites, then tap one to see it up close."
+        intro="A few of the brands we build for and look after. Open a folder to fan out the sites, then tap one to visit it."
         cta={false}
       />
       <section aria-labelledby="work-by-type" className="bg-bone px-5 pb-24">
         <h2 id="work-by-type" className="sr-only">
           Work by type
         </h2>
-        <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
-          <AnimatedFolder title="Stores and brands" projects={STORE_BRAND_WORK} />
-          <AnimatedFolder title="Service businesses" projects={SERVICE_WORK} />
+        <div className="mx-auto grid max-w-4xl gap-x-6 gap-y-4 md:grid-cols-2">
+          <WorkFolder title="Stores and brands" projects={STORE_BRAND_WORK} />
+          <WorkFolder title="Service businesses" projects={SERVICE_WORK} art="clay" delay={140} />
         </div>
       </section>
       <section aria-labelledby="all-work" className="bg-white px-5 py-24 sm:py-32">

@@ -1,4 +1,4 @@
-import type { FolderProject } from "@/components/ui/animated-folder";
+export type FolderProject = { id: string; title: string; url: string; image: string; thumb: string };
 import type { PricingTier } from "@/components/ui/pricing-toggle";
 
 const HALO: FolderProject = { id: "halo", title: "HALO", url: "https://haloluggage.com", image: "/work/d-halo.webp", thumb: "/work/m-halo.webp" };
@@ -7,7 +7,6 @@ export const SERVICE_WORK: FolderProject[] = [
   { id: "logiplan", title: "LogiPlan", url: "https://www.logiplan.com.au", image: "/work/d-logiplan.webp", thumb: "/work/m-logiplan.webp" },
   { id: "earthborne", title: "Earthborne By Design", url: "https://www.earthbornebydesign.com.au", image: "/work/d-earthborne.webp", thumb: "/work/m-earthborne.webp" },
   { id: "eay", title: "EAY Electrical", url: "https://eayelectrical.com.au", image: "/work/d-eay.webp", thumb: "/work/m-eay.webp" },
-  { id: "bynd", title: "BYND MOTION", url: "https://byndmotion.com", image: "/work/d-bynd.webp", thumb: "/work/m-bynd.webp" },
   { id: "estetica", title: "Estética Socials", url: "https://esteticasydney.com", image: "/work/d-estetica.webp", thumb: "/work/m-estetica.webp" },
   { id: "reborn", title: "Reborn Physiques", url: "https://rebornphysiques.com", image: "/work/d-reborn.webp", thumb: "/work/m-reborn.webp" },
   { id: "azzura", title: "Azzura Consulting", url: "https://www.azzuraconsulting.com.au", image: "/work/d-azzura.webp", thumb: "/work/m-azzura.webp" },
@@ -16,6 +15,7 @@ export const SERVICE_WORK: FolderProject[] = [
 ];
 
 export const BRAND_WORK: FolderProject[] = [
+  { id: "bynd", title: "BYND MOTION", url: "https://byndmotion.com", image: "/work/d-bynd.webp", thumb: "/work/m-bynd.webp" },
   { id: "onyx", title: "Onyx Global", url: "https://onyxglobal.com.au", image: "/work/d-onyx.webp", thumb: "/work/m-onyx.webp" },
   { id: "globalconnect", title: "The Global Connect", url: "https://theglobalconnect.com.au", image: "/work/d-globalconnect.webp", thumb: "/work/m-globalconnect.webp" },
 ];

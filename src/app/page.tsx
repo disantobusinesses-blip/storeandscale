@@ -8,7 +8,9 @@ import Endless from "@/components/ui/endless";
 import { HeroWordmark } from "@/components/hero-wordmark";
 import { MagneticButton } from "@/components/ui/magnetic-button";
 import CommunityOrbit, { type OrbitItem } from "@/components/ui/community-orbit";
-import { AnimatedFolder } from "@/components/ui/animated-folder";
+import WorkFolder from "@/components/work-folder";
+import FeatureSection from "@/components/ui/feature-section";
+import { StepVisual } from "@/components/feature-visuals";
 import { FAQ_GENERAL, FAQ_SCALE, FAQ_SHOPIFY, FAQ_WEBSITES, OVERVIEW_TIERS, SERVICE_WORK, STORE_BRAND_WORK } from "@/lib/site-data";
 import { PricingToggle } from "@/components/ui/pricing-toggle";
 import { Accordion } from "@/components/ui/accordion";
@@ -146,11 +148,11 @@ export default function Home() {
             <h2 id="work-heading" className="font-display mt-4 text-5xl uppercase leading-[0.92] text-ink sm:text-6xl lg:text-7xl">
               <TextReveal text="Real brands. Live sites." />
             </h2>
-            <p className="mx-auto mt-5 max-w-lg text-lg text-[#5c5249]">A few of the brands we build for and look after. Open a folder, then tap a site to see it up close.</p>
+            <p className="mx-auto mt-5 max-w-lg text-lg text-[#5c5249]">A few of the brands we build for and look after. Open a folder, then tap a site to visit it.</p>
           </div>
-          <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
-            <AnimatedFolder title="Stores and brands" projects={STORE_BRAND_WORK} />
-            <AnimatedFolder title="Service businesses" projects={SERVICE_WORK} />
+          <div className="mx-auto grid max-w-4xl gap-x-6 gap-y-4 md:grid-cols-2">
+            <WorkFolder title="Stores and brands" projects={STORE_BRAND_WORK} />
+            <WorkFolder title="Service businesses" projects={SERVICE_WORK} art="clay" delay={140} />
           </div>
           <div className="mt-12 text-center">
             <MagneticButton asChild variant="outline-ink">
@@ -167,20 +169,23 @@ export default function Home() {
           <h2 id="process-heading" className="font-display mt-4 text-5xl uppercase leading-[0.92] text-ink sm:text-6xl">
             <TextReveal text="Four steps to live." />
           </h2>
-          <ol className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              ["01", "Quote", "Answer a few quick questions and we send a fixed quote."],
-              ["02", "Design", "We design your homepage first so you see the direction before we build."],
-              ["03", "Build", "We build every page, load your products or services, and test on every screen size."],
-              ["04", "Scale", "You go live, and we help you grow with content and ad creative."],
-            ].map(([n, t, d]) => (
-              <li key={n} className="rounded-[24px] border border-[#e2d9cc] bg-white p-7">
-                <p className="font-display text-5xl text-clay">{n}</p>
-                <h3 className="mt-6 text-xl font-bold text-ink">{t}</h3>
-                <p className="mt-2 leading-relaxed text-[#5c5249]">{d}</p>
-              </li>
-            ))}
-          </ol>
+          <FeatureSection
+            className="mt-10"
+            label="How it works, step by step"
+            visualClassName="h-[22rem]"
+            features={[
+              ["01", "Quote", "Answer a few quick questions and we send a fixed quote.", "A fixed price before any work starts."],
+              ["02", "Design", "We design your homepage first so you see the direction before we build.", "You see the look before we build it."],
+              ["03", "Build", "We build every page, load your products or services, and test on every screen size.", "Every page, tested on every screen size."],
+              ["04", "Scale", "You go live, and we help you grow with content and ad creative.", "Live, with content and ad creative to grow."],
+            ].map(([n, t, d, line]) => ({
+              id: n,
+              title: t,
+              description: d,
+              icon: <span className="text-[13px] font-bold">{n}</span>,
+              visual: <StepVisual n={n} line={line} />,
+            }))}
+          />
         </div>
       </section>
 

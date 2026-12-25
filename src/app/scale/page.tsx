@@ -3,6 +3,8 @@ import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { BookOpen, Clapperboard, Megaphone } from "lucide-react";
 import PageHeader, { SectionHeading } from "@/components/page-header";
+import FeatureSection from "@/components/ui/feature-section";
+import { PointsVisual } from "@/components/feature-visuals";
 import PageCta from "@/components/page-cta";
 import { Accordion } from "@/components/ui/accordion";
 import { MagneticButton } from "@/components/ui/magnetic-button";
@@ -78,24 +80,29 @@ export default function ScalePage() {
       <section aria-labelledby="services" className="bg-white px-5 py-24 sm:py-32">
         <div className="mx-auto max-w-6xl">
           <SectionHeading eyebrow="What we do" title="Three ways we help you grow." id="services" />
-          <ul className="mt-12 grid gap-6 lg:grid-cols-3">
-            {SERVICES.map(({ icon: Icon, title, text, points }) => (
-              <li key={title} className="flex flex-col rounded-[28px] border border-[#e2d9cc] bg-bone p-8">
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-espresso text-bone">
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <h3 className="font-display mt-6 text-4xl uppercase text-ink">{title}</h3>
-                <p className="mt-3 leading-relaxed text-[#5c5249]">{text}</p>
-                <ul className="mt-6 space-y-2.5 text-[15px] text-ink/80">
-                  {points.map((pt) => (
-                    <li key={pt} className="border-t border-[#ece4d8] pt-2.5">
-                      {pt}
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ul>
+          <FeatureSection
+            className="mt-10 [&_[role=tab][aria-selected=true]]:bg-bone"
+            label="Ways we help you grow"
+            visualClassName="h-[24rem]"
+            features={SERVICES.map(({ icon: Icon, title, text, points }) => ({
+              id: title,
+              title,
+              description: (
+                <>
+                  {text}
+                  <span className="mt-3 block space-y-1.5 text-ink/80 @3xl:hidden">
+                    {points.map((pt) => (
+                      <span key={pt} className="block border-t border-[#ece4d8] pt-1.5">
+                        {pt}
+                      </span>
+                    ))}
+                  </span>
+                </>
+              ),
+              icon: <Icon aria-hidden="true" />,
+              visual: <PointsVisual title={title} points={points} />,
+            }))}
+          />
           <div className="mt-12 rounded-[28px] bg-sand p-8 sm:flex sm:items-center sm:justify-between sm:gap-8 sm:p-10">
             <div>
               <h3 className="text-2xl font-bold text-ink">Need ad creatives too?</h3>
