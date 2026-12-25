@@ -3,14 +3,14 @@ import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import ReviewsStrip from "@/components/reviews/reviews-strip";
 import ReviewsSection from "@/components/reviews/reviews-section";
-import { ArrowUpRight, Code2, Megaphone, ShoppingBag, Clapperboard, Sparkles, Store } from "lucide-react";
+import { ArrowUpRight, Code2, Megaphone, ShoppingBag, Clapperboard, LayoutGrid, Store } from "lucide-react";
 import Endless from "@/components/ui/endless";
 import { HeroWordmark } from "@/components/hero-wordmark";
 import { MagneticButton } from "@/components/ui/magnetic-button";
 import CommunityOrbit, { type OrbitItem } from "@/components/ui/community-orbit";
 import WorkFolder from "@/components/work-folder";
 import FeatureSection from "@/components/ui/feature-section";
-import { StepVisual } from "@/components/feature-visuals";
+import { SiteShot } from "@/components/feature-visuals";
 import { FAQ_GENERAL, FAQ_SCALE, FAQ_SHOPIFY, FAQ_WEBSITES, OVERVIEW_TIERS, SERVICE_WORK, STORE_BRAND_WORK } from "@/lib/site-data";
 import { PricingToggle } from "@/components/ui/pricing-toggle";
 import { Accordion } from "@/components/ui/accordion";
@@ -89,7 +89,7 @@ export default function Home() {
           </>
         }
         tags={[
-          { icon: <Sparkles />, label: "See our work", href: "/work" },
+          { icon: <LayoutGrid />, label: "See our work", href: "/work" },
           { icon: <Store />, label: "View pricing", href: "/pricing" },
           { icon: <ArrowUpRight />, label: "Get my quote", href: "/quote" },
         ]}
@@ -111,7 +111,7 @@ export default function Home() {
                 <li className="border-t border-bone/15 pt-3">Custom websites for trades and service businesses</li>
                 <li className="border-t border-bone/15 pt-3">Products loaded, apps and email set up</li>
               </ul>
-              <div className="mt-10 flex flex-wrap gap-3">
+              <div className="mt-auto flex flex-wrap gap-3 pt-10">
                 <MagneticButton asChild variant="bone">
                   <Link href="/shopify-stores">Shopify stores</Link>
                 </MagneticButton>
@@ -130,7 +130,7 @@ export default function Home() {
                 <li className="border-t border-ink/10 pt-3">Meta ad creatives made for your brand</li>
                 <li className="border-t border-ink/10 pt-3">Guides to run your own ads</li>
               </ul>
-              <div className="mt-10">
+              <div className="mt-auto pt-10">
                 <MagneticButton asChild variant="espresso">
                   <Link href="/scale">How we help you scale</Link>
                 </MagneticButton>
@@ -172,18 +172,17 @@ export default function Home() {
           <FeatureSection
             className="mt-10"
             label="How it works, step by step"
-            visualClassName="h-[22rem]"
-            features={[
-              ["01", "Quote", "Answer a few quick questions and we send a fixed quote.", "A fixed price before any work starts."],
-              ["02", "Design", "We design your homepage first so you see the direction before we build.", "You see the look before we build it."],
-              ["03", "Build", "We build every page, load your products or services, and test on every screen size.", "Every page, tested on every screen size."],
-              ["04", "Scale", "You go live, and we help you grow with content and ad creative.", "Live, with content and ad creative to grow."],
-            ].map(([n, t, d, line]) => ({
+                        features={[
+              { n: "01", t: "Quote", d: "Answer a few quick questions and we send a fixed quote.", visual: <SiteShot name="The Store & Scale quote form" src="/process/quote.webp" caption="Our quote form, under a minute" /> },
+              { n: "02", t: "Design", d: "We design your homepage first so you see the direction before we build.", visual: <SiteShot slug="earthborne" name="Earthborne By Design" /> },
+              { n: "03", t: "Build", d: "We build every page, load your products or services, and test on every screen size.", visual: <SiteShot slug="logiplan" name="LogiPlan" phone /> },
+              { n: "04", t: "Scale", d: "You go live, and we help you grow with content and ad creative.", visual: <SiteShot name="Store & Scale content plans" src="/process/scale.webp" caption="Our monthly content plans" /> },
+            ].map(({ n, t, d, visual }) => ({
               id: n,
               title: t,
               description: d,
               icon: <span className="text-[13px] font-bold">{n}</span>,
-              visual: <StepVisual n={n} line={line} />,
+              visual,
             }))}
           />
         </div>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import { Gauge, MapPin, MessageSquareText, Search, ShieldCheck, Sparkles } from "lucide-react";
+import { Gauge, MapPin, MessageSquareText, Search, ShieldCheck, PencilRuler } from "lucide-react";
 import PageHeader, { SectionHeading } from "@/components/page-header";
 import PageCta from "@/components/page-cta";
 import { PricingToggle } from "@/components/ui/pricing-toggle";
@@ -17,7 +17,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const INCLUDED = [
-  { icon: Sparkles, title: "Custom design", text: "Designed for your business from scratch. No templates, no page builders.", shot: { slug: "earthborne", name: "Earthborne By Design" } },
+  { icon: PencilRuler, title: "Custom design", text: "Designed for your business from scratch. No templates, no page builders.", shot: { slug: "earthborne", name: "Earthborne By Design" } },
   { icon: Gauge, title: "Fast on every phone", text: "Built on modern code and hosting, so pages load in a blink.", shot: { slug: "logiplan", name: "LogiPlan", phone: true } },
   { icon: Search, title: "Built for Google", text: "Clean structure, page titles and descriptions, and a quarterly SEO audit.", shot: { slug: "eay", name: "EAY Electrical" } },
   { icon: MessageSquareText, title: "Enquiries that reach you", text: "Quote and contact forms that land straight in your inbox.", shot: { slug: "logiplan", name: "LogiPlan" } },
