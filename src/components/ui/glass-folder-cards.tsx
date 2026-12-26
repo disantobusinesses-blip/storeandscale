@@ -925,7 +925,8 @@ const GF_CSS = `
 }
 .gf-root[data-tone="dark"] { --gf-ink: #f5f5f7; --gf-ink-soft: rgba(245, 245, 247, .58); }
 .gf-root:hover, .gf-root:focus-within { --gf-hinge: -11deg; --gf-lift: -34px; --gf-spread: 8px; --gf-fan: 1.4deg; --gf-stack: 10px; }
-.gf-root[data-open] { --gf-hinge: -24deg; --gf-lift: -96px; --gf-spread: 40px; --gf-fan: 5deg; --gf-stack: 30px; }
+/* Store & Scale: open rises further so more of each site shows. */
+.gf-root[data-open] { --gf-hinge: -28deg; --gf-lift: -150px; --gf-spread: 30px; --gf-fan: 3.5deg; --gf-stack: 58px; }
 
 .gf-stage {
   position: absolute;

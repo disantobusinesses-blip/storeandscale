@@ -5,12 +5,13 @@ import PillMorphTabs from "@/components/ui/pill-morph-tabs";
 type Project = { slug: string; name: string; type: "Shopify store" | "Custom website"; line: string; url: string };
 
 // Tabs group by who the site is for, so no tab is left holding a single site.
-const SERVICE = new Set(["logiplan", "eay", "earthborne", "estetica", "reborn", "azzura", "tamar", "jpp"]);
+const SERVICE = new Set(["senator", "logiplan", "eay", "earthborne", "estetica", "reborn", "azzura", "tamar", "jpp"]);
 
 const PROJECTS: Project[] = [
   { slug: "halo", name: "HALO", type: "Shopify store", line: "Electric ride-on carry-on luggage", url: "https://haloluggage.com" },
   { slug: "bynd", name: "BYND MOTION", type: "Custom website", line: "CGI and content studio", url: "https://byndmotion.com" },
   { slug: "globalconnect", name: "The Global Connect", type: "Custom website", line: "China sourcing for Australian businesses", url: "https://theglobalconnect.com.au" },
+  { slug: "senator", name: "Senator Developments", type: "Custom website", line: "Luxury home renovations and commercial fitouts, Melbourne", url: "https://senatordevelopments.com.au" },
   { slug: "logiplan", name: "LogiPlan", type: "Custom website", line: "Commercial cleaning and facilities management, Melbourne", url: "https://www.logiplan.com.au" },
   { slug: "eay", name: "EAY Electrical", type: "Custom website", line: "Licensed electricians, Melbourne", url: "https://eayelectrical.com.au" },
   { slug: "earthborne", name: "Earthborne By Design", type: "Custom website", line: "Interior design studio, Gold Coast", url: "https://www.earthbornebydesign.com.au" },

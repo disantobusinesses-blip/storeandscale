@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import GlassFolder, { type ArtRecipe } from "@/components/ui/glass-folder-cards";
 import type { FolderProject } from "@/lib/site-data";
 
@@ -16,9 +17,11 @@ export default function WorkFolder({ title, projects, art = "espresso", delay = 
     .slice(0, 4)
     .reverse()
     .map((p) => ({ name: p.title, meta: "Visit site", image: p.image, href: p.url }));
+  // Open, the sites rise well above the folder, so make room for them instead of covering the heading.
+  const [open, setOpen] = useState(false);
   return (
-    <div className="flex justify-center pt-14">
-      <GlassFolder label={title} meta="A few we look after" art={ART[art]} seed={art === "espresso" ? 7 : 4} files={files} action="none" width={320} appearDelay={delay} />
+    <div className={"flex justify-center transition-[padding] duration-700 ease-out motion-reduce:transition-none " + (open ? "pt-[230px]" : "pt-14")}>
+      <GlassFolder open={open} onOpenChange={setOpen} label={title} meta="A few we look after" art={ART[art]} seed={art === "espresso" ? 7 : 4} files={files} action="none" width={320} appearDelay={delay} />
     </div>
   );
 }

@@ -4,6 +4,7 @@ import type { PricingTier } from "@/components/ui/pricing-toggle";
 const HALO: FolderProject = { id: "halo", title: "HALO", url: "https://haloluggage.com", image: "/work/d-halo.webp", thumb: "/work/m-halo.webp" };
 
 export const SERVICE_WORK: FolderProject[] = [
+  { id: "senator", title: "Senator Developments", url: "https://senatordevelopments.com.au", image: "/work/d-senator.webp", thumb: "/work/m-senator.webp" },
   { id: "logiplan", title: "LogiPlan", url: "https://www.logiplan.com.au", image: "/work/d-logiplan.webp", thumb: "/work/m-logiplan.webp" },
   { id: "earthborne", title: "Earthborne By Design", url: "https://www.earthbornebydesign.com.au", image: "/work/d-earthborne.webp", thumb: "/work/m-earthborne.webp" },
   { id: "eay", title: "EAY Electrical", url: "https://eayelectrical.com.au", image: "/work/d-eay.webp", thumb: "/work/m-eay.webp" },
