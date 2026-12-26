@@ -60,6 +60,8 @@ export type FolderFile = {
   image?: string
   /** Rendered as a link when the folder is open. */
   href?: string
+  /** Replaces the link's default "opens in a new tab" label. */
+  ariaLabel?: string
 }
 
 export type FolderMenuItem = {
@@ -96,7 +98,8 @@ export type GlassFolderProps = {
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
   /** Called when a file is chosen while the folder is open. */
-  onFileSelect?: (file: FolderFile, index: number) => void
+  /** Given the click event too, so a caller can preventDefault and open its own view of a linked file. */
+  onFileSelect?: (file: FolderFile, index: number, event: React.MouseEvent<HTMLElement>) => void
   /** Width in px. Everything else scales with it; the height is 0.96 × width. */
   width?: number
   /** Assemble itself the first time it scrolls into view. */
@@ -828,11 +831,11 @@ export default function GlassFolder({
               return (
                 <div key={id} role="listitem" className="gf-sheet-slot">
                   {file.href ? (
-                    <a {...common} href={file.href} target="_blank" rel="noopener noreferrer" aria-label={file.name + " (opens in a new tab)"} onClick={() => onFileSelect?.(file, start + v)}>
+                    <a {...common} href={file.href} target="_blank" rel="noopener noreferrer" aria-label={file.ariaLabel ?? file.name + " (opens in a new tab)"} onClick={(e) => onFileSelect?.(file, start + v, e)}>
                       {inner}
                     </a>
                   ) : (
-                    <button {...common} type="button" onClick={() => onFileSelect?.(file, start + v)}>
+                    <button {...common} type="button" onClick={(e) => onFileSelect?.(file, start + v, e)}>
                       {inner}
                     </button>
                   )}

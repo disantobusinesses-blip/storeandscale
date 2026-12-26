@@ -1,65 +1,66 @@
+"use client";
+
+import * as React from "react";
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { Maximize2 } from "lucide-react";
 import PillMorphTabs from "@/components/ui/pill-morph-tabs";
-
-type Project = { slug: string; name: string; type: "Shopify store" | "Custom website"; line: string; url: string };
-
-// Tabs group by who the site is for, so no tab is left holding a single site.
-const SERVICE = new Set(["logiplan", "eay", "earthborne", "estetica", "reborn", "azzura", "tamar", "jpp"]);
-
-const PROJECTS: Project[] = [
-  { slug: "halo", name: "HALO", type: "Shopify store", line: "Electric ride-on carry-on luggage", url: "https://haloluggage.com" },
-  { slug: "bynd", name: "BYND MOTION", type: "Custom website", line: "CGI and content studio", url: "https://byndmotion.com" },
-  { slug: "globalconnect", name: "The Global Connect", type: "Custom website", line: "China sourcing for Australian businesses", url: "https://theglobalconnect.com.au" },
-  { slug: "logiplan", name: "LogiPlan", type: "Custom website", line: "Commercial cleaning and facilities management, Melbourne", url: "https://www.logiplan.com.au" },
-  { slug: "eay", name: "EAY Electrical", type: "Custom website", line: "Licensed electricians, Melbourne", url: "https://eayelectrical.com.au" },
-  { slug: "earthborne", name: "Earthborne By Design", type: "Custom website", line: "Interior design studio, Gold Coast", url: "https://www.earthbornebydesign.com.au" },
-  { slug: "estetica", name: "Estética Socials", type: "Custom website", line: "Social media studio, Sydney", url: "https://esteticasydney.com" },
-  { slug: "reborn", name: "Reborn Physiques", type: "Custom website", line: "Online bodybuilding and lifestyle coaching", url: "https://rebornphysiques.com" },
-  { slug: "azzura", name: "Azzura Consulting", type: "Custom website", line: "Business strategy consulting", url: "https://www.azzuraconsulting.com.au" },
-  { slug: "tamar", name: "Tamar Cabinets", type: "Custom website", line: "Bespoke cabinetry and joinery, Melbourne", url: "https://www.tamarcabinets.com.au" },
-  { slug: "jpp", name: "Just Pro Plumbing", type: "Custom website", line: "Licensed plumbers, Sydney", url: "https://www.justproplumbing.com.au" },
-  { slug: "onyx", name: "Onyx Global", type: "Custom website", line: "Travel card and digital wallet", url: "https://onyxglobal.com.au" },
-];
+import ProjectViewer, { isPlainClick, preloadProject, type ViewerState } from "@/components/project-viewer";
+import { PROJECTS, type Project } from "@/lib/work";
 
 function Grid({ items }: { items: Project[] }) {
+  const [viewer, setViewer] = React.useState<ViewerState>(null);
   return (
-    <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" role="list">
-      {items.map((p) => (
-        <li key={p.slug}>
-          <a
-            href={p.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group block overflow-hidden rounded-[24px] border border-[#e2d9cc] bg-white"
-          >
-            <div className="relative aspect-[16/10] overflow-hidden bg-sand">
-              <Image
-                src={`/work/d-${p.slug}.webp`}
-                alt={`${p.name} website homepage`}
-                width={1200}
-                height={750}
-                sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
-                className="absolute inset-0 h-full w-full object-cover object-top"
-              />
-            </div>
-            <div className="flex items-start justify-between gap-4 p-5">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-clay">{p.type}</p>
-                <h3 className="mt-1.5 text-lg font-bold text-ink">{p.name}</h3>
-                <p className="mt-0.5 text-[15px] text-[#5c5249]">{p.line}</p>
+    <>
+      <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" role="list">
+        {items.map((p) => (
+          <li key={p.slug}>
+            {/* Still a real link to the client's site, so it works without JavaScript and in a new tab. */}
+            <a
+              href={p.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-haspopup="dialog"
+              onPointerEnter={() => preloadProject(p.slug)}
+              onFocus={() => preloadProject(p.slug)}
+              onClick={(e) => {
+                if (!isPlainClick(e)) return;
+                e.preventDefault();
+                setViewer({ slug: p.slug, from: e.currentTarget.getBoundingClientRect() });
+              }}
+              className="group block h-full overflow-hidden rounded-[24px] border border-[#e2d9cc] bg-white"
+            >
+              <div className="relative aspect-[16/10] overflow-hidden bg-sand">
+                <Image
+                  src={`/work/d-${p.slug}.webp`}
+                  alt={`${p.name} website homepage`}
+                  width={1200}
+                  height={750}
+                  sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
+                  className="absolute inset-0 h-full w-full object-cover object-top"
+                />
               </div>
-              <span className="mt-1 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-bone text-espresso group-hover:bg-espresso group-hover:text-bone" aria-hidden="true">
-                <ArrowUpRight className="h-5 w-5" />
-              </span>
-              <span className="sr-only">Visit {p.name} (opens in a new tab)</span>
-            </div>
-          </a>
-        </li>
-      ))}
-    </ul>
+              <div className="flex items-start justify-between gap-4 p-5">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-clay">{p.type}</p>
+                  <h3 className="mt-1.5 text-lg font-bold text-ink">{p.name}</h3>
+                  <p className="mt-0.5 text-[15px] text-[#5c5249]">{p.line}</p>
+                </div>
+                <span className="mt-1 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-bone text-espresso transition-colors group-hover:bg-espresso group-hover:text-bone" aria-hidden="true">
+                  <Maximize2 className="h-[18px] w-[18px]" />
+                </span>
+                <span className="sr-only">Preview the {p.name} website</span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <ProjectViewer projects={items} state={viewer} onChange={setViewer} />
+    </>
   );
 }
+
+const SERVICE = PROJECTS.filter((p) => p.group === "service");
+const BRANDS = PROJECTS.filter((p) => p.group === "brand");
 
 export default function WorkGrid() {
   return (
@@ -67,8 +68,8 @@ export default function WorkGrid() {
       ariaLabel="Filter our work"
       items={[
         { value: "all", label: "All", panel: <Grid items={PROJECTS} /> },
-        { value: "service", label: "Service businesses", panel: <Grid items={PROJECTS.filter((p) => SERVICE.has(p.slug))} /> },
-        { value: "brands", label: "Stores and brands", panel: <Grid items={PROJECTS.filter((p) => !SERVICE.has(p.slug))} /> },
+        { value: "service", label: "Service businesses", panel: <Grid items={SERVICE} /> },
+        { value: "brands", label: "Stores and brands", panel: <Grid items={BRANDS} /> },
       ]}
     />
   );

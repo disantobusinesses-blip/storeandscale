@@ -6,7 +6,7 @@ import PageCta from "@/components/page-cta";
 import ReviewsSection from "@/components/reviews/reviews-section";
 import WorkGrid from "@/components/work-grid";
 import WorkFolder from "@/components/work-folder";
-import { SERVICE_WORK, STORE_BRAND_WORK } from "@/lib/site-data";
+import { SERVICE_WORK, STORE_BRAND_WORK } from "@/lib/work";
 
 export const metadata: Metadata = pageMetadata({
   title: "Our Work: Shopify Stores and Custom Websites",
@@ -20,7 +20,7 @@ export default function WorkPage() {
       <PageHeader
         eyebrow="Our work"
         title="Real brands. Live sites."
-        intro="A few of the brands we build for and look after. Open a folder to fan out the sites, then tap one to visit it."
+        intro="A few of the brands we build for and look after. Tap any site to open it up and scroll through the design."
         cta={false}
       />
       <section aria-labelledby="work-by-type" className="bg-bone px-5 pb-24">

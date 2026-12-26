@@ -8,7 +8,8 @@ import { Accordion } from "@/components/ui/accordion";
 import WorkFolder from "@/components/work-folder";
 import FeatureSection from "@/components/ui/feature-section";
 import { SiteShot } from "@/components/feature-visuals";
-import { BRAND_WORK, FAQ_WEBSITES, SERVICE_WORK, WEBSITE_TIERS } from "@/lib/site-data";
+import { FAQ_WEBSITES, WEBSITE_TIERS } from "@/lib/site-data";
+import { BRAND_WORK, SERVICE_WORK } from "@/lib/work";
 
 export const metadata: Metadata = pageMetadata({
   title: "Custom Websites for Trades and Services",
