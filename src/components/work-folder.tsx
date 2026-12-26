@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import type React from "react";
 import GlassFolder, { type ArtRecipe } from "@/components/ui/glass-folder-cards";
 import type { FolderProject } from "@/lib/site-data";
 
@@ -10,18 +11,35 @@ const ART: Record<"espresso" | "clay", ArtRecipe> = {
   clay: { style: "streak", colors: ["#f8f7f4", "#e8dccb", "#9e684c", "#473126", "#c9a48c", "#f8f7f4"], scale: 0.7, warp: 1.5, angle: -0.6, gloss: 0.2, veins: 0 },
 };
 
-/** A glass folder holding up to four live sites. Open it, then tap a site to visit it. */
+/** A glass folder holding live sites. Open it, then tap a site to visit it. */
 export default function WorkFolder({ title, projects, art = "espresso", delay = 0 }: { title: string; projects: FolderProject[]; art?: "espresso" | "clay"; delay?: number }) {
-  // The folder shows its last four files with the last one in front, so reverse to lead with the first project.
+  // The folder puts its last file in front, so reverse to lead with the first project.
   const files = projects
-    .slice(0, 4)
+    .slice()
     .reverse()
     .map((p) => ({ name: p.title, meta: "Visit site", image: p.image, href: p.url }));
+  // More sites means a tighter stack, so a full folder does not run off the top of the screen.
+  const many = files.length > 4;
+  const stack = many ? 44 : 58;
   // Open, the sites rise well above the folder, so make room for them instead of covering the heading.
+  const openPad = Math.round((files.length - 1) * stack * (320 / 340)) + 62;
   const [open, setOpen] = useState(false);
   return (
-    <div className={"flex justify-center transition-[padding] duration-700 ease-out motion-reduce:transition-none " + (open ? "pt-[230px]" : "pt-14")}>
-      <GlassFolder open={open} onOpenChange={setOpen} label={title} meta="A few we look after" art={ART[art]} seed={art === "espresso" ? 7 : 4} files={files} action="none" width={320} appearDelay={delay} />
+    <div className="flex justify-center transition-[padding] duration-700 ease-out motion-reduce:transition-none" style={{ paddingTop: open ? openPad : 56 }}>
+      <GlassFolder
+        open={open}
+        onOpenChange={setOpen}
+        label={title}
+        meta="A few we look after"
+        art={ART[art]}
+        seed={art === "espresso" ? 7 : 4}
+        files={files}
+        maxVisible={files.length}
+        action="none"
+        width={320}
+        appearDelay={delay}
+        style={{ "--gf-open-stack": stack + "px", "--gf-rest-stack": many ? "6px" : "15px" } as React.CSSProperties}
+      />
     </div>
   );
 }

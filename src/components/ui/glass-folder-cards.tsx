@@ -103,6 +103,8 @@ export type GlassFolderProps = {
   appear?: boolean
   /** Delay before that entrance, in ms — for staggering a row of folders. */
   appearDelay?: number
+  /** Store & Scale: how many files the open folder shows. Default 4. */
+  maxVisible?: number
   className?: string
   style?: React.CSSProperties
 }
@@ -549,6 +551,7 @@ export default function GlassFolder({
   width = 340,
   appear = true,
   appearDelay = 0,
+  maxVisible = MAX_VISIBLE,
   className,
   style,
 }: GlassFolderProps) {
@@ -706,7 +709,7 @@ export default function GlassFolder({
   }
 
   // the newest files sit at the front of the stack, nearest the glass
-  const start = Math.max(0, files.length - MAX_VISIBLE)
+  const start = Math.max(0, files.length - maxVisible)
   const visible = files.slice(start)
   const count = files.length
   const metaLine = meta ?? count + (count === 1 ? " item" : " items")
@@ -911,7 +914,7 @@ const GF_CSS = `
   --gf-lift: 42px;
   --gf-spread: 0px;
   --gf-fan: 0deg;
-  --gf-stack: 15px;
+  --gf-stack: var(--gf-rest-stack, 15px);
   --gf-ink: #141416;
   --gf-ink-soft: rgba(20, 20, 22, .55);
   position: relative;
@@ -926,7 +929,7 @@ const GF_CSS = `
 .gf-root[data-tone="dark"] { --gf-ink: #f5f5f7; --gf-ink-soft: rgba(245, 245, 247, .58); }
 .gf-root:hover, .gf-root:focus-within { --gf-hinge: -11deg; --gf-lift: -34px; --gf-spread: 8px; --gf-fan: 1.4deg; --gf-stack: 10px; }
 /* Store & Scale: open rises further so more of each site shows. */
-.gf-root[data-open] { --gf-hinge: -28deg; --gf-lift: -150px; --gf-spread: 30px; --gf-fan: 3.5deg; --gf-stack: 58px; }
+.gf-root[data-open] { --gf-hinge: -28deg; --gf-lift: -150px; --gf-spread: 30px; --gf-fan: 3.5deg; --gf-stack: var(--gf-open-stack, 58px); }
 
 .gf-stage {
   position: absolute;
