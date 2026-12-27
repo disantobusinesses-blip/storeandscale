@@ -86,7 +86,7 @@ export function PricingToggle({
                   </div>
                   <div className="flex flex-col gap-1">
                     <div className="flex items-baseline gap-2">
-                      <span className="text-sm font-semibold uppercase tracking-[0.12em] text-[#5c5249]">From</span>
+                      <span className="text-sm font-semibold uppercase tracking-[0.12em] text-[#5c5249]">From AUD</span>
                       <span className="font-display text-6xl text-ink tabular-nums">{current.price}</span>
                     </div>
                     <p className="text-sm text-[#5c5249]">{current.note}</p>

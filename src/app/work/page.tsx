@@ -28,8 +28,8 @@ export default function WorkPage() {
           Work by type
         </h2>
         <div className="mx-auto grid max-w-4xl gap-x-6 gap-y-4 md:grid-cols-2">
-          <WorkFolder title="Stores and brands" projects={STORE_BRAND_WORK} />
-          <WorkFolder title="Service businesses" projects={SERVICE_WORK} art="clay" delay={140} />
+          <WorkFolder title="Stores and brands" projects={STORE_BRAND_WORK} firstView mainImage />
+          <WorkFolder title="Service businesses" projects={SERVICE_WORK} art="clay" delay={140} firstView />
         </div>
       </section>
       <section aria-labelledby="all-work" className="bg-white px-5 py-24 sm:py-32">
@@ -48,7 +48,11 @@ export default function WorkPage() {
               This page is a selection, not the full list. We have launched 20+ brands, and these are some of the stores and websites we built
               and still look after. Each one is live today. The Shopify stores run on Shopify&apos;s own
               theme system, so each owner manages products, prices and discounts in their own admin. The custom websites are built for
-              speed, and the trade and service sites are laid out to turn visitors into enquiries.
+              speed, and the trade and service sites are laid out to turn visitors into enquiries. For a closer look at one of them, read the{" "}
+              <Link href="/blog/electrician-website-design-melbourne-eay-electrical-case-study" className="font-semibold text-espresso underline decoration-clay underline-offset-4">
+                EAY Electrical case study
+              </Link>
+              .
             </p>
             <p>
               The mix covers product brands selling online and trade and service businesses winning work from Google. If you are weighing

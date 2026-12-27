@@ -73,7 +73,7 @@ export default function AboutPage() {
                 matters: a store only earns its keep once the right people see it, so we build with the marketing in mind from day one.
               </p>
               <p>
-                Starting prices are shown before you enquire, and builds start from AUD $859 + GST. Answer a few quick questions and
+                Starting prices are shown before you enquire, and builds start from AUD $859 plus GST. Answer a few quick questions and
                 we reply by email with a fixed price for your project. Every way to reach us is on the{" "}
                 <Link href="/contact" className="font-semibold text-espresso underline decoration-clay underline-offset-4">contact page</Link>.
               </p>
@@ -85,6 +85,8 @@ export default function AboutPage() {
               alt="Stefano, founder of Store & Scale, in a white photo studio behind a camera on a tripod"
               width={1200}
               height={1500}
+              loading="eager"
+              fetchPriority="high"
               sizes="(min-width: 1024px) 480px, 100vw"
               className="h-auto w-full rounded-[28px]"
             />

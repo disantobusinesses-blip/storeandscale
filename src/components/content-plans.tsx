@@ -27,7 +27,7 @@ export function ContentPlanCards({ cta = false }: { cta?: boolean }) {
               <li>{p.carousels} carousels a month</li>
               {p.reels > 0 && <li>{p.reels} animated reels a month</li>}
               <li className="text-[#5c5249]">
-                {p.posts} posts{p.posts === 30 ? ", one for every day" : ""}. ${p.perPost} per post
+                {p.posts} posts{p.posts === 30 ? ", one for every day" : ""}. AUD ${p.perPost} per post plus GST
               </li>
             </ul>
             <p className="mt-4 rounded-[16px] bg-bone px-4 py-3 text-sm leading-snug text-[#3d342e] lg:mt-auto">
@@ -36,7 +36,7 @@ export function ContentPlanCards({ cta = false }: { cta?: boolean }) {
             </p>
             {cta && (
               <MagneticButton asChild variant="espresso" className="mt-4 w-full justify-center">
-                <Link href="/quote" aria-label={`Get a quote for the ${p.label} content plan`}>
+                <Link href="/quote" aria-label={`Get ${p.label}, request a quote for this content plan`}>
                   Get {p.label}
                 </Link>
               </MagneticButton>

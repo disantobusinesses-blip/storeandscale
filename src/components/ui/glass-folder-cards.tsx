@@ -103,6 +103,10 @@ export type GlassFolderProps = {
   appear?: boolean
   /** Delay before that entrance, in ms — for staggering a row of folders. */
   appearDelay?: number
+  /** Store & Scale: the folder is on screen at first view, so load its pictures straight away. */
+  eagerImages?: boolean
+  /** Store & Scale: the front picture is the main image of the page. Use on one folder at most. */
+  mainImage?: boolean
   /** Store & Scale: how many files the open folder shows. Default 4. */
   maxVisible?: number
   className?: string
@@ -552,6 +556,8 @@ export default function GlassFolder({
   appear = true,
   appearDelay = 0,
   maxVisible = MAX_VISIBLE,
+  eagerImages = false,
+  mainImage = false,
   className,
   style,
 }: GlassFolderProps) {
@@ -765,7 +771,7 @@ export default function GlassFolder({
               type="button"
               className="gf-hit"
               aria-expanded={open}
-              aria-label={(open ? "Close " : "Open ") + label + ", " + count + (count === 1 ? " item" : " items")}
+              aria-label={label + " " + metaLine + ", " + (open ? "close" : "open") + " folder"}
               onClick={() => {
                 setMenuOpen(false)
                 setOpen(!open)
@@ -790,7 +796,7 @@ export default function GlassFolder({
                 <>
                   {picture ? (
                     file.image ? (
-                      <img className="gf-sheet-art" src={file.image} alt="" width={SHEET_W} height={SHEET_H} loading="lazy" decoding="async" draggable={false} />
+                      <img className="gf-sheet-art" loading={eagerImages ? "eager" : "lazy"} fetchPriority={mainImage && v === visible.length - 1 ? "high" : undefined} src={file.image} alt="" width={SHEET_W} height={SHEET_H} decoding="async" draggable={false} />
                     ) : (
                       <ArtCanvas
                         className="gf-sheet-art"
@@ -831,7 +837,7 @@ export default function GlassFolder({
               return (
                 <div key={id} role="listitem" className="gf-sheet-slot">
                   {file.href ? (
-                    <a {...common} href={file.href} target="_blank" rel="noopener noreferrer" aria-label={file.name + " (opens in a new tab)"} onClick={() => onFileSelect?.(file, start + v)}>
+                    <a {...common} href={file.href} target="_blank" rel="noopener noreferrer" aria-label={(file.meta ? file.name + " " + file.meta : file.name) + " (opens in a new tab)"} onClick={() => onFileSelect?.(file, start + v)}>
                       {inner}
                     </a>
                   ) : (

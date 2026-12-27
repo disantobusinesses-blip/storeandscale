@@ -12,7 +12,7 @@ import { FAQ_SHOPIFY, SHOPIFY_TIERS } from "@/lib/site-data";
 
 export const metadata: Metadata = pageMetadata({
   title: "Shopify Store Design and Setup",
-  description: "Custom Shopify store design and setup for Australian brands, with products loaded and apps set up. Packages from AUD $859 + GST. No monthly plan, updates by the hour.",
+  description: "Custom Shopify store design and setup for Australian brands, with products loaded and apps set up. Packages from AUD $859 plus GST. No monthly plan.",
   path: "/shopify-stores",
 });
 
@@ -40,12 +40,12 @@ export default function ShopifyPage() {
           <FeatureSection
             className="mt-10"
             label="What you get with a Shopify store"
-            features={INCLUDED.map(({ icon: Icon, title, text, shot }) => ({
+            features={INCLUDED.map(({ icon: Icon, title, text, shot }, i) => ({
               id: title,
               title,
               description: text,
               icon: <Icon aria-hidden="true" />,
-              visual: <SiteShot {...shot} />,
+              visual: <SiteShot {...shot} main={i === 0} />,
             }))}
           />
         </div>
@@ -59,7 +59,7 @@ export default function ShopifyPage() {
             rel="noopener noreferrer"
             className="relative block aspect-[16/10] overflow-hidden rounded-[24px]"
           >
-            <Image src="/work/d-halo.webp" alt="HALO Shopify store homepage" width={1200} height={750} priority sizes="(min-width: 1024px) 640px, 100vw" className="absolute inset-0 h-full w-full object-cover object-top" />
+            <Image src="/work/d-halo.webp" alt="HALO Shopify store homepage" width={1200} height={750} sizes="(min-width: 1024px) 640px, 100vw" className="absolute inset-0 h-full w-full object-cover object-top" />
           </a>
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.18em] text-clay">Featured store</p>

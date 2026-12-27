@@ -3,8 +3,10 @@ import type { ReactNode } from "react";
 
 // Visuals for the FeatureSection panel. Only shown at wide sizes.
 
-/** A real site we built, as a desktop or phone capture from /public/work. `src` and `caption` swap in another capture. */
-export function SiteShot({ slug, name, phone, src, caption }: { slug?: string; name: string; phone?: boolean; src?: string; caption?: string }) {
+/** A real site we built, as a desktop or phone capture from /public/work. `src` and `caption` swap in another capture.
+ * `main` is for the first shot on a page where the panel shows at first view: it loads straight away. The panel is
+ * hidden on phones, so there the browser is told it needs 1px and fetches the smallest file. */
+export function SiteShot({ slug, name, phone, src, caption, main }: { slug?: string; name: string; phone?: boolean; src?: string; caption?: string; main?: boolean }) {
   return (
     <div className="flex size-full flex-col items-center justify-center gap-4 p-8">
       {phone ? (
@@ -13,7 +15,7 @@ export function SiteShot({ slug, name, phone, src, caption }: { slug?: string; n
         </div>
       ) : (
         <div className="w-full overflow-hidden rounded-2xl border border-[#d9cdbb] bg-white shadow-[0_30px_60px_-30px_rgba(71,49,38,0.6)]">
-          <Image src={src ?? `/work/d-${slug}.webp`} alt={src ? name : `${name} website homepage`} width={1200} height={750} sizes="520px" className="h-auto w-full" />
+          <Image src={src ?? `/work/d-${slug}.webp`} alt={src ? name : `${name} website homepage`} width={1200} height={750} loading={main ? "eager" : "lazy"} fetchPriority={main ? "high" : undefined} sizes={main ? "(min-width: 808px) 520px, 1px" : "520px"} className="h-auto w-full" />
         </div>
       )}
       <p className="text-xs font-semibold uppercase tracking-[0.14em] text-espresso/70">{caption ?? `${name}, built by Store & Scale`}</p>

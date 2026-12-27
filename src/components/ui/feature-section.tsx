@@ -154,7 +154,7 @@ export function FeatureSection({
                   }}
                   type="button"
                   role="tab"
-                  id={`${baseId}-tab-${feature.id}`}
+                  id={`${baseId}-tab-${i}`}
                   aria-selected={isActive}
                   aria-controls={panelId}
                   tabIndex={isActive ? 0 : -1}
@@ -226,7 +226,7 @@ export function FeatureSection({
         <div
           id={panelId}
           role="tabpanel"
-          aria-labelledby={current ? `${baseId}-tab-${current.id}` : undefined}
+          aria-labelledby={current ? `${baseId}-tab-${activeIndex}` : undefined}
           className={cn(
             "relative hidden overflow-hidden rounded-[28px] border border-[#e2d9cc] bg-sand @3xl:block",
             visualClassName ?? "h-[26rem]",

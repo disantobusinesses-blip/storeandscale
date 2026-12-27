@@ -12,7 +12,7 @@ const ART: Record<"espresso" | "clay", ArtRecipe> = {
 };
 
 /** A glass folder holding live sites. Open it, then tap a site to visit it. */
-export default function WorkFolder({ title, projects, art = "espresso", delay = 0 }: { title: string; projects: FolderProject[]; art?: "espresso" | "clay"; delay?: number }) {
+export default function WorkFolder({ title, projects, art = "espresso", delay = 0, firstView = false, mainImage = false }: { title: string; projects: FolderProject[]; art?: "espresso" | "clay"; delay?: number; firstView?: boolean; mainImage?: boolean }) {
   // The folder puts its last file in front, so reverse to lead with the first project.
   const files = projects
     .slice()
@@ -35,6 +35,8 @@ export default function WorkFolder({ title, projects, art = "espresso", delay = 
         seed={art === "espresso" ? 7 : 4}
         files={files}
         maxVisible={files.length}
+        eagerImages={firstView}
+        mainImage={mainImage}
         action="none"
         width={320}
         appearDelay={delay}

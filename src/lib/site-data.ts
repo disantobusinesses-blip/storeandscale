@@ -33,16 +33,16 @@ export const FAQ_GENERAL: FaqItem[] = [
 ];
 
 export const FAQ_SHOPIFY: FaqItem[] = [
-  { id: "shopify-fee", title: "Do I pay Shopify as well?", content: "Yes. Shopify charges its own monthly plan directly to you. There is no monthly plan with us for stores. If you want us to update your store after launch, it is billed at $99 an hour plus GST, with a one hour minimum." },
+  { id: "shopify-fee", title: "Do I pay Shopify as well?", content: "Yes. Shopify charges its own monthly plan directly to you. There is no monthly plan with us for stores. If you want us to update your store after launch, it is billed at AUD $99 an hour plus GST, with a one hour minimum." },
   { id: "edit", title: "Can I edit my store myself?", content: "Yes. Shopify stores are managed in your own Shopify admin, so you can add products and change prices any time." },
   { id: "products", title: "What if I have more products than my package?", content: "Tell us in your quote request and we will price the extra products in, or you can add them yourself in Shopify once the store is live." },
-  { id: "store-updates", title: "What do store updates cost after launch?", content: "You can edit your store yourself at no cost. If you want us to do it, updates are billed at $99 an hour plus GST depending on the work, with a one hour minimum. We tell you the time before we start." },
+  { id: "store-updates", title: "What do store updates cost after launch?", content: "You can edit your store yourself at no cost. If you want us to do it, updates are billed at AUD $99 an hour plus GST depending on the work, with a one hour minimum. We tell you the time before we start." },
 ];
 
 export const FAQ_WEBSITES: FaqItem[] = [
-  { id: "monthly", title: "Is there a monthly cost for websites?", content: "Yes. Every custom website needs a monthly hosting plan. Hosting is $59 a month plus GST and keeps your site online, secure and backed up, with no changes to the site included. Hosting + 1 change is $99 a month plus GST and includes one minor change each month." },
+  { id: "monthly", title: "Is there a monthly cost for websites?", content: "Yes. Every custom website needs a monthly hosting plan. Hosting is AUD $59 a month plus GST and keeps your site online, secure and backed up, with no changes to the site included. Hosting + 1 change is AUD $99 a month plus GST and includes one minor change each month." },
   { id: "own", title: "Do I own my website?", content: "Yes. Once your build is paid in full, the finished design and content are yours." },
-  { id: "changes", title: "Can I make changes after launch?", content: "Yes. The $99 Hosting + 1 change plan includes one minor change a month. On the $59 Hosting plan, changes are billed at $99 an hour plus GST with a one hour minimum, so the smallest change costs $99. Larger changes are billed by the hour." },
+  { id: "changes", title: "Can I make changes after launch?", content: "Yes. The Hosting + 1 change plan, AUD $99 a month plus GST, includes one minor change a month. On the Hosting plan, AUD $59 a month plus GST, changes are billed at AUD $99 an hour plus GST with a one hour minimum, so the smallest change costs AUD $99 plus GST. Larger changes are billed by the hour." },
 ];
 
 export const FAQ_SCALE: FaqItem[] = [
@@ -58,7 +58,7 @@ export const SHOPIFY_TIERS: PricingTier[] = [
     title: "Single product store",
     price: "$859",
     description: "A focused Shopify store for one hero product.",
-    note: "+ GST. No monthly plan. Store updates are $99 an hour, only when you need them.",
+    note: "plus GST. No monthly plan. Store updates are AUD $99 an hour plus GST, only when you need them.",
     features: ["1 product loaded with up to 4 images", "Premium theme styled to your brand", "Checkout and shipping set up", "Mobile-first layout"],
   },
   {
@@ -67,7 +67,7 @@ export const SHOPIFY_TIERS: PricingTier[] = [
     title: "Starter store",
     price: "$1,999",
     description: "A styled Shopify store, ready to sell.",
-    note: "+ GST. No monthly plan. Store updates are $99 an hour, only when you need them.",
+    note: "plus GST. No monthly plan. Store updates are AUD $99 an hour plus GST, only when you need them.",
     features: ["Up to 10 products, up to 4 images each", "Premium theme styled to your brand", "1 app set up (reviews)", "Checkout, shipping and payments set up"],
   },
   {
@@ -76,7 +76,7 @@ export const SHOPIFY_TIERS: PricingTier[] = [
     title: "Growth store",
     price: "$3,499",
     description: "Custom-designed sections and the tools that lift sales.",
-    note: "+ GST. No monthly plan. Store updates are $99 an hour, only when you need them.",
+    note: "plus GST. No monthly plan. Store updates are AUD $99 an hour plus GST, only when you need them.",
     features: [
       "Up to 20 products, up to 4 images each",
       "Custom-designed homepage and sections",
@@ -90,7 +90,7 @@ export const SHOPIFY_TIERS: PricingTier[] = [
     title: "Premium store",
     price: "$5,999",
     description: "A fully custom store for brands ready to scale.",
-    note: "+ GST. No monthly plan. Store updates are $99 an hour, only when you need them.",
+    note: "plus GST. No monthly plan. Store updates are AUD $99 an hour plus GST, only when you need them.",
     features: [
       "Up to 50 products, up to 6 images each",
       "Fully custom Shopify theme",
@@ -107,7 +107,7 @@ export const WEBSITE_TIERS: PricingTier[] = [
     title: "Single page site",
     price: "$859",
     description: "A one-page site for a trade or service business.",
-    note: "+ GST. Hosting plan from $59 a month.",
+    note: "plus GST. Hosting plan from AUD $59 a month plus GST.",
     features: ["One page, mobile-first", "Enquiry form with spam protection", "Google Analytics set up", "Built for speed"],
   },
   {
@@ -116,7 +116,7 @@ export const WEBSITE_TIERS: PricingTier[] = [
     title: "Starter website",
     price: "$1,999",
     description: "A fast, custom multi-page site.",
-    note: "+ GST. Hosting plan from $59 a month.",
+    note: "plus GST. Hosting plan from AUD $59 a month plus GST.",
     features: ["Custom design, no templates", "Enquiry forms with spam protection", "Google Analytics set up", "Quarterly SEO audit"],
   },
   {
@@ -125,8 +125,8 @@ export const WEBSITE_TIERS: PricingTier[] = [
     title: "Growth website",
     price: "$2,999",
     description: "Everything in Starter, plus the tools to get found on Google.",
-    note: "+ GST. Hosting plan from $59 a month.",
-    features: ["Everything in Starter", "Google Search Console set up", "Google Business Profile set up, with a guide to running it yourself (normally $199)", "Quarterly SEO audit"],
+    note: "plus GST. Hosting plan from AUD $59 a month plus GST.",
+    features: ["Everything in Starter", "Google Search Console set up", "Google Business Profile set up, with a guide to running it yourself (normally AUD $199 plus GST)", "Quarterly SEO audit"],
   },
   {
     value: "premium",
@@ -134,7 +134,7 @@ export const WEBSITE_TIERS: PricingTier[] = [
     title: "Premium website",
     price: "$6,999",
     description: "A bespoke site with cinematic scroll animation.",
-    note: "+ GST. Hosting plan from $59 a month.",
+    note: "plus GST. Hosting plan from AUD $59 a month plus GST.",
     features: ["Everything in Growth", "Bespoke design", "Cinematic scroll animations", "Priority build slot"],
   },
 ];
@@ -146,11 +146,11 @@ export const OVERVIEW_TIERS: PricingTier[] = [
     title: "Shopify stores",
     price: "$1,999",
     description: "From a styled theme with up to 10 products to a fully custom store with up to 50.",
-    note: "+ GST. No monthly plan. Store updates are $99 an hour, only when you need them.",
+    note: "plus GST. No monthly plan. Store updates are AUD $99 an hour plus GST, only when you need them.",
     features: [
-      "Starter: up to 10 products, from $1,999",
-      "Growth: up to 20 products, from $3,499",
-      "Premium: up to 50 products, from $5,999",
+      "Starter: up to 10 products, from AUD $1,999 plus GST",
+      "Growth: up to 20 products, from AUD $3,499 plus GST",
+      "Premium: up to 50 products, from AUD $5,999 plus GST",
       "Apps for reviews, upsells and more",
       "Welcome and abandoned cart emails on Growth and Premium",
     ],
@@ -161,8 +161,8 @@ export const OVERVIEW_TIERS: PricingTier[] = [
     title: "Custom websites",
     price: "$1,999",
     description: "Fast, custom-built sites for trades and service businesses.",
-    note: "+ GST. Hosting plan from $59 a month.",
-    features: ["Starter from $1,999", "Growth from $2,999", "Premium from $6,999", "Custom design, no templates", "Built for speed and Google", "Enquiry forms with spam protection"],
+    note: "plus GST. Hosting plan from AUD $59 a month plus GST.",
+    features: ["Starter from AUD $1,999 plus GST", "Growth from AUD $2,999 plus GST", "Premium from AUD $6,999 plus GST", "Custom design, no templates", "Built for speed and Google", "Enquiry forms with spam protection"],
   },
   {
     value: "single",
@@ -170,7 +170,7 @@ export const OVERVIEW_TIERS: PricingTier[] = [
     title: "Single page or single product",
     price: "$859",
     description: "A one-page site for a trade business, or a Shopify store for one product.",
-    note: "+ GST. Websites need hosting from $59 a month. Stores have no monthly plan.",
+    note: "plus GST. Websites need hosting from AUD $59 a month plus GST. Stores have no monthly plan.",
     features: ["One page or one product", "Mobile-first design", "Enquiry form or checkout set up", "Google Analytics set up"],
   },
 ];

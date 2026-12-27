@@ -118,10 +118,10 @@ export default function Endless({ images, children }: { images: string[]; childr
       <style>{css}</style>
       <div className="endless-scene" aria-hidden="true">
         <div className="endless-world" ref={worldRef}>
-          {images.map((url) => (
+          {images.map((url, i) => (
             <div className="endless-plane" key={url}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={url} alt="" {...workImageSize(url)} decoding="async" />
+              <img loading="eager" fetchPriority={i === 0 ? "high" : undefined} src={url} alt="" {...workImageSize(url)} decoding="async" />
             </div>
           ))}
         </div>

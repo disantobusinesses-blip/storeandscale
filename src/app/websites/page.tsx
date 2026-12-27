@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import { Gauge, MapPin, MessageSquareText, Search, ShieldCheck, PencilRuler } from "lucide-react";
 import PageHeader, { SectionHeading } from "@/components/page-header";
@@ -12,7 +13,7 @@ import { BRAND_WORK, FAQ_WEBSITES, SERVICE_WORK, WEBSITE_TIERS } from "@/lib/sit
 
 export const metadata: Metadata = pageMetadata({
   title: "Custom Websites for Trades and Services",
-  description: "Fast, custom-built websites for Australian trades and service businesses, designed to win enquiries and be found on Google. From AUD $859 + GST.",
+  description: "Fast, custom-built websites for Australian trades and service businesses, designed to win enquiries and be found on Google. From AUD $859 plus GST.",
   path: "/websites",
 });
 
@@ -40,12 +41,12 @@ export default function WebsitesPage() {
           <FeatureSection
             className="mt-10"
             label="What you get with a website"
-            features={INCLUDED.map(({ icon: Icon, title, text, shot }) => ({
+            features={INCLUDED.map(({ icon: Icon, title, text, shot }, i) => ({
               id: title,
               title,
               description: text,
               icon: <Icon aria-hidden="true" />,
-              visual: <SiteShot {...shot} />,
+              visual: <SiteShot {...shot} main={i === 0} />,
             }))}
           />
         </div>
@@ -58,6 +59,13 @@ export default function WebsitesPage() {
             <WorkFolder title="Service businesses" projects={SERVICE_WORK} />
             <WorkFolder title="Brands and platforms" projects={BRAND_WORK} art="clay" delay={140} />
           </div>
+          <p className="mx-auto mt-12 max-w-xl text-center text-[#5c5249]">
+            Want to see how one came together? Read the{" "}
+            <Link href="/blog/electrician-website-design-melbourne-eay-electrical-case-study" className="font-semibold text-espresso underline underline-offset-4">
+              EAY Electrical case study
+            </Link>
+            .
+          </p>
         </div>
       </section>
 
@@ -67,7 +75,7 @@ export default function WebsitesPage() {
           defaultValue="growth"
           eyebrow="Website packages"
           title="Pick your website."
-          description="Prices exclude GST. Every website needs a monthly hosting plan: $59 for hosting only, or $99 with one minor change a month."
+          description="Prices exclude GST. Every website needs a monthly hosting plan: AUD $59 a month plus GST for hosting only, or AUD $99 a month plus GST with one minor change a month."
         />
       </section>
 

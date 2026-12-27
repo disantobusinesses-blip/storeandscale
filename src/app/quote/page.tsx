@@ -52,14 +52,16 @@ export default function QuotePage() {
                   {Object.values(PACKAGES[need]).map((p) => (
                     <li key={p.label} className="flex justify-between gap-4">
                       <span>{p.label.replace(/ (Shopify store|website)$/, "")}</span>
-                      <span className="font-semibold text-ink">{aud(p.from)}</span>
+                      <span className="shrink-0 text-right font-semibold text-ink">
+                        {aud(p.from)} <span className="text-sm font-medium text-[#5c5249]">plus GST</span>
+                      </span>
                     </li>
                   ))}
                 </ul>
                 <p className="mt-3 text-sm text-[#5c5249]">
                   {need === "website"
-                    ? `${MONTHLY.website.label} from ${aud(MONTHLY.website.from)} a month.`
-                    : "No monthly plan. Updates are AUD $99 an hour, only when you need them."}
+                    ? `${MONTHLY.website.label} from ${aud(MONTHLY.website.from)} a month plus GST.`
+                    : "No monthly plan. Updates are AUD $99 an hour plus GST, only when you need them."}
                 </p>
               </div>
             ))}

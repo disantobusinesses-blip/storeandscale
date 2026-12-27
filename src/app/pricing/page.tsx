@@ -10,7 +10,7 @@ import { ContentPlanCards, ContentPlanExtras } from "@/components/content-plans"
 
 export const metadata: Metadata = pageMetadata({
   title: "Pricing: Shopify Stores and Websites",
-  description: "Starting prices in AUD for Shopify stores, custom websites and single page builds, from $859 + GST. Website hosting from $59 a month. Content plans from $429.",
+  description: "Shopify stores and websites from AUD $859 plus GST. Hosting from AUD $59 a month plus GST. Content plans from AUD $429 a month plus GST.",
   path: "/pricing",
 });
 
@@ -58,6 +58,7 @@ export default function PricingPage() {
               <li key={m.name} className="rounded-[24px] border border-[#e2d9cc] bg-bone p-7">
                 <h3 className="text-lg font-bold text-ink">{m.name}</h3>
                 <p className="mt-3">
+                  <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[#5c5249]">AUD </span>
                   <span className="font-display text-5xl text-ink">{m.price}</span>
                   <span className="ml-1 text-sm text-[#5c5249]">{m.unit}</span>
                 </p>
@@ -67,15 +68,15 @@ export default function PricingPage() {
           </ul>
           <ul className="mt-6 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#5c5249] marker:text-clay">
             <li>
-              On the $59 Hosting plan, any change you ask for is billed at $99 an hour plus GST with a one hour minimum, so the smallest change costs
-              $99.
+              On the Hosting plan, AUD $59 a month plus GST, any change you ask for is billed at AUD $99 an hour plus GST with a one hour minimum, so
+              the smallest change costs AUD $99 plus GST.
             </li>
             <li>
-              Shopify stores have no monthly plan with us. You pay Shopify for your Shopify plan directly, and store updates are billed at $99 an
+              Shopify stores have no monthly plan with us. You pay Shopify for your Shopify plan directly, and store updates are billed at AUD $99 an
               hour plus GST depending on the work.
             </li>
             <li>
-              Google Business Profile set up, with a guide to running it yourself, is a one-off $199 plus GST. It is included free on Growth and
+              Google Business Profile set up, with a guide to running it yourself, is a one-off AUD $199 plus GST. It is included free on Growth and
               Premium websites. We do not post to or manage Google Business Profiles.
             </li>
           </ul>
