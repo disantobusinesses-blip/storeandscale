@@ -40,7 +40,8 @@ function Grid({ items }: { items: Project[] }) {
                 alt={`${p.name} website homepage`}
                 width={1200}
                 height={750}
-                sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
+                // Phones reuse the file the folder above already fetched (640px or 828px wide).
+                sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 276px"
                 className="absolute inset-0 h-full w-full object-cover object-top"
               />
             </div>
@@ -48,7 +49,7 @@ function Grid({ items }: { items: Project[] }) {
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-clay">{p.type}</p>
                 <h3 className="mt-1.5 text-lg font-bold text-ink">{p.name}</h3>
-                <p className="mt-0.5 text-[15px] text-[#5c5249]">{p.line}</p>
+                <p className="mt-0.5 text-[15px] text-muted-foreground">{p.line}</p>
               </div>
               <span className="mt-1 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-bone text-espresso group-hover:bg-espresso group-hover:text-bone" aria-hidden="true">
                 <ArrowUpRight className="h-5 w-5" />

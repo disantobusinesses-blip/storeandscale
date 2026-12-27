@@ -49,14 +49,14 @@ export default async function BlogPage() {
           {posts.length > 0 ? (
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {posts.map((p, i) => (
-                <PostCard key={p.slug} post={p} headingLevel="h3" eager={i < 3} />
+                <PostCard key={p.slug} post={p} headingLevel="h3" eager={i < 3} main={i === 0} />
               ))}
             </div>
           ) : (
             <div className="rounded-[32px] border border-[#e2d9cc] bg-white p-10 text-center sm:p-14">
               <p className="text-sm font-semibold uppercase tracking-[0.14em] text-clay">Coming soon</p>
               <p className="font-display mt-4 text-4xl uppercase leading-none text-ink">First posts are on the way.</p>
-              <p className="mx-auto mt-5 max-w-md text-lg text-[#5c5249]">
+              <p className="mx-auto mt-5 max-w-md text-lg text-muted-foreground">
                 In the meantime, see what we have built or tell us what you need.
               </p>
               <div className="mt-8 flex flex-wrap justify-center gap-4 font-semibold">

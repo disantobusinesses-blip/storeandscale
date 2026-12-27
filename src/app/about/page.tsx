@@ -63,7 +63,7 @@ export default function AboutPage() {
         <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1.2fr_1fr]">
           <div>
             <SectionHeading id="who" eyebrow="Who runs it" title="One founder, start to finish." />
-            <div className="mt-8 space-y-5 text-lg leading-relaxed text-[#3d342e]">
+            <div className="mt-8 space-y-5 text-lg leading-relaxed text-body">
               <p>
                 Store &amp; Scale is run by its founder, {BUSINESS.founderFirst}. You deal with him directly, from your first quote through to
                 launch day and the months after.
@@ -121,7 +121,7 @@ export default function AboutPage() {
                 className="group rounded-[28px] border border-[#e2d9cc] bg-white p-7 transition-shadow hover:shadow-[0_30px_60px_-40px_rgba(71,49,38,0.55)]"
               >
                 <h3 className="font-display text-3xl uppercase leading-none text-ink">{b.title}</h3>
-                <p className="mt-4 text-[15px] leading-relaxed text-[#5c5249]">{b.body}</p>
+                <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">{b.body}</p>
                 <p className="mt-6 font-semibold text-espresso underline decoration-clay underline-offset-4 group-hover:text-clay">
                   See {b.title.toLowerCase()}
                 </p>

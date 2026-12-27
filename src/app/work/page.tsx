@@ -43,7 +43,7 @@ export default function WorkPage() {
       <section aria-labelledby="work-approach" className="bg-bone px-5 py-20 sm:py-24">
         <div className="mx-auto max-w-3xl">
           <h2 id="work-approach" className="font-display text-3xl uppercase leading-none text-ink sm:text-5xl">How these were built</h2>
-          <div className="mt-6 space-y-5 text-lg leading-relaxed text-[#3d342e]">
+          <div className="mt-6 space-y-5 text-lg leading-relaxed text-body">
             <p>
               This page is a selection, not the full list. We have launched 20+ brands, and these are some of the stores and websites we built
               and still look after. Each one is live today. The Shopify stores run on Shopify&apos;s own

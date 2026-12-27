@@ -61,7 +61,7 @@ export default function Home() {
         <p className="text-xs font-semibold uppercase tracking-[0.22em] text-clay sm:text-sm">Shopify stores. Custom websites. Growth.</p>
         <h1 className="sr-only">Build the store. Scale the brand.</h1>
         <HeroWordmark />
-        <p className="mt-6 max-w-xl text-base leading-relaxed text-[#5c5249] sm:text-lg">
+        <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
           We design and build Shopify stores and custom websites for Australian businesses, then create the content and ad creative that brings buyers back.
         </p>
         <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row">
@@ -81,7 +81,7 @@ export default function Home() {
         stats={[
           { value: "20+", label: "brands launched online" },
           { value: "5M+", label: "views on content we have created" },
-          { value: "$20.61", label: "per lead from our own Meta ads" },
+          { prefix: "AUD", value: "$20.61", label: "per lead from our own Meta ads" },
         ]}
         headline={
           <>
@@ -148,7 +148,7 @@ export default function Home() {
             <h2 id="work-heading" className="font-display mt-4 text-5xl uppercase leading-[0.92] text-ink sm:text-6xl lg:text-7xl">
               <TextReveal text="Real brands. Live sites." />
             </h2>
-            <p className="mx-auto mt-5 max-w-lg text-lg text-[#5c5249]">A few of the brands we build for and look after. Open a folder, then tap a site to visit it.</p>
+            <p className="mx-auto mt-5 max-w-lg text-lg text-muted-foreground">A few of the brands we build for and look after. Open a folder, then tap a site to visit it.</p>
           </div>
           <div className="mx-auto grid max-w-4xl gap-x-6 gap-y-4 md:grid-cols-2">
             <WorkFolder title="Stores and brands" projects={STORE_BRAND_WORK} />
@@ -203,7 +203,7 @@ export default function Home() {
             <h2 id="faq-heading" className="font-display mt-4 text-5xl uppercase leading-[0.92] text-ink sm:text-6xl">
               <TextReveal text="Good questions." />
             </h2>
-            <p className="mt-5 text-lg text-[#5c5249]">
+            <p className="mt-5 text-lg text-muted-foreground">
               Anything else? Email{" "}
               <a href="mailto:hello@storeandscale.com" className="font-semibold text-espresso underline underline-offset-4">
                 hello@storeandscale.com

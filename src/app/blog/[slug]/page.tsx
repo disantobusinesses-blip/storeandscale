@@ -100,7 +100,7 @@ export default async function BlogPostPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <article className="bg-bone px-5 pb-20 pt-32 sm:pt-40">
         <header className="mx-auto max-w-3xl">
-          <nav aria-label="Breadcrumb" className="text-sm font-medium text-[#5c5249]">
+          <nav aria-label="Breadcrumb" className="text-sm font-medium text-muted-foreground">
             <ol className="flex flex-wrap items-center gap-2">
               <li>
                 <Link href="/" className="hover:text-espresso">Home</Link>
@@ -113,7 +113,7 @@ export default async function BlogPostPage({ params }: Props) {
           </nav>
           {post.category && <p className="mt-8 text-sm font-semibold uppercase tracking-[0.18em] text-clay">{post.category}</p>}
           <h1 className="font-display mt-4 text-4xl uppercase leading-[0.92] text-ink sm:text-6xl">{post.title}</h1>
-          <p className="mt-6 flex flex-wrap gap-x-4 gap-y-1 text-[15px] text-[#5c5249]">
+          <p className="mt-6 flex flex-wrap gap-x-4 gap-y-1 text-[15px] text-muted-foreground">
             <span>
               By{" "}
               {post.author === BUSINESS.founder ? (
@@ -137,6 +137,7 @@ export default async function BlogPostPage({ params }: Props) {
               alt={post.featured_image_alt || post.title}
               width={1200}
               height={630}
+              loading="eager"
               fetchPriority="high"
               className="aspect-[1200/630] h-auto w-full object-cover"
             />

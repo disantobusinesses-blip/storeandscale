@@ -48,7 +48,7 @@ export default function ContactPage() {
               </div>
             ))}
           </dl>
-          <p className="mt-8 text-lg leading-relaxed text-[#5c5249]">
+          <p className="mt-8 text-lg leading-relaxed text-muted-foreground">
             We do not have a phone line or a booking link. Everything runs by email and video call, so you have every detail in
             writing. Want to know who you will be working with? Read <Link href="/about" className="font-semibold text-espresso underline decoration-clay underline-offset-4">about Store &amp; Scale</Link>.
           </p>

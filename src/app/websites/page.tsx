@@ -59,7 +59,7 @@ export default function WebsitesPage() {
             <WorkFolder title="Service businesses" projects={SERVICE_WORK} />
             <WorkFolder title="Brands and platforms" projects={BRAND_WORK} art="clay" delay={140} />
           </div>
-          <p className="mx-auto mt-12 max-w-xl text-center text-[#5c5249]">
+          <p className="mx-auto mt-12 max-w-xl text-center text-muted-foreground">
             Want to see how one came together? Read the{" "}
             <Link href="/blog/electrician-website-design-melbourne-eay-electrical-case-study" className="font-semibold text-espresso underline underline-offset-4">
               EAY Electrical case study

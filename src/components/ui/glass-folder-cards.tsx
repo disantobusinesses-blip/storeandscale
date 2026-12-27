@@ -58,6 +58,9 @@ export type FolderFile = {
   art?: ArtPreset | ArtRecipe
   /** …or an image of your own. Without either, the file is a sheet of paper. */
   image?: string
+  /** Store & Scale: smaller versions of `image`, so the browser fetches the size it shows. */
+  imageSrcSet?: string
+  imageSizes?: string
   /** Rendered as a link when the folder is open. */
   href?: string
 }
@@ -796,7 +799,7 @@ export default function GlassFolder({
                 <>
                   {picture ? (
                     file.image ? (
-                      <img className="gf-sheet-art" loading={eagerImages ? "eager" : "lazy"} fetchPriority={mainImage && v === visible.length - 1 ? "high" : undefined} src={file.image} alt="" width={SHEET_W} height={SHEET_H} decoding="async" draggable={false} />
+                      <img className="gf-sheet-art" loading={eagerImages ? "eager" : "lazy"} fetchPriority={mainImage && v === visible.length - 1 ? "high" : undefined} sizes={file.imageSizes} srcSet={file.imageSrcSet} src={file.image} alt="" width={SHEET_W} height={SHEET_H} decoding="async" draggable={false} />
                     ) : (
                       <ArtCanvas
                         className="gf-sheet-art"
@@ -921,7 +924,8 @@ const GF_CSS = `
   --gf-spread: 0px;
   --gf-fan: 0deg;
   --gf-stack: var(--gf-rest-stack, 15px);
-  --gf-ink: #141416;
+  --gf-ink: var(--ink);
+  --gf-coal: #18181b;
   --gf-ink-soft: rgba(20, 20, 22, .55);
   position: relative;
   display: inline-block;
@@ -972,7 +976,7 @@ const GF_CSS = `
   overflow: hidden;
   background: linear-gradient(180deg, #f3f3f4 0%, #e3e3e6 100%);
 }
-.gf-root[data-tone="dark"] .gf-back { background: linear-gradient(180deg, #2a2a2e 0%, #121214 100%); }
+.gf-root[data-tone="dark"] .gf-back { background: linear-gradient(180deg, #2a2a2e 0%, var(--ink) 100%); }
 .gf-art {
   position: absolute;
   left: -12px;
@@ -1044,7 +1048,7 @@ canvas.gf-art[data-ready] { opacity: 1; filter: none; }
     opacity .9s var(--gf-ease);
 }
 .gf-root[data-tone="dark"] .gf-sheet { background: linear-gradient(180deg, #2c2c30 0%, #1c1c1f 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 0 0 .5px rgba(255, 255, 255, .08), 0 12px 28px -8px rgba(0, 0, 0, .7); }
-.gf-sheet--art { background: #1a1a1d; }
+.gf-sheet--art { background: var(--gf-coal); }
 .gf-root[data-open] .gf-sheet:hover,
 .gf-root[data-open] .gf-sheet:focus-visible {
   transform:
@@ -1094,7 +1098,7 @@ canvas.gf-sheet-art[data-ready] { opacity: 1; filter: none; }
   font-size: 12.5px;
   font-weight: 560;
   letter-spacing: -.005em;
-  color: #18181b;
+  color: var(--gf-coal);
 }
 .gf-sheet-meta {
   flex: none;
@@ -1241,7 +1245,7 @@ canvas.gf-sheet-art[data-ready] { opacity: 1; filter: none; }
 .gf-key:focus-visible { outline: 2px solid #4c8dff; outline-offset: 3px; }
 .gf-key--add {
   color: #fff;
-  background: radial-gradient(120% 90% at 50% 0%, #3a3a3f 0%, #121214 55%, #050506 100%);
+  background: radial-gradient(120% 90% at 50% 0%, #3a3a3f 0%, var(--ink) 55%, #050506 100%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, .22),
     inset 0 -3px 8px rgba(0, 0, 0, .7),
@@ -1250,12 +1254,12 @@ canvas.gf-sheet-art[data-ready] { opacity: 1; filter: none; }
     0 3px 6px -2px rgba(0, 0, 0, .35);
 }
 .gf-root[data-tone="dark"] .gf-key--add {
-  color: #111113;
+  color: var(--ink);
   background: radial-gradient(120% 90% at 50% 0%, #ffffff 0%, #ececee 55%, #d2d2d6 100%);
   box-shadow: inset 0 1px 0 #fff, inset 0 -3px 8px rgba(0, 0, 0, .14), 0 0 0 1px rgba(0, 0, 0, .4), 0 14px 22px -8px rgba(0, 0, 0, .7);
 }
 .gf-key--more {
-  color: #111113;
+  color: var(--ink);
   background: linear-gradient(180deg, rgba(255, 255, 255, .92) 0%, rgba(226, 226, 230, .82) 100%);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
@@ -1306,7 +1310,7 @@ canvas.gf-sheet-art[data-ready] { opacity: 1; filter: none; }
   border-radius: 10px;
   font-size: 13.5px;
   font-weight: 450;
-  color: #18181b;
+  color: var(--gf-coal);
   cursor: pointer;
 }
 .gf-root[data-tone="dark"] .gf-menu-item { color: #f4f4f5; }

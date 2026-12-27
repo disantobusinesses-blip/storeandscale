@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 export function LegalPage({ title, updated, intro, children }: { title: string; updated: string; intro: ReactNode; children: ReactNode }) {
   return (
     <article className="bg-bone px-5 pb-32 pt-36 sm:pt-44">
-      <div className="mx-auto max-w-3xl text-[17px] leading-relaxed text-[#3d342d]">
+      <div className="mx-auto max-w-3xl text-[17px] leading-relaxed text-body">
         <p className="text-sm font-semibold uppercase tracking-[0.18em] text-clay">Last updated {updated}</p>
         <h1 className="font-display mt-4 text-5xl uppercase leading-[0.92] text-ink sm:text-6xl">{title}</h1>
         <div className="mt-8 space-y-4">{intro}</div>

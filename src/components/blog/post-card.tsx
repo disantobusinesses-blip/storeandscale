@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { formatDate, type PostCard as Card } from "@/lib/blog";
 
-export default function PostCard({ post, headingLevel = "h2", eager = false }: { post: Card; headingLevel?: "h2" | "h3"; eager?: boolean }) {
+export default function PostCard({ post, headingLevel = "h2", eager = false, main = false }: { post: Card; headingLevel?: "h2" | "h3"; eager?: boolean; main?: boolean }) {
   const Heading = headingLevel;
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-[28px] border border-[#e2d9cc] bg-white transition-shadow hover:shadow-[0_30px_60px_-40px_rgba(71,49,38,0.55)]">
@@ -14,7 +14,7 @@ export default function PostCard({ post, headingLevel = "h2", eager = false }: {
             width={1200}
             height={630}
             loading={eager ? "eager" : "lazy"}
-            fetchPriority={eager ? "high" : undefined}
+            fetchPriority={main ? "high" : undefined}
             decoding="async"
             className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
@@ -36,8 +36,8 @@ export default function PostCard({ post, headingLevel = "h2", eager = false }: {
             {post.title}
           </Link>
         </Heading>
-        {post.excerpt && <p className="mt-3 line-clamp-3 text-[15px] leading-relaxed text-[#5c5249]">{post.excerpt}</p>}
-        {post.reading_time && <p className="mt-auto pt-5 text-sm font-medium text-[#5c5249]">{post.reading_time}</p>}
+        {post.excerpt && <p className="mt-3 line-clamp-3 text-[15px] leading-relaxed text-muted-foreground">{post.excerpt}</p>}
+        {post.reading_time && <p className="mt-auto pt-5 text-sm font-medium text-muted-foreground">{post.reading_time}</p>}
       </div>
     </article>
   );

@@ -23,7 +23,7 @@ export default function PageHeader({
         <h1 className={`font-display max-w-4xl uppercase leading-[0.9] text-ink ${compact ? "mt-3 text-4xl sm:text-6xl" : "mt-4 text-5xl sm:text-7xl lg:text-8xl"}`}>
           <TextReveal text={title} />
         </h1>
-        <p className={`max-w-2xl leading-relaxed text-[#5c5249] ${compact ? "mt-4 text-base sm:text-lg" : "mt-6 text-lg sm:text-xl"}`}>{intro}</p>
+        <p className={`max-w-2xl leading-relaxed text-muted-foreground ${compact ? "mt-4 text-base sm:text-lg" : "mt-6 text-lg sm:text-xl"}`}>{intro}</p>
         {cta && (
           <div className="mt-9 flex flex-wrap gap-3">
             <MagneticButton asChild variant="espresso">

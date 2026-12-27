@@ -25,7 +25,7 @@ export default function PricingPage() {
     <>
       <section className="bg-white px-5 pb-24 pt-36 sm:pb-32 sm:pt-44">
         <PricingToggle tiers={OVERVIEW_TIERS} defaultValue="shopify" headingLevel="h1" />
-        <p className="mx-auto mt-10 max-w-xl text-center text-[#5c5249]">
+        <p className="mx-auto mt-10 max-w-xl text-center text-muted-foreground">
           Want the full breakdown? See{" "}
           <Link href="/shopify-stores#packages" className="font-semibold text-espresso underline underline-offset-4">
             Shopify packages
@@ -41,7 +41,7 @@ export default function PricingPage() {
       <section aria-labelledby="content-plans" className="bg-bone px-5 py-24 sm:py-32">
         <div className="mx-auto max-w-6xl">
           <SectionHeading eyebrow="Optional add-on" title="Content plans." id="content-plans" />
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[#5c5249]">
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
             Monthly carousels and animated reels for your socials, made to match your brand. Content plans are optional. Add one to any
             website or store, or take one on its own. All prices are in AUD per month, plus GST.
           </p>
@@ -58,15 +58,15 @@ export default function PricingPage() {
               <li key={m.name} className="rounded-[24px] border border-[#e2d9cc] bg-bone p-7">
                 <h3 className="text-lg font-bold text-ink">{m.name}</h3>
                 <p className="mt-3">
-                  <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[#5c5249]">AUD </span>
+                  <span className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">AUD </span>
                   <span className="font-display text-5xl text-ink">{m.price}</span>
-                  <span className="ml-1 text-sm text-[#5c5249]">{m.unit}</span>
+                  <span className="ml-1 text-sm text-muted-foreground">{m.unit}</span>
                 </p>
-                <p className="mt-3 leading-relaxed text-[#5c5249]">{m.text}</p>
+                <p className="mt-3 leading-relaxed text-muted-foreground">{m.text}</p>
               </li>
             ))}
           </ul>
-          <ul className="mt-6 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#5c5249] marker:text-clay">
+          <ul className="mt-6 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground marker:text-clay">
             <li>
               On the Hosting plan, AUD $59 a month plus GST, any change you ask for is billed at AUD $99 an hour plus GST with a one hour minimum, so
               the smallest change costs AUD $99 plus GST.

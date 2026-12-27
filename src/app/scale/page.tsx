@@ -70,7 +70,7 @@ export default function ScalePage() {
           </div>
           <div>
             <p className="font-display text-6xl text-[#7fc48a] sm:text-7xl">
-              $<NumberTicker target={20.61} decimals={2} delay={0.15} />
+              <span className="font-sans text-sm font-semibold tracking-[0.12em] text-sand">AUD </span>$<NumberTicker target={20.61} decimals={2} delay={0.15} />
             </p>
             <p className="mt-3 max-w-xs text-sand">per lead from our own Meta ads</p>
           </div>

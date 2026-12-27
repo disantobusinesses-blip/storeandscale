@@ -35,6 +35,8 @@ export interface OrbitCheckItem extends OrbitBase {
 }
 export type OrbitItem = OrbitAvatarItem | OrbitPillItem | OrbitStatusItem | OrbitCheckItem;
 export interface OrbitStat {
+  /** Small label before the value, e.g. a currency. */
+  prefix?: string;
   value: string;
   label: string;
 }
@@ -230,9 +232,10 @@ export default function CommunityOrbit({
             transition={{ duration: 0.6, delay: 0.9 + i * 0.12, ease: [0.22, 1, 0.36, 1] }}
           >
             <span className="font-display text-5xl leading-none text-growth tabular-nums sm:text-6xl">
+              {s.prefix && <span className="font-sans text-sm font-semibold tracking-[0.12em] text-muted-foreground">{s.prefix} </span>}
               <CountUp value={s.value} delay={0.9 + i * 0.12} start={inView} />
             </span>
-            <span className="mt-3 max-w-[15rem] text-[15px] leading-snug text-[#5c5249]">{s.label}</span>
+            <span className="mt-3 max-w-[15rem] text-[15px] leading-snug text-muted-foreground">{s.label}</span>
           </motion.div>
         ))}
       </div>

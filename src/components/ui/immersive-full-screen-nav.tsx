@@ -283,6 +283,12 @@ function NavPanel({
   const imagesRef = useRef<(HTMLDivElement | null)[]>([]);
   const headRef = useRef<HTMLDivElement | null>(null);
   const footRef = useRef<HTMLDivElement | null>(null);
+  // The menu covers the first view while closed, so its pictures are only added once someone opens it.
+  // They fade in about a second later, which gives them time to load.
+  const [opened, setOpened] = useState(false);
+  useEffect(() => {
+    if (isOpen) setOpened(true);
+  }, [isOpen]);
 
   useEffect(() => {
     const all = [...linksRef.current, ...imagesRef.current, headRef.current, footRef.current];
@@ -343,7 +349,7 @@ function NavPanel({
               style={{ opacity: 0 }}
               className="relative h-[28vw] w-[42vw] overflow-hidden rounded-xl lg:h-[14vw] lg:w-[22vw]"
             >
-              <Image src={img.src} alt={img.alt} width={1200} height={750} sizes="(min-width: 1024px) 22vw, 42vw" className="absolute inset-0 h-full w-full object-cover object-top" />
+              {opened && <Image src={img.src} alt={img.alt} width={1200} height={750} loading="eager" sizes="(min-width: 1024px) 22vw, 42vw" className="absolute inset-0 h-full w-full object-cover object-top" />}
             </div>
           ))}
         </div>

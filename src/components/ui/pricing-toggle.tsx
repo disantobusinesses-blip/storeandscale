@@ -52,7 +52,7 @@ export function PricingToggle({
         <div className="flex flex-col items-center gap-4 text-center">
           <span className="w-fit rounded-full bg-sand px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-espresso">{eyebrow}</span>
           <Heading className="font-display text-5xl uppercase leading-[0.92] text-ink sm:text-6xl">{title}</Heading>
-          <p className="max-w-xl text-lg text-[#5c5249]">{description}</p>
+          <p className="max-w-xl text-lg text-muted-foreground">{description}</p>
         </div>
 
         <ToggleGroup.Root
@@ -82,14 +82,14 @@ export function PricingToggle({
                 <div className="flex flex-col gap-6 md:order-3">
                   <div className="flex flex-col gap-2">
                     <CardHeading className="text-xl font-bold text-ink">{current.title}</CardHeading>
-                    <p className="text-[15px] leading-relaxed text-[#5c5249]">{current.description}</p>
+                    <p className="text-[15px] leading-relaxed text-muted-foreground">{current.description}</p>
                   </div>
                   <div className="flex flex-col gap-1">
                     <div className="flex items-baseline gap-2">
-                      <span className="text-sm font-semibold uppercase tracking-[0.12em] text-[#5c5249]">From AUD</span>
+                      <span className="text-sm font-semibold uppercase tracking-[0.12em] text-muted-foreground">From AUD</span>
                       <span className="font-display text-6xl text-ink tabular-nums">{current.price}</span>
                     </div>
-                    <p className="text-sm text-[#5c5249]">{current.note}</p>
+                    <p className="text-sm text-muted-foreground">{current.note}</p>
                   </div>
                   <MagneticButton asChild variant="espresso" className="w-full">
                     <Link href="/quote">
@@ -116,7 +116,7 @@ export function PricingToggle({
           </AnimatePresence>
         </div>
 
-        <p className="text-center text-base text-[#5c5249]">
+        <p className="text-center text-base text-muted-foreground">
           Not sure which fits?{" "}
           <Link href="/quote" className="font-semibold text-espresso underline underline-offset-4">
             Answer a few questions

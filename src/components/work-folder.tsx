@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { getImageProps } from "next/image";
 import type React from "react";
 import GlassFolder, { type ArtRecipe } from "@/components/ui/glass-folder-cards";
 import type { FolderProject } from "@/lib/site-data";
@@ -17,7 +18,11 @@ export default function WorkFolder({ title, projects, art = "espresso", delay = 
   const files = projects
     .slice()
     .reverse()
-    .map((p) => ({ name: p.title, meta: "Visit site", image: p.image, href: p.url }));
+    .map((p) => {
+      // Shown 276px wide. Desktop asks for the same file as the grid on the work page, so it downloads once.
+      const { props } = getImageProps({ src: p.image, alt: "", width: 1200, height: 750, sizes: "(min-width: 1024px) 360px, 276px" });
+      return { name: p.title, meta: "Visit site", image: props.src, imageSrcSet: props.srcSet, imageSizes: props.sizes, href: p.url };
+    });
   // More sites means a tighter stack, so a full folder does not run off the top of the screen.
   const many = files.length > 4;
   const stack = many ? 44 : 58;

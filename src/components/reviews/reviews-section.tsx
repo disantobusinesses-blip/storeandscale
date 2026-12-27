@@ -10,7 +10,7 @@ export default function ReviewsSection({ id = "reviews" }: { id?: string }) {
     <section aria-labelledby={id} className="bg-bone px-5 py-20 sm:py-28">
       <div className="mx-auto max-w-4xl text-center">
         <SectionHeading id={id} eyebrow="Google reviews" title="What clients say." center />
-        <p className="mt-5 text-lg text-[#5c5249]">
+        <p className="mt-5 text-lg text-muted-foreground">
           {BUSINESS.googleProfileUrl ? (
             <a href={BUSINESS.googleProfileUrl} target="_blank" rel="noopener" className="font-semibold text-espresso underline decoration-clay underline-offset-4">
               {REVIEW_SUMMARY.rating} from {REVIEW_SUMMARY.count} Google reviews

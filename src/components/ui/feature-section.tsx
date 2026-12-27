@@ -185,7 +185,7 @@ export function FeatureSection({
                         {feature.icon}
                       </span>
                     ) : null}
-                    <span className={cn("text-[17px] font-bold transition-colors", isActive ? "text-ink" : "text-[#5c5249]")}>
+                    <span className={cn("text-[17px] font-bold transition-colors", isActive ? "text-ink" : "text-muted-foreground")}>
                       {feature.title}
                     </span>
                   </span>
@@ -200,7 +200,7 @@ export function FeatureSection({
                         transition={reduce ? { duration: 0 } : { duration: 0.28, ease: EASE_OUT }}
                         className="block overflow-hidden"
                       >
-                        <span className={cn("block pt-2 text-[15px] leading-relaxed text-[#5c5249]", feature.icon && "pl-12")}>
+                        <span className={cn("block pt-2 text-[15px] leading-relaxed text-muted-foreground", feature.icon && "pl-12")}>
                           {feature.description}
                         </span>
                       </motion.span>
@@ -215,7 +215,7 @@ export function FeatureSection({
               type="button"
               onClick={() => setStopped(!stopped)}
               aria-label={stopped ? "Resume autoplay" : "Pause autoplay"}
-              className="mt-3 inline-flex h-11 items-center gap-1.5 self-start rounded-full px-4 text-sm font-semibold text-[#5c5249] outline-none hover:bg-white hover:text-ink focus-visible:ring-2 focus-visible:ring-clay"
+              className="mt-3 inline-flex h-11 items-center gap-1.5 self-start rounded-full px-4 text-sm font-semibold text-muted-foreground outline-none hover:bg-white hover:text-ink focus-visible:ring-2 focus-visible:ring-clay"
             >
               {stopped ? <Play aria-hidden className="size-3.5" /> : <Pause aria-hidden className="size-3.5" />}
               {stopped ? "Play" : "Pause"}

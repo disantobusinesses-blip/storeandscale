@@ -18,14 +18,14 @@ export default function QuotePage() {
         <h1 className="font-display mt-4 text-5xl uppercase leading-[0.92] text-ink sm:text-6xl">
           Tell us what you need.
         </h1>
-        <p className="mt-5 text-lg text-[#5c5249]">One question at a time. It takes under a minute.</p>
+        <p className="mt-5 text-lg text-muted-foreground">One question at a time. It takes under a minute.</p>
         <div className="mt-10">
           <QuoteForm />
         </div>
 
         <section aria-labelledby="next-steps" className="mt-20">
           <h2 id="next-steps" className="font-display text-3xl uppercase leading-none text-ink sm:text-4xl">What happens next</h2>
-          <ol className="mt-6 space-y-4 text-[17px] leading-relaxed text-[#3d342e]">
+          <ol className="mt-6 space-y-4 text-[17px] leading-relaxed text-body">
             <li>
               <strong className="text-ink">1. You see your starting price first.</strong> The form shows the starting price for the package you
               pick, in AUD, before you send your request.
@@ -43,22 +43,22 @@ export default function QuotePage() {
 
         <section aria-labelledby="start-prices" className="mt-16">
           <h2 id="start-prices" className="font-display text-3xl uppercase leading-none text-ink sm:text-4xl">Starting prices</h2>
-          <p className="mt-4 text-[17px] text-[#5c5249]">All prices are in Australian dollars and exclude GST.</p>
+          <p className="mt-4 text-[17px] text-muted-foreground">All prices are in Australian dollars and exclude GST.</p>
           <div className="mt-6 grid gap-6 sm:grid-cols-2">
             {(["shopify", "website"] as const).map((need) => (
               <div key={need} className="rounded-[24px] border border-[#e2d9cc] bg-white p-6">
                 <h3 className="text-lg font-bold text-ink">{need === "shopify" ? "Shopify stores" : "Custom websites"}</h3>
-                <ul className="mt-3 space-y-2 text-[15px] text-[#3d342e]">
+                <ul className="mt-3 space-y-2 text-[15px] text-body">
                   {Object.values(PACKAGES[need]).map((p) => (
                     <li key={p.label} className="flex justify-between gap-4">
                       <span>{p.label.replace(/ (Shopify store|website)$/, "")}</span>
                       <span className="shrink-0 text-right font-semibold text-ink">
-                        {aud(p.from)} <span className="text-sm font-medium text-[#5c5249]">plus GST</span>
+                        {aud(p.from)} <span className="text-sm font-medium text-muted-foreground">plus GST</span>
                       </span>
                     </li>
                   ))}
                 </ul>
-                <p className="mt-3 text-sm text-[#5c5249]">
+                <p className="mt-3 text-sm text-muted-foreground">
                   {need === "website"
                     ? `${MONTHLY.website.label} from ${aud(MONTHLY.website.from)} a month plus GST.`
                     : "No monthly plan. Updates are AUD $99 an hour plus GST, only when you need them."}
@@ -66,7 +66,7 @@ export default function QuotePage() {
               </div>
             ))}
           </div>
-          <p className="mt-6 text-[15px] text-[#5c5249]">
+          <p className="mt-6 text-[15px] text-muted-foreground">
             Optional content plans start at AUD $429 a month plus GST. Ad creatives are priced by quote. Questions first? Our{" "}
             <Link href="/contact" className="font-semibold text-espresso underline decoration-clay underline-offset-4">contact page</Link> has every way to reach us. See everything each package includes on the{" "}
             <Link href="/pricing" className="font-semibold text-espresso underline decoration-clay underline-offset-4">pricing page</Link>.

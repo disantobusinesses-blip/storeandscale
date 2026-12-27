@@ -24,6 +24,7 @@
   --color-card-foreground: var(--ink);
   --color-muted: var(--sand);
   --color-muted-foreground: #5c5249;
+  --color-body: #3d342e;
   --color-border: #e2d9cc;
   --color-input: #d9cfc1;
   --color-ring: var(--clay);
