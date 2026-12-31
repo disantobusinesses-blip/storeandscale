@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { estimateFor, estimateLine } from "@/lib/quote-pricing";
 import { QUOTE_FIELDS as FIELDS, cleanField as clean, quoteSummary } from "@/lib/quote-email";
+import { leadEmail } from "@/lib/lead-email";
 
 // Sends quote requests to hello@storeandscale.com over SMTP (Google Workspace),
 // same setup as the IAS site. Needs in Vercel: SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS
@@ -51,10 +52,6 @@ export async function POST(req: Request) {
 
   // Price comes from the server-side table for the package picked, not from the browser.
   const estimate = estimateFor(data.need, data.package);
-  const price = estimateLine(estimate);
-  const budget = estimate?.kind === "fixed" ? (data.budget_ok === "yes" ? "Confirmed" : "Not confirmed") : "n/a (priced by quote)";
-  const confirmed = totals ? (data.budget_ok === "yes" ? "Confirmed" : "Not confirmed") : budget;
-  const text = [`PRICE SELECTED: ${price}`, ...summary, `Budget confirmed: ${confirmed}`, "", ...FIELDS.map((k) => `${k}: ${data[k] || "-"}`)].join("\n");
   const priceTag = [
     estimate?.kind === "fixed" ? `from $${estimate.from.toLocaleString("en-AU")}` : totals?.plan ? null : "by quote",
     totals?.plan ? `${totals.plan.label} content plan` : null,
@@ -68,7 +65,11 @@ export async function POST(req: Request) {
       to: process.env.QUOTE_TO || "hello@storeandscale.com",
       replyTo: `${data.name} <${data.email}>`,
       subject: `New quote: ${estimate?.label ?? data.need ?? "general"} (${priceTag}) from ${data.name}`,
-      text,
+      ...leadEmail({
+        data,
+        intro: "This client has finished the quote form and sent their request.",
+        footer: ["They were told to expect a reply within 1 business day. Reply to this email to answer them directly."],
+      }),
     });
   } catch (err) {
     console.error("QUOTE_NOT_SENT", err instanceof Error ? err.message : err);

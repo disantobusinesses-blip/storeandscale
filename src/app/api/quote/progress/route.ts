@@ -2,23 +2,13 @@ import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { estimateFor, estimateLine } from "@/lib/quote-pricing";
 import { QUOTE_FIELDS, cleanField, quoteSummary } from "@/lib/quote-email";
+import { leadEmail } from "@/lib/lead-email";
 
 // Second heads-up: fires when a visitor has made every selection and reaches the
 // last question of the quote form, before they send it. Only ever emails our own
 // inbox. The final request still arrives through /api/quote when they submit.
 
 export const runtime = "nodejs";
-
-const LABELS: Record<string, string> = {
-  need: "Wants",
-  package: "Package",
-  pages: "Pages",
-  store_type: "Store type",
-  content_plan: "Content plan choice",
-  management: "Instagram management choice",
-  creative_amount: "Ad creatives a month",
-  budget_ok: "Confirmed the summary",
-};
 
 export async function POST(req: Request) {
   let body: Record<string, unknown>;
@@ -52,22 +42,14 @@ export async function POST(req: Request) {
       to: process.env.QUOTE_TO || "hello@storeandscale.com",
       replyTo: `${data.name} <${data.email}>`,
       subject: `Quote selections: ${data.name} picked ${picked}`,
-      text: [
-        "This client has made their selections and is on the last question of the quote form. They have not sent it yet.",
-        "",
-        `Name: ${data.name}`,
-        `Business: ${data.business || "-"}`,
-        `Email: ${data.email}`,
-        `Mobile: ${data.phone || "-"}`,
-        "",
-        `PRICE SELECTED: ${price}`,
-        ...summary,
-        "",
-        ...Object.entries(LABELS).map(([k, label]) => `${label}: ${data[k] || "-"}`),
-        "",
-        "If they send the form, the final request arrives in a separate email with any notes they added.",
-        "If nothing follows, they stopped at the last step and you can follow up with the details above.",
-      ].join("\n"),
+      ...leadEmail({
+        data: { ...data, notes: "" },
+        intro: "This client has made their selections and is on the last question of the quote form. They have not sent it yet.",
+        footer: [
+          "If they send the form, the final request arrives in a separate email with any notes they added.",
+          "If nothing follows, they stopped at the last step and you can follow up with the details above.",
+        ],
+      }),
     });
   } catch (err) {
     console.error("QUOTE_PROGRESS_NOT_SENT", err instanceof Error ? err.message : err);
